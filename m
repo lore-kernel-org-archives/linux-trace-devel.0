@@ -1,88 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795704614;
-	b=ebgbwM0FVJFeVMmFnBWQTh1tmM+paXgiOEDovlg7zvZrBcvUGcJwYoNpJStLagEx5jhL
-	 QU14rfTSwRpxtcWHvarON4mLiCqbD2cc8132Rcinfr8a6uEFF+5n4l2plwHfZo7PrWsIB
-	 Ftf1quPEewKkRXkBrdYmuLClS+9CLCDESlhaLLZ6Dr7pSpISEV8pB7I52yB5QTuQZIT2K
-	 6b2xWMIbhGvUIrAj2nN6vdVLg4JdLp8AnlwONmVMGoduDef2PV0jdsk9jFu2adEEspkTH
-	 3QOz85bazrVaDZK3z+aj8E77wLjrN3/vOlGWM69KxlW8ZeNwMRKThaRwmooCE5w/nhQ==
+	t=1796415102;
+	b=Nr7XSueeOR/T4w2WeaGmb+12irQzqgj3g0+lGWZYNe6onoEqKgDSnMYEhyX4vko4MKp2
+	 BAoM4rPeHoCQKGrsmrfBMYexB0uDaMv8I8A9y8TeiXuz2kv4v6jvG+wgg+qkNr5CREh8I
+	 HUzpPhy8fNIq5PTT9IaFDSViAPiUHY/ZQIOweEKahq23CXxTG+pll/oc50ZRxUd9u+4AR
+	 ltDxpzcvYRyappInhh8X2J1YlQC23FyZnAlv4Qr6hW3WKLDwaSXatYYKuPhIaP8OhVblv
+	 g1lDu1iLrwFx8hMOJilxCvvYVw+nUWoNF+CxUGww5/uCuzOmkLpkFI9BhEHpQ1PcaBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795704614;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=VrkM5bWWPAMwrLxs5ncS3eY7WgZ/eJ59AGt4sb7pzQY=;
-	b=nAG3Nb9hU8NJaB7cS9LcWuoaBzrb/H0tF2yNrR+pZJZwZy/3E6kEyim5kI2joC2I/Nyn
-	 uNy677IyY9hxNk6FeOf/PVbpX72MjLyk1gH8V7K2iKYgHVzHubAjRCgxzWMvtMGp1DhZU
-	 +vit7Qfad7fvohrpWtp3VSstkpc2ViS1Y8aZHdpFRVStEYezO92WN9FwTQFDh2eF2Ri4b
-	 IYTpsJM2WKlTzHY7DhWDND8tpVHBKkLRAshd4adEFmU6LOIO7UmgRzGMsduqq9J0EAKHk
-	 LzQbgnTfuyXoMF68wYoo1hMb1w/ZnR8cpH62ZjXbamwofKSE6bcb0Df661ZMGshkyxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796415102;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-TM-AS-GCONF:X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=TPIqQCA3hvnsPYGLzU0NKtzEZuWopVusUiqtLQlnCUc=;
+	b=Dh4/8aR00hnErv/gGvCF9zfbd+NGg16sgwpes/a0TK5pE/PwTzk4Md/sOsW+TKaTFu67
+	 UGLUqBW/fUx4m1ZlSbF7KPSd1M6Mf20KogSsWiLZKe3au5r5hhPoK0y3yW79MKxL8SZXB
+	 JGa/SUI5Jzep+v9rZc1p1gxUHwVhmSa5kJ1dG8gyoo7dSzc12tnplMVG06+/vtIAsyS20
+	 lWl5uIyD/Nj7phUPAb/fmqpHvrXsGfQ2F5boXc/o2UYkvuzrG98DPC8yffQs185IYeoRu
+	 yTFh6utlRhubBoJ3tZnliyU7PB9yxr2bUPwJT2wAVth0fVtydFgrdOklmqg56sbyF2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=afsIRnCz;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Ga2oKptb;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53B23606A31E
-	for <linux-trace-devel@vger.kernel.org>; Thu, 26 Nov 2026 14:50:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53B23606A31E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E53AA606A322
+	for <linux-trace-devel@vger.kernel.org>; Fri,  4 Dec 2026 20:11:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E53AA606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=afsIRnCz
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb66245c51so4175915e9.0
-        for <linux-trace-devel@vger.kernel.org>; Thu, 26 Nov 2026 06:50:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795704613; x=1796309413; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VrkM5bWWPAMwrLxs5ncS3eY7WgZ/eJ59AGt4sb7pzQY=;
-        b=afsIRnCzCrH8EQIWI7ADprUYAnyjPucgHWeeH5TuNHBQqjGDKIv39/xV1IB4RJVQBS
-         htQyYqZwG6yZ8jGmRj5Brx9DhB1ylOJ0do8Pf6uvBL2XNZPNrEwBzWaO+0qZtsqExEpi
-         xAgKb8I9I3ZNyqrJOADySeuYNqlWCh5aS3ZtBxJS40WAV/vgkULiWzwC/6Ls5OEhhq8Z
-         Xk6tLMq2CKhH8isGQ4FYa1Znxe/bZqPuE8gtercXkxNpSkmx93a0uozZxCoHbZTsMFB6
-         Eml0G0T2hFA+Buhx6jk1g+iu/HKu+CYWei5/lOjBLZAybcSKbEena226oDwqsf0K7KQR
-         nrEQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795704613; x=1796309413;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VrkM5bWWPAMwrLxs5ncS3eY7WgZ/eJ59AGt4sb7pzQY=;
-        b=J43KhKbAZQ+QfGck0DsPO1mWs4sIWddfeCOvepxb1CekZdCi/EX8X73wkyBpG1CR47
-         qnhjqRSMInlnrhpMGgWFoKXfp8loUhp8loI+8Pag5PMdaF9Q49eaKaZaL0SyFxDclZiT
-         GGEtuCkE8k8lR8wOzPWq2CBD98PT6E7OTr99eovKrvGkUYJx8PNSvnEf7T8BogYjpG46
-         fWVkPrhOHsSUixCt9Y6AvMktlLwWmhMn7Gmdn+nyqDc4+Bx3jUvpIv23jIJTIHS/Nd6+
-         sxc0jfUlljHTxDfCq5MyliPTgmAitVME41Fc+r60UkdCctaAszJS8EvCnnX0fu7K3M2c
-         esFg==
-X-Gm-Message-State: APuU4Z+eMyigYcnJmsCgmPXf9ieATiQb2HDDsc2/PHZB49GfesU1/6kY
-	Vc2Ye+FXZ24/7EmU/QY5NrmTPk1zwUsZde7JlacqL6bBwe7s7A4HhFpY
-X-Gm-Gg: AZFdTZcF4qQxXSGUB+/ZhgaXLa57U4TS9N0aB5gYqIrtXSbjuMkteU0DLA0UAi9k6DR
-	7YhFJ4scpbhON+SUqLVWngrrXtFWXxkzhpLnrEMlHqBtr6Luu8cuS8JnQ+t/T7TWcjNWPZDfaaf
-	+PAyepC/YAkpDyiAiKbdoZB9afBLKTfuivqLxvHzxHEtl+sIxw2VzIbODU2oPkDTb/UM1f2NMn9
-	Ol/Dcd0uf+UKRTVMf69+MbHiyKWrxQUF8hpkhhkYVr5Ej/3jtb9awbUCLUK435KUG/SM6d0yt0H
-	EMQ1JFYgrqeM1lvaVuPqEol2IdcsPJKxolKobKyO77hnuxCs7/NSeEvzHov6JSgmyyLlkLmie+v
-	x9VRN2CymK4VOlpyf3uwTtDoSkFKZvdXjw6IdDWE291rHiMDDIUni8Q7b+kcd2ZST86a3yrBLlb
-	7CagRkesQavethtLbpG1V4RVaXxlDutLThn9LCCzlLgQmF0uv9UNUdb0nchMxa/QQ2yc4eYWInT
-	BeofkClCCjbatuCRy0jTfdsyF1/VQi5xnHZBNDrK9/v2ULrvnAxt+FVKBdfByU9++EpuoNqxIF+
-	oFIufdM4PCOH2Ogy9P1GfwJZaFrN7JxrBSQGMOt6Cd8=
-X-Received: by 2002:a05:600c:21ca:b0:4bb:68ed:a356 with SMTP id 5b1f17b1804b1-4bb887ec919mr294443025e9.1.1795704612439;
-        Thu, 26 Nov 2026 06:50:12 -0800 (PST)
-Received: from debian.home.arpa ([88.97.179.140])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8538b2c5sm598631655e9.5.2026.11.26.06.50.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 26 Nov 2026 06:50:11 -0800 (PST)
-From: Sudip Mukherjee <sudipm.mukherjee@gmail.com>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: linux-trace-devel@vger.kernel.org,
-	Sudip Mukherjee <sudipm.mukherjee@gmail.com>
-Subject: [PATCH] libtraceevent: Fix BTF header size validation
-Date: Thu, 26 Nov 2026 14:49:53 +0000
-Message-Id: <20261126144953.918779-1-sudipm.mukherjee@gmail.com>
-X-Mailer: git-send-email 2.39.5
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Ga2oKptb
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4K5I6S3202230;
+	Fri, 4 Dec 2026 20:11:39 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=pp1; bh=TPIqQCA3hvnsPYGLzU0NKtzEZuWopVusUiqtLQlnC
+	Uc=; b=Ga2oKptbd9zK0ol8oHaoUxbugiiT4tLU/hkVm8tZjBlrPH8LY7a1YSg9C
+	eaqX1kc+2LyzpKAn/UZTZMaEIGG9Y+CL+cmHzoBcAG6NlGIhqjD6i72ZbVABnzs1
+	5VNMHTmi7LDzLWZy22QMQwjeGo91vBfIyJf3UmwfbcK/l2Gy6nRYJ/VxQDFq63jI
+	3exwRW0tyLFdKDmqI/+X7Cf2fnRDXARXnYkitHUBwrQfCBgBuGZjMQ5fFAgaRSko
+	NDbgXI/R6pgoTpA9Cnbx2OOviTlXypiOtYiPfOrcacfWar/0+9mUg66Xs3CLrifZ
+	HUIJkPtjMzLYSvpJqDQcIX1EaoBcg==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jc48800n2-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 20:11:39 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4I8We13597181;
+	Fri, 4 Dec 2026 20:11:38 GMT
+Received: from smtprelay06.dal12v.mail.ibm.com ([172.16.1.8])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jbnggkj9q-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 20:11:38 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
+	by smtprelay06.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B4KBaZv55705928
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 4 Dec 2026 20:11:37 GMT
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id D804F58054;
+	Fri,  4 Dec 2026 20:11:36 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 778875805C;
+	Fri,  4 Dec 2026 20:11:36 +0000 (GMT)
+Received: from wspoon5.. (unknown [9.5.7.39])
+	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Fri,  4 Dec 2026 20:11:36 +0000 (GMT)
+From: Jamie Dolan <jldolan@linux.ibm.com>
+To: linux-trace-devel@vger.kernel.org
+Cc: frank.heimes@canonical.com, Jamie Dolan <jldolan@linux.ibm.com>
+Subject: [PATCH] libtracefs utest: Limit trace cpu read test to available sub-buffers
+Date: Fri,  4 Dec 2026 20:11:54 +0000
+Message-ID: <20261204201154.141569-1-jldolan@linux.ibm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-trace-devel@vger.kernel.org
 List-Id: <linux-trace-devel.vger.kernel.org>
 List-Post: <mailto:linux-trace-devel@vger.kernel.org>
@@ -93,62 +89,87 @@ List-Owner: <mailto:linux-trace-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA4MCBTYWx0ZWRfX3dXC4rDLCVq7
+ i1TXcvfuYR2hw8dXwX7TNs6Wybrjnm03VGZEjMAT0pLnPaTulinolf2N/7SB1gPqIMfhdaXUprJ
+ wzGFv9YDvHH1r36+YOQJoFkc2eyiwE76sRVP4xr3kURafk6uPP553Hh64mfgKFGdywWflElsNCE
+ dJTBWQ4KjknR2eTeVwz6cMJUYP3Xm6OFpPs93sf0qaL8duoJA6KwpeB4usCkhed7j2EtVFkmgyO
+ PnFw5S5NvtkZRbs5lR0D6YMIDpNiBwbn4MYcZplf3iKaZEbKotMfeZH24bYr+wV8FoSyi0UGdR8
+ ghIHBypUyX+VDoqnVc6gX2gLH2wSVL0OnuHRaqoYSCFV7PAjojYt5Uu8/U/W1H7h4ClAMayR3DR
+ S5IAcag2isDESTLFAJ/eJ2xT/R5D0WYZDGoOJGZb10toRZhg75VDNSjCJ5Q1uN6c7GRm17vTL6+
+ tgSGSDqRF/2buTzH8dw==
+X-Proofpoint-ORIG-GUID: mVRp9o-KVWcit7AIdXK6R2aIUQ8HEUC5
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA4MCBTYWx0ZWRfXzNptvjFwknh0
+ dA4ivTHET2uR7Jxi+ftvePVSGpKXpxxcSIbLT8qlmHgUlmhAA4jv7yQLl8x3zWu3vgUYvCvIEcu
+ QgOAuLjk4RRt3wKiP5I/EvvNKl+UIxs=
+X-Proofpoint-GUID: mVRp9o-KVWcit7AIdXK6R2aIUQ8HEUC5
+X-Authority-Analysis: v=2.4 cv=ULVIjyfy c=1 sm=1 tr=0 ts=6b131e7b cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=iQ6ETzBq9ecOQQE5vZCe:22 a=VwQbUJbxAAAA:8 a=danhDmx_AAAA:8 a=VnNF1IyMAAAA:8
+ a=8L8f7ZTrHjdV0rYyRzIA:9
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-04_04,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 malwarescore=0 adultscore=0 phishscore=0 spamscore=0
+ lowpriorityscore=0 clxscore=1015 impostorscore=0 suspectscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612040080
 
-The btf_init() function was rejecting valid BTF data from kernels
-prior to v7.1 because it compared the header's hdr_len field against
-sizeof(*btf->hdr) instead of the minimum valid BTF header size.
+Commit 65f629e ("libtracefs utest: Do not test more events than 
+what the ring buffer can hold") added a check to limit the number 
+of events generated during the "trace cpu read" test.
 
-The BTF header format originally consisted of 24 bytes. Starting with
-kernel v7.1, two new fields were added to support the layout section:
+However, on architectures with larger page sizes, such as ppc64el
+with a 64K PAGE_SIZE, the ring buffer may contain fewer than 50
+sub-buffers. This can cause the buffer to overflow and the test to 
+read fewer events than expected.
 
-    __u32   layout_off;
-    __u32   layout_len;
+Use data.nr_subbufs to limit the number of events generated when 
+50 or fewer sub-buffers are available.
 
-This extended the header to 32 bytes.  As a result,
-sizeof(struct btf_header) is now 32 bytes.
+This follows the approach suggested by Adrien Nader and Steven 
+Rostedt in the upstream Bugzilla discussion, which was
+subsequently tested successfully on arm64 and ppc64el.
 
-However, kernels prior to v7.1 still emit BTF data with hdr_len = 24,
-since they do not include the layout section. The validation in
-btf_init():
-
-    if (btf->hdr->hdr_len < sizeof(*btf->hdr))
-
-therefore fails with "Header (24) smaller than expected header 32"
-and rejects perfectly valid BTF data from these older kernels.
-
-Fix this by validating hdr_len against the minimum valid BTF header
-size (24 bytes) instead of sizeof(*btf->hdr). This allows libtraceevent
-to correctly parse BTF data from both pre-v7.1 kernels (hdr_len=24)
-and v7.1+ kernels (hdr_len=32), while still rejecting truly malformed
-headers.
-
-Signed-off-by: Sudip Mukherjee <sudipm.mukherjee@gmail.com>
+Fixes: 65f629e0933b ("libtracefs utest: Do not test more events than what the ring buffer can hold")
+Link: https://bugzilla.kernel.org/show_bug.cgi?id=219358
+Bug-Ubuntu: https://launchpad.net/bugs/2062119
+Signed-off-by: Jamie Dolan <jldolan@linux.ibm.com>
 ---
- src/trace-btf.c | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ utest/tracefs-utest.c | 11 +----------
+ 1 file changed, 1 insertion(+), 10 deletions(-)
 
-diff --git a/src/trace-btf.c b/src/trace-btf.c
-index 2d66e01..43b08d5 100644
---- a/src/trace-btf.c
-+++ b/src/trace-btf.c
-@@ -257,9 +257,14 @@ static struct tep_btf *btf_init(void *raw_data, size_t data_size)
- 		goto fail;
- 	}
+diff --git a/utest/tracefs-utest.c b/utest/tracefs-utest.c
+index e48232c..2eb4897 100644
+--- a/utest/tracefs-utest.c
++++ b/utest/tracefs-utest.c
+@@ -1271,8 +1271,6 @@ static void test_cpu_read(struct test_cpu_data *data, int expect)
+ static void test_instance_trace_cpu_read(struct tracefs_instance *instance, bool map)
+ {
+ 	struct test_cpu_data data;
+-	size_t buffer_size;
+-	int big_num = 50;
  
--	if (btf->hdr->hdr_len < sizeof(*btf->hdr)) {
--		tep_warning("Header (%d) smaller than expected header %zd",
--			    btf->hdr->hdr_len, sizeof(*btf->hdr));
-+	/*
-+	 * The minimum valid BTF header is 24 bytes. Kernels prior to v7.1
-+	 * emit hdr_len=24, while v7.1+ kernels added layout_off/layout_len
-+	 * fields making it 32 bytes. Accept any header >= 24 bytes.
-+	 */
-+	if (btf->hdr->hdr_len < 24) {
-+		tep_warning("Header (%d) smaller than minimum expected 24 bytes",
-+			    btf->hdr->hdr_len);
- 		goto fail;
- 	}
+ 	if (setup_trace_cpu(instance, &data, true, map))
+ 		return;
+@@ -1281,14 +1279,7 @@ static void test_instance_trace_cpu_read(struct tracefs_instance *instance, bool
+ 	test_cpu_read(&data, data.events_per_buf / 2);
+ 	test_cpu_read(&data, data.events_per_buf);
+ 	test_cpu_read(&data, data.events_per_buf + 1);
+-
+-	buffer_size = tracefs_instance_get_buffer_size(instance, 0) * 1024;
+-	if (data.events_per_buf * big_num > (buffer_size - data.events_per_buf)) {
+-		big_num = (buffer_size / data.events_per_buf);
+-		big_num -= data.events_per_buf * 2;
+-		CU_TEST(big_num > 0);
+-	}
+-	test_cpu_read(&data, data.events_per_buf * big_num);
++	test_cpu_read(&data, data.events_per_buf * (50 < data.nr_subbufs ? 50 : data.nr_subbufs - 1));
  
+ 	shutdown_trace_cpu(&data);
+ }
 -- 
-2.39.5
+2.43.0
 
