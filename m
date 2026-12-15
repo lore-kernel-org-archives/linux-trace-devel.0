@@ -1,61 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.121
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892549;
-	b=zzxmbOlktLd9moOOj26GyC8NPHMXZHoLH9uTVmuKZ26xsedMuv30GbzrB+6HCT1LnSvG
-	 PLEvLsjLI86zIWTWm0Mo1VSPktga/8sd9PfaaOGKTaYNzAyUPMGRaW/jtLzZq6vCsbeY7
-	 kNR2FftHRnTf0z/CjiFiUj5G3fg5+SNGrXDg5YcYknsgo1CFL2KFXkCF9/mrju0D9w6yB
-	 MijJT55Rz7fogU5l0GIXZhVSmaBvpUX9ATKg41nGmo/OdmtQYEQLLUaYGbw9+XlXN2srs
-	 NcJRT9E+kqwt5EoBeVPUKHUFzJwEWem2pWNASjD4Qk0jOjxVObt5sP02NNMG7TkYR1Q==
+	t=1797349079;
+	b=YxFxTcwleohUsDfAEVuUGIqlZBgGO0mczA6qxjKIMHcfDeEiXMm3a4iuVM6BroHUpx31
+	 xUwPQ4osODcSAqSxN5uucE1WJuHCGSuQMzcBD3QUM+FfPgV3puA2JrTfhGoDXP0MW4Pw0
+	 nLnGLMJTVzt9p7aajfzyqhnALsHiba+JPdjYY9ZV485TtpCguJ228s0F9U/o8SpHD2DIz
+	 IRDG1Jv3e4irOshwgtFcCwP8daU6JXNvyKB7b/7xtqR33a+4XqbXzM+hzJEHPfhsC9a6i
+	 SDrUamM9amycpOXkTiFb5ae/kDX8nWwiJ4f+fknv7N7z/iB4BTirEiF+nurkdYIRrNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892549;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:
-	 Feedback-ID:X-SES-Outgoing;
-	bh=JqVucHWzh31BbLCHUp5N2moXb6RslyPMhoAOz6d0hZc=;
-	b=mp91BMt4TvfNokvrqhSkLfGVBuMBAED01qlYYKB+XQBzFgayo93NgJwXiPaRkbwEffNJ
-	 BvFkbHxNBvHDbx5WapWPekeV2Ks1suVdmS0NN3qhIQFDmuy+AKq0w1jMNkEM8FOvXkY7g
-	 vFUTe2+bju+cOf4BQHqFPtfyDRCp45Gv9MeO4npWvFRmddfGkzKhQ5M2MFZQhjRYpD7+0
-	 cRqMY8X6WOF7HfW79BiSAuOVGb7cuyUNKbFnJ3szaxC1Byb4b7kNqiF/Z/+bZ5Sxsb8bT
-	 cACGE3iLnzKBe7dQRBSpIWr6NJdS6fhS7cT7kl2YeUnhyTsH2k+2uH8A9zlC1Tc4c8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797349079;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=SCBPlsH/ytq+r2uPZWmoYFk9Qr3C/Jw2QOrsEZq9m2Q=;
+	b=EzVjVj74LNyIiawTOx6ohnRVk68/bQOeewDGtaHc6Vw8SiMx4noyh929kb+3Sb5CUo0f
+	 nfylIhY1avURX0A78AfYrLJCzl14YeJ5vRbKBGKrm7bsqwrWhYldWLGjfUytRmBgM3uQa
+	 8tFQAUfT3XM8wEK1bvZwtzRUYQApE8JlNa5ebeGTh/eTFRzaICxNoXqtx8xZAqjhHnkbA
+	 83c5/cAqX7rh/MM8mthUSipm6dgf+xdRBkrojqW7yGunNDXHnBWoymyLD+iS7Ils19xSp
+	 UaFewVWZdVJtQkXGAbriIc9hj3gU7/WGr7rHWutmZyvQ3AMWEi7IVxWZyZwUtC1jqmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=chinamailservice.com;
-	spf=pass smtp.mailfrom=ap-northeast-1.amazonses.com;
-	dkim=pass header.d=chinamailservice.com header.i=@chinamailservice.com header.a=rsa-sha256 header.s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n header.b=f9ywAUjT;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=fSm6xQc4;
-	arc=none smtp.remote-ip=23.251.234.3
-Received: from e234-3.smtp-out.ap-northeast-1.amazonses.com (e234-3.smtp-out.ap-northeast-1.amazonses.com [23.251.234.3])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=canonical.com;
+	spf=pass smtp.mailfrom=canonical.com;
+	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=emgUtO9l;
+	arc=none smtp.remote-ip=185.125.188.121
+Received: from smtp-relay-canonical-1.canonical.com (smtp-relay-canonical-1.canonical.com [185.125.188.121])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4A8A606A32D
-	for <linux-trace-devel@vger.kernel.org>; Thu, 10 Dec 2026 08:49:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4A8A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=chinamailservice.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ap-northeast-1.amazonses.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D82B606A321
+	for <linux-trace-devel@vger.kernel.org>; Tue, 15 Dec 2026 15:37:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D82B606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=canonical.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=canonical.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=chinamailservice.com header.i=@chinamailservice.com header.a=rsa-sha256 header.s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n header.b=f9ywAUjT;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=fSm6xQc4
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n; d=chinamailservice.com;
-	t=1796892547;
-	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date;
-	bh=JqVucHWzh31BbLCHUp5N2moXb6RslyPMhoAOz6d0hZc=;
-	b=f9ywAUjTwU5v+aXG0T8dJfd6ih/k8z+0IWAsS1ym4EYPK6to+MUsElVD0KCBpGE1
-	Mgf9XovBsR5MPuRcdRwvAKu1iIDxuk48aUx1FMqZpMdRutn4d2/fhgPf73YApvgRA4+
-	MVQK7UCQfrvc7Id9rPqX7VgOPtqygKl77fKv2PgO0s5AJmr4rmSBsXJBH8exFYcoSZO
-	6BLs2CT1zd6Pq0wKuv7YaECrRO/5bGmhAWzvl5/uLWk1Rng+LdF1vERDzLy5fknJwKu
-	Bzlz0cirwumRXJBcYJKskj3v3pZrDZzyFojyPtZe5ffNJu4p4Oi4Y/e/sEKrmjC/Buz
-	/7lYjx4gTA==
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1796892547;
-	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID;
-	bh=JqVucHWzh31BbLCHUp5N2moXb6RslyPMhoAOz6d0hZc=;
-	b=fSm6xQc4CjaeOTwCHqVAESiar3793O3ZZTx29NLOg4BTMikLrPs3WFAeMLac6Jsf
-	O1jQ5niTWYLS7DxfWVK9o2OGRIRULssSxrwiOx+pd1vXmMSEjd1bxGGPQFgSQSWU/tS
-	4pPut/Gpl7AhY2kjp5ku5EnivBY/rZepuL5bdJWM=
-From: Customer Care <care@chinamailservice.com>
+	dkim=pass (4096-bit key, unprotected) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=emgUtO9l
+Received: from openrouter-r.lxd (2.general.fheimes.us.vpn [10.172.66.67])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-relay-canonical-1.canonical.com (Postfix) with ESMTPSA id 9A3D43F072;
+	Tue, 15 Dec 2026 15:37:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
+	s=20251003; t=1797349070;
+	bh=SCBPlsH/ytq+r2uPZWmoYFk9Qr3C/Jw2QOrsEZq9m2Q=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version;
+	b=emgUtO9laPKaIpIB1f8cXQenLyUuVVxJy+5q/NWahl3+XLhS7eq5FFhOwwQUbeWgJ
+	 yDD4ApX9Fj6YHvz+vt7+M+xVsj/bAy989pawLHhKqrDQod7YV0lDiSzVv10wXNc+3q
+	 k/96OX9p0rEdbuOm8a/Qcw+fHIcmD0zQh4GZqX66usBRJ5Loh9EyvU8yTkZMnNP7pS
+	 mKDwhYhBf8D0rh1WmpjERax9OJ+eky6mFPL70fGEA2zVAgbc34qdsmPESj8OfuAnTJ
+	 delcxNgSV4V1UyR3d92f0lquOrrGtaTnjZ5SgCf4DR7YnakW8YNUPzXL9uQFE/5PPH
+	 l+72/1eHaEMzJtJRaupI5g4XeNRQ5Kz/gXufJsRJTE4yFPyqASzY5HEwr2XiV0v4om
+	 fnO/OpPxqnr/G8lm1K8F4hhGsC6PxNa/lY5bzWKr6G5Ha/a0K0CNBoCsXBmduATwYZ
+	 nEE1IYnmTysh7O89lW+moiCJVVY3tVNZZXirVPigLYxL0cH6GdlPjK3Gna7p/oL+E6
+	 djPQlMvW94/50fJGdlTw+vDrKWfxbnM8IxXonY8CMYG3wRk7W12xdj24u/TR9vSWRE
+	 tR6iEpDNzdk4edSHh7aX2iSODyyENw0+RT9udkT8o5xwlHUjAVYXmuKdvUufDYK/kH
+	 x6jRHJ2R7TuVy3mBM8xp1Dxg=
+From: frank.heimes@canonical.com
 To: linux-trace-devel@vger.kernel.org
-Subject: =?UTF-8?Q?Scheduled_suspension_of_your_AWS_account=E2=80=8B=E2=80=8D?=
+Cc: Steven Rostedt <rostedt@goodmis.org>,
+	Benjamin Drung <benjamin.drung@canonical.com>,
+	Jamie Dolan <jldolan@us.ibm.com>
+Subject: [PATCH] libtracefs utest: Do not require four CPUs in the instance reset test
+Date: Tue, 15 Dec 2026 15:37:47 +0000
+Message-ID: <20261215153747.478104-1-frank.heimes@canonical.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-trace-devel@vger.kernel.org
 List-Id: <linux-trace-devel.vger.kernel.org>
 List-Post: <mailto:linux-trace-devel@vger.kernel.org>
@@ -65,24 +71,43 @@ List-Unsubscribe: <mailto:linux-trace-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-Message-ID: <010601a25f245a1d-a61ba804-6535-48bb-9c8d-d51394ee9af1-000000@ap-northeast-1.amazonses.com>
-Date: Thu, 10 Dec 2026 08:49:07 +0000
-Feedback-ID: ::1.ap-northeast-1.Ft7eluOYmSKQUkTcnI8PM+9Xat6Asi8qc1bS/8WgUkQ=:AmazonSES
-X-SES-Outgoing: 2026.12.10-23.251.234.3
+Content-Transfer-Encoding: 8bit
 
-Hello,
+From: Frank Heimes <frank.heimes@canonical.com>
 
-An unpaid balance on your AWS account has placed it in the suspension queue=
-. The suspension takes effect on 15 December 2026.
+The "instance reset" test writes the CPU mask "0f" to tracing_cpumask.
+The kernel rejects a mask with bits set for CPUs that are not possible
+(EOVERFLOW), so the test fails on a system with fewer than four possible
+CPUs, for example in a VM started with "qemu -smp 2".
 
-Sign in to your AWS console to settle the balance and remove the account fr=
-om suspension.
+The test only needs a mask that differs from the default one to check
+that tracefs_instance_reset() restores the default. Use CPU 0 only, which
+is valid on every system. As a side effect, the mask is now also checked
+on a system with exactly four CPUs, where "0f" is the default mask.
 
-Kind regards,
-Customer Care
+Signed-off-by: Frank Heimes <frank.heimes@canonical.com>
+---
+Found while testing libtracefs in qemu VMs for the Ubuntu packages (a VM
+started with "autopkgtest -- qemu --cpus 2" has two possible CPUs). Details,
+including test results: https://bugs.launchpad.net/bugs/2192721
 
-https://us-east-2-suspension-notice-c529.s3.us-east-2.amazonaws.com/account=
-/suspension.html
-=E2=80=8C=E2=80=8D
+ utest/tracefs-utest.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/utest/tracefs-utest.c b/utest/tracefs-utest.c
+index e48232c..615a94f 100644
+--- a/utest/tracefs-utest.c
++++ b/utest/tracefs-utest.c
+@@ -3123,7 +3123,8 @@ static void test_instance_reset(void)
+ 						      "schedule:stacktrace") > 0);
+ 	CU_TEST(tracefs_instance_file_write(instance, "set_ftrace_notrace",
+ 						      "schedule:stacktrace") > 0);
+-	CU_TEST(tracefs_instance_file_write(instance, "tracing_cpumask", "0f") > 0);
++	/* "0f" is rejected if there are fewer than four possible CPUs */
++	CU_TEST(tracefs_instance_file_write(instance, "tracing_cpumask", "1") > 0);
+ 	CU_TEST(tracefs_event_file_write(instance, "syscalls", "sys_exit_read", "trigger",
+ 						      "enable_event:kmem:kmalloc:1") > 0);
+ 	CU_TEST(tracefs_event_file_write(instance, "sched", "sched_switch", "filter",
+-- 
+2.53.0
+
