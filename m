@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797528167;
-	b=XelUGF21B7KIRB5h4BOMiW3vS73KrwbZKX23cUyA3hmoYtO6CXw+Jj86lN8qCm19E8P0
-	 SIT8+JC10NK8PbOfEjObAv9pMPvMAovZenG35R5DW4eGk0vf+drSsPGFNOtsZg4hwBdTW
-	 +zjDaPzQwrJEVqxfwtv5gvr5hh4OBxSmMVWR8KuP5HG+oC7n67Ba+ZvGXluH7erJw/nym
-	 lsZjNKSYouIZYQK+jn34WpUEId8//DHFT8IWOULhXPchKY3NH+vYWpUm5m2c3hhDtL/VJ
-	 az0yCZu8WAnbDl+Q9LUpivr3POfLM6GXQpZ1Hoz7xL0pteDvNYy8iHBE4m4OR0IYp6w==
+	t=1797528168;
+	b=uIeYnJX0A/bFJT00kjizmp6g7XMcCbTeuQ5y4hc+OzBgxnEgGE4CBEXZDnOnbB7vVLW0
+	 INNWIB5k5wBlGn/Ly9bpPrHIQ61fGs3Rumuu5YIrTkd9vaEGmFkfZOy3TpI/U2tJqLEFg
+	 CqSaaD7OTGfiwLVhEUr42rV3qMHYKx+G88HN/O/RNkanC8MRYKVxtKzX4Qedkr2NfrsqW
+	 zjEl6iI1n1QpgvVuvB0siIwWscbG4h6VdjnOD6Db4xR9Y/6cC6FZHYSTiZTK5LPPJlNvV
+	 G+K705SGJ57mfeZdWEj47oHYuCAsuY8pIO1bHGbAe0DP3CJha4uO24Ye8nWXNRa3kVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797528167;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797528168;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=4sj+KD+Je/b0hCKtrIr+ExZ4BPQSC5VNcragqLBL1VI=;
-	b=Dy+NmEe+qc+R1O4fNHhKyUCMdWjbQRhVWqNZvA7IfWhZUdNBzUmKwAzfgYUlpuekyuEo
-	 tkQ9aFObtBkfhzn0p1rFG3pvKmHAl8JHJGFEcW9Ln/SAmTCUP1JzPs1rj4uM4AkFC7+TS
-	 h2ws4OHu0IJUiTFH0czwV2CyaMrTcPZOBlR8AvTFu6vwhCD5hl37M+NWgoZybIhvSafjz
-	 BdFJQqXa+mkXgKNLSBKA+amYk2BtarB4xZGG/V+vTkXvCBoIVFjd0/rU4dKlKg1MweWA6
-	 8kuqE1P57RzawPHCLYf/OUV8glsEgQqvVCH6OXV1OJpWoaQj13W/VlCf/t/1Dz3BaJA==
+	bh=UaEbbHTQqyIs2R1MaLNyPAA0uyEXkwe4kjSoZ+/uv3I=;
+	b=vhxayQHeg/Q+lULFi/1lQDaeeHW1I/xBqW22OIt2Tw9ugS0FWcAJ5PJV9cAvJzbo6MRY
+	 9AMMKrZXGV+VPXIZtXDPty70Zcjg1AWFLgH0oYe/IEPh5Gn/XXNB9byAiNGRovQYlSGWR
+	 eNpMUhW5dhNwPJnp0n6O81dmJVNVUbefb2SdLcLBY++Gq1bh+Peukxcrjrd0zX3r754mT
+	 OHttKt3nxbXJlZzghLWPhO+GbiNIQ6txK6wiMizJgbYyHsYCKzxpmK+D5zB12SIqL99dn
+	 NGU8wFFzfESat69WtrAV8coGOnXX7e8RBi3NyCwCWv26GtiBQu43jrdq3bEfVbKolbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=bG2jZ2iI;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Cu3x10gm;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6760E606A687
-	for <linux-trace-devel@vger.kernel.org>; Thu, 17 Dec 2026 17:22:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6760E606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8A54606A684
+	for <linux-trace-devel@vger.kernel.org>; Thu, 17 Dec 2026 17:22:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8A54606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=bG2jZ2iI
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Cu3x10gm
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797528163;
+	s=mimecast20190719; t=1797528165;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=4sj+KD+Je/b0hCKtrIr+ExZ4BPQSC5VNcragqLBL1VI=;
-	b=bG2jZ2iIdcOFLWmGlSkFdb0u9tn438af+7HIdAcC/UtwJAAVV79CF2bfWDUD2QJt+EwKM1
-	AKVf1eulsTLskLb9JrmVVC6FD7KAeHp7GUchsgnQV/WkwbKie3Hpg6J7RyNBUU2OEeTjAp
-	ytG80Z3v+MMQ9OxGRPT36CCyqLuFmQ8=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+	bh=UaEbbHTQqyIs2R1MaLNyPAA0uyEXkwe4kjSoZ+/uv3I=;
+	b=Cu3x10gmPjOXvzVUPmppaU0MWy5MB8WjkoRghoVpMQcgZEx1/oyAg48fISHczUU7zo5HFt
+	6SfVVYhKVjyxJmY/zNOAhosu5SJGk/eXhPsQttAcBVp3vx3gYWu9tCEMrLaxPNL+a7Avqi
+	yCdBPPIQ4mY262yXdQPiYsKrDKa2Uwg=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-413-3JJ389jZPF2_2eQfcGSwYQ-1; Thu,
- 17 Dec 2026 17:22:39 +0000
-X-MC-Unique: 3JJ389jZPF2_2eQfcGSwYQ-1
-X-Mimecast-MFC-AGG-ID: 3JJ389jZPF2_2eQfcGSwYQ_1797528158
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-638-g4lL7pHEOTyu1FmVkAeGig-1; Thu,
+ 17 Dec 2026 17:22:41 +0000
+X-MC-Unique: g4lL7pHEOTyu1FmVkAeGig-1
+X-Mimecast-MFC-AGG-ID: g4lL7pHEOTyu1FmVkAeGig_1797528161
 Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 418C21965631;
-	Thu, 17 Dec 2026 17:22:38 +0000 (UTC)
+	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id E94E9180047A;
+	Thu, 17 Dec 2026 17:22:40 +0000 (UTC)
 Received: from jmarchan-thinkpadx1carbongen9.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 4433630000E7;
-	Thu, 17 Dec 2026 17:22:37 +0000 (UTC)
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id EDD1330000E7;
+	Thu, 17 Dec 2026 17:22:39 +0000 (UTC)
 From: Jerome Marchand <jmarchan@redhat.com>
 To: linux-trace-devel@vger.kernel.org
 Cc: Steven Rostedt <rostedt@goodmis.org>,
 	Jerome Marchand <jmarchan@redhat.com>
-Subject: [PATCH 29/40] libtracecmd: Prevent misaligned read memory access in the message code
-Date: Thu, 17 Dec 2026 18:21:43 +0100
-Message-ID: <20261217172154.749973-30-jmarchan@redhat.com>
+Subject: [PATCH 31/40] libtracecmd: Don't set errno to a negative value
+Date: Thu, 17 Dec 2026 18:21:45 +0100
+Message-ID: <20261217172154.749973-32-jmarchan@redhat.com>
 In-Reply-To: <20261217172154.749973-1-jmarchan@redhat.com>
 References: <20261217172154.749973-1-jmarchan@redhat.com>
 X-Mailing-List: linux-trace-devel@vger.kernel.org
@@ -81,57 +81,119 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
-ASAN warns about misaligned load access in msg_recv_trace_req_proxy()
-The issue is that we simply cast a char * as (unsigned int *) and
-dereference it to pass as argument to ntohl().
+In multiple place in the code, errno is set to a negative value. The
+habit of returning -ERRNO has obviously hidden those mistakes to our
+human eyes.
 
-Use memcpy() instead to first properly copy the data in a unsigned int
-that can be passed to ntohl(). Fix same issue in get_trace_req_args()
-too.
+Set errno to positive erro number.
 
 Signed-off-by: Jerome Marchand <jmarchan@redhat.com>
 ---
- lib/trace-cmd/trace-msg.c | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ lib/trace-cmd/trace-compress-zlib.c | 18 +++++++++---------
+ lib/trace-cmd/trace-compress-zstd.c |  2 +-
+ lib/trace-cmd/trace-input.c         |  6 +++---
+ 3 files changed, 13 insertions(+), 13 deletions(-)
 
-diff --git a/lib/trace-cmd/trace-msg.c b/lib/trace-cmd/trace-msg.c
-index a4efc847..332fee80 100644
---- a/lib/trace-cmd/trace-msg.c
-+++ b/lib/trace-cmd/trace-msg.c
-@@ -1265,7 +1265,8 @@ static int get_trace_req_args(char *buf, int length, int *argc, char ***argv)
- 		goto out;
+diff --git a/lib/trace-cmd/trace-compress-zlib.c b/lib/trace-cmd/trace-compress-zlib.c
+index 744a5c10..06274b6e 100644
+--- a/lib/trace-cmd/trace-compress-zlib.c
++++ b/lib/trace-cmd/trace-compress-zlib.c
+@@ -24,23 +24,23 @@ static int zlib_compress(void *ctx, const void *in, int in_bytes, void *out, int
+ 	switch (ret) {
+ 	case Z_OK:
+ 		if (obytes > INT_MAX) {
+-			errno = -ERANGE;
++			errno = ERANGE;
+ 			break;
+ 		}
+ 		return obytes;
+ 	case Z_BUF_ERROR:
+-		errno = -ENOBUFS;
++		errno = ENOBUFS;
+ 		break;
+ 	case Z_MEM_ERROR:
+-		errno = -ENOMEM;
++		errno = ENOMEM;
+ 		break;
+ 	case Z_STREAM_ERROR:
+-		errno = -EINVAL;
++		errno = EINVAL;
+ 		break;
+ 	case Z_ERRNO:
+ 		break;
+ 	default:
+-		errno = -EFAULT;
++		errno = EFAULT;
+ 		break;
  	}
  
--	nr_args = ntohl(*(unsigned int *)buf);
-+	memcpy(&nr_args, buf, sizeof(nr_args));
-+	nr_args = ntohl(nr_args);
- 	buf += sizeof(int);
- 	length -= sizeof(int);
+@@ -58,18 +58,18 @@ static int zlib_decompress(void *ctx, const void *in, int in_bytes, void *out, i
+ 	case Z_OK:
+ 		return obytes;
+ 	case Z_BUF_ERROR:
+-		errno = -ENOBUFS;
++		errno = ENOBUFS;
+ 		break;
+ 	case Z_MEM_ERROR:
+-		errno = -ENOMEM;
++		errno = ENOMEM;
+ 		break;
+ 	case Z_DATA_ERROR:
+-		errno = -EINVAL;
++		errno = EINVAL;
+ 		break;
+ 	case Z_ERRNO:
+ 		break;
+ 	default:
+-		errno = -EFAULT;
++		errno = EFAULT;
+ 		break;
+ 	}
  
-@@ -1313,7 +1314,7 @@ static int msg_recv_trace_req_proxy(struct tracecmd_msg_handle *msg_handle,
- {
- 	struct tracecmd_msg msg;
- 	unsigned int param_id;
--	int param_length;
-+	unsigned int param_length;
- 	ssize_t buf_len;
- 	char *p;
- 	int ret;
-@@ -1346,10 +1347,12 @@ static int msg_recv_trace_req_proxy(struct tracecmd_msg_handle *msg_handle,
- 	*trace_id = ntohll(msg.trace_req.trace_id);
- 	p = msg.buf;
- 	while (buf_len > 2 * sizeof(int)) {
--		param_id = ntohl(*((unsigned int *)p));
-+		memcpy(&param_id, p, sizeof(param_id));
-+		param_id = ntohl(param_id);
- 		p += sizeof(int);
- 		buf_len -= sizeof(int);
--		param_length = ntohl(*((unsigned int *)p));
-+		memcpy(&param_length, p, sizeof(param_length));
-+		param_length = ntohl(param_length);
- 		p += sizeof(int);
- 		buf_len -= sizeof(int);
- 		if (buf_len < param_length)
+diff --git a/lib/trace-cmd/trace-compress-zstd.c b/lib/trace-cmd/trace-compress-zstd.c
+index 0bf56c87..c0266a3e 100644
+--- a/lib/trace-cmd/trace-compress-zstd.c
++++ b/lib/trace-cmd/trace-compress-zstd.c
+@@ -43,7 +43,7 @@ static int zstd_decompress(void *ctx, const void *in, int in_bytes, void *out, i
+ 
+ 	ret = ZSTD_decompressDCtx(context->ctx_d, out, out_bytes, in, in_bytes);
+ 	if (ZSTD_isError(ret)) {
+-		errno = -EINVAL;
++		errno = EINVAL;
+ 		return -1;
+ 	}
+ 
+diff --git a/lib/trace-cmd/trace-input.c b/lib/trace-cmd/trace-input.c
+index 23b74b71..21ff94b9 100644
+--- a/lib/trace-cmd/trace-input.c
++++ b/lib/trace-cmd/trace-input.c
+@@ -1913,7 +1913,7 @@ static int get_page(struct tracecmd_input *handle, int cpu,
+ 		return -1;
+ 
+ 	if (offset & (handle->page_size - 1)) {
+-		errno = -EINVAL;
++		errno = EINVAL;
+ 		tracecmd_critical("bad page offset %llx", offset);
+ 		return -1;
+ 	}
+@@ -1921,7 +1921,7 @@ static int get_page(struct tracecmd_input *handle, int cpu,
+ 	if (offset < handle->cpu_data[cpu].file_offset ||
+ 	    offset > handle->cpu_data[cpu].file_offset +
+ 	    handle->cpu_data[cpu].file_size) {
+-		errno = -EINVAL;
++		errno = EINVAL;
+ 		tracecmd_critical("bad page offset %llx", offset);
+ 		return -1;
+ 	}
+@@ -2268,7 +2268,7 @@ tracecmd_set_cpu_to_timestamp(struct tracecmd_input *handle, int cpu,
+ 	off_t start, end, next;
+ 
+ 	if (cpu < 0 || cpu >= handle->cpus) {
+-		errno = -EINVAL;
++		errno = EINVAL;
+ 		return -1;
+ 	}
+ 
 -- 
 2.56.1
 
