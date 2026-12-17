@@ -1,72 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797528160;
-	b=HoANqMinovDjHqGGOPJdQFpvObKugEsIQjFGl8TQ27+zHGp1Ygi2xNQWkpzl5OxJWSd8
-	 V7+rDTQoqIY6ZWyz1OITHgf9JFJdBFbxBXQj+JFl51wDbtnJJs4o3Atuekn9xq7ZX6aK3
-	 xaIz0P4rKFhB4DaYJm4fZ0VB9JXJB1145jDGRSr9KvbLBB/4IG/OoUF6tKFGuSorKTFiv
-	 mG+tAyEojkI5JZEGUht92Ac/26Yy3hovsevfz66jlJn4VD96C5hsY3EZpHZcTjkUPuBY5
-	 joLayHvPQscmrtsFcpaDUsQwe5m5vz6/FhdMWRhud8D3y84J/xMS8MgnOnjM8Imal4Q==
+	b=lIhZ1Uf6KaSWKgMG7Dp3J5wvPh6hQLqpx6TlDhqnYFEe7+/YYzagmAs+nM87ogVTWY2B
+	 ACMGv2JiZepRKqkBpRxy6LJYpimClmIUsheBT/71TMJlau1pce2TMDxM/GHsXDq0jGX+t
+	 9jF9MHg/Gi4m/hixni+YIf5w3+M7Td4Vo0VZ+jhaJYuHX2LncZ8j186lhCIh91/FCDdUB
+	 1Ri6Hv1WseK6ADm+829sOMV46rZzAajwlni5b+Nrpv9S8TYSqERZxp7bg4SSIZVgf+YP0
+	 uCMTEUhm2Bf7muYb8HTYDg7z6YqFqkb5mRU3ptR+gDxdmMwvOt55wrsoGh9+ex+ZyIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797528160;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=xST8Iqsvh4YJVDCy7yOdJYbCK2J9w+w4Nus/qGcDPNQ=;
-	b=AqzXqTJNoKe6UEjJHexLobC913HaBFRvxCxYNMHnOFuGa5EsX5rwNGluHfK5dsFpFFRt
-	 wcOeZzsVjyer6mpKKtEJkXt3+4k1u25XoSXV6KzFtjLmqCffYzn9NmRxLsNkJWKkJy9T1
-	 nWZOhcmqyAFl/vYGbGNXaSbP8ClHSQFWztvZtvXmVhnokapjuY1LomrDvDvUl46WZ3hCP
-	 +rDtNZKk8jvjomttY6rSf9xqpeF5NjJzEjQGnCt/m0b/6hhuGRj7FjRWb2DFwpVtszLbp
-	 /0H4QBqTAC27TV+lw3FYaWUpvrhQas26evVdKPvrul+3mGTj3hQX/BHkdddheoqch9A==
+	bh=fjuXwH037smclLusZqJHw26NzwzJIBPQIajIF3Iw1Cg=;
+	b=uFIFOgVVTpCJONTjOIa7rtUFIEHMpNqIELS1JvoOwygUXZgrqPa9BxUEigqoa2Dk9SVH
+	 8tMGoE/0wTSI5zwhOBKSJFbIDi5RYW9PqnlPi+b3O5tS1GjNXuZNN5BkWipg6C8bHKvfx
+	 EG+8PdGbRCrtPXrTLi+r/ozehyNwfdNDrAu7LwZN8vsxuIBJjH7SC/XLdTa/Ao04gomWw
+	 7AGJUbtCYdbOarEIrW+E9q7IURpvwfVSzo8KpNHUcpfwDrDvrpQWEGiahpvJTOfXvQfSh
+	 6qj+WRdG5zD+hVlHwdGKQxofVweb9tmBr+97LkzZAEQXYoR9seFYvSUb15Mg96SArkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DX3H2lkD;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VkKEuOeD;
 	arc=none smtp.remote-ip=170.10.133.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 861C4606A688
-	for <linux-trace-devel@vger.kernel.org>; Thu, 17 Dec 2026 17:22:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 861C4606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1ACA606A33E
+	for <linux-trace-devel@vger.kernel.org>; Thu, 17 Dec 2026 17:22:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1ACA606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DX3H2lkD
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VkKEuOeD
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797528158;
+	s=mimecast20190719; t=1797528151;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=xST8Iqsvh4YJVDCy7yOdJYbCK2J9w+w4Nus/qGcDPNQ=;
-	b=DX3H2lkDznftHc3m4RrPVansnwbb+ajlGwRJ3mHFv8kAp6zsa3DsmT2euVFVRiDEq3AMtv
-	+6/Ivxzd0IUUAfQNH/POGqrLHRZvsfD4rZcuEPkdFtqHrEmk6eqyRCW+CcOYmtBsly2606
-	oNy8SrTw54/6x9GsVmHS6jUzZ45oQwE=
+	bh=fjuXwH037smclLusZqJHw26NzwzJIBPQIajIF3Iw1Cg=;
+	b=VkKEuOeDksRX2dj/zJcfwuqpdO/qwKbCJSNtGNJq6qkKoNcaKs8GFv3Fd6nz6VomcWe+qh
+	hd0b5o/k/sHd/Qh2+pcf4b9wOvP2BMuJJivW+uHlaalvAIJ+ax6gIvsEBzac7cbVVdc9D4
+	XZz1KTErcCf7kaIZvfDcOlfeeewkQuc=
 Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-650-C2taRAYWP3Swp4-gWA2upw-1; Thu,
- 17 Dec 2026 17:22:36 +0000
-X-MC-Unique: C2taRAYWP3Swp4-gWA2upw-1
-X-Mimecast-MFC-AGG-ID: C2taRAYWP3Swp4-gWA2upw_1797528155
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-78-bJdsqkVrOy6U9mvPexEl3w-1; Thu,
+ 17 Dec 2026 17:22:29 +0000
+X-MC-Unique: bJdsqkVrOy6U9mvPexEl3w-1
+X-Mimecast-MFC-AGG-ID: bJdsqkVrOy6U9mvPexEl3w_1797528148
 Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 7FC59180034F;
-	Thu, 17 Dec 2026 17:22:35 +0000 (UTC)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id A725A1800353;
+	Thu, 17 Dec 2026 17:22:28 +0000 (UTC)
 Received: from jmarchan-thinkpadx1carbongen9.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 8255530000E7;
-	Thu, 17 Dec 2026 17:22:34 +0000 (UTC)
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id A1A513001076;
+	Thu, 17 Dec 2026 17:22:27 +0000 (UTC)
 From: Jerome Marchand <jmarchan@redhat.com>
 To: linux-trace-devel@vger.kernel.org
 Cc: Steven Rostedt <rostedt@goodmis.org>,
 	Jerome Marchand <jmarchan@redhat.com>
-Subject: [PATCH 27/40] libtracecmd: Rejects chunk size that are not multiple of page size
-Date: Thu, 17 Dec 2026 18:21:41 +0100
-Message-ID: <20261217172154.749973-28-jmarchan@redhat.com>
+Subject: [PATCH 22/40] libtracecmd: Prevent and out-of-bound access in read_copy_data()
+Date: Thu, 17 Dec 2026 18:21:36 +0100
+Message-ID: <20261217172154.749973-23-jmarchan@redhat.com>
 In-Reply-To: <20261217172154.749973-1-jmarchan@redhat.com>
 References: <20261217172154.749973-1-jmarchan@redhat.com>
 X-Mailing-List: linux-trace-devel@vger.kernel.org
@@ -81,41 +81,31 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
-When chunk sizes are no aligned on page size, read_zpage() can returns
-a pointer to a memory region that is smaller than a page. The current
-code seem to try to address the case when chunk->size < page_size, but
-only that one. Reading from a malformed trace file could lead to error
-such as out-of-bound access or null pointer dererefence later on.
+read_copy_data() takes a unsigned long long size argument, which on
+some arches could exceed size_t capacity and wrap around  SIZE_MAX.
+Thus, the buffer allocated by malloc could be smaller than expected
+leading to out-of-bound access later on.
 
-AFAICT, there is no reason to encounter a chunck size that isn't a
-multiple of page_size.
-
-Have zpage_read() fails when it encounters chunk size that are not
-multiple of page size. Also make sure it's strictly positive.
+Check that size does not exceed SIZE_MAX in read_copy_data().
 
 Signed-off-by: Jerome Marchand <jmarchan@redhat.com>
 ---
- lib/trace-cmd/trace-input.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ lib/trace-cmd/trace-input.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/lib/trace-cmd/trace-input.c b/lib/trace-cmd/trace-input.c
-index 5728b370..23b74b71 100644
+index b36a631f..58078de9 100644
 --- a/lib/trace-cmd/trace-input.c
 +++ b/lib/trace-cmd/trace-input.c
-@@ -1466,7 +1466,12 @@ static void *read_zpage(struct tracecmd_input *handle, int cpu, off_t offset)
- 	if (!chunk)
- 		return NULL;
+@@ -5409,6 +5409,8 @@ static int read_copy_data(struct tracecmd_input *in_handle,
+ {
+ 	char *buf;
  
--	size = handle->page_size > chunk->size ? handle->page_size : chunk->size;
-+	size = chunk->size;
-+	if (size <= 0 || size % handle->page_size) {
-+		tracecmd_critical("Invalid chunk size!");
-+		return NULL;
-+	}
-+
- 	map = malloc(size);
- 	if (!map)
- 		return NULL;
++	if (size > SIZE_MAX)
++		return -1;
+ 	buf = malloc(size);
+ 	if (!buf)
+ 		return -1;
 -- 
 2.56.1
 
