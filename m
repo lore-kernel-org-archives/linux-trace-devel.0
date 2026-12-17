@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797528165;
-	b=YSX1lKiD8laC3E0mt9f3k/fMfS2ey10qK0rcd2fY5QnsrDmJcHJYEOXKLcNVv5lkmTVR
-	 0Ep5uvPfxOzFkYfRQOvN9DpccV2tvTy4x6rmw1XfARAxI3YrfoGv9Ft8BafCfAJGHULoQ
-	 SECU/wFr5j//GmozqdSJfKiHBdzgrdwhB7z8CxTe5Jf9vp0/N9ACU4JFxX66iCP+G6Cez
-	 WD4cDUWZik8q+OuOYYF/hEaTpW4p+KHbKy6iFrOVMeVlsLPyVjn6Wk5kqJjaT9WO/5oFo
-	 yn+63EH1QT6urMi479B4LoFQQLz6wxwFHp2QQuJTmXM2wrnxfBNsv3yp7bMBA+vc1Ag==
+	t=1797528167;
+	b=XelUGF21B7KIRB5h4BOMiW3vS73KrwbZKX23cUyA3hmoYtO6CXw+Jj86lN8qCm19E8P0
+	 SIT8+JC10NK8PbOfEjObAv9pMPvMAovZenG35R5DW4eGk0vf+drSsPGFNOtsZg4hwBdTW
+	 +zjDaPzQwrJEVqxfwtv5gvr5hh4OBxSmMVWR8KuP5HG+oC7n67Ba+ZvGXluH7erJw/nym
+	 lsZjNKSYouIZYQK+jn34WpUEId8//DHFT8IWOULhXPchKY3NH+vYWpUm5m2c3hhDtL/VJ
+	 az0yCZu8WAnbDl+Q9LUpivr3POfLM6GXQpZ1Hoz7xL0pteDvNYy8iHBE4m4OR0IYp6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797528165;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797528167;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=ubXHOipTOepv4ikk0kapvM6sNM9WT1RBL1N5meckVFs=;
-	b=NF87x5XIzalNxkrJMwGLzjfdYnDCEAEhE7LgYHu5okrZgFRQZ3VkIPwNjJW5PEjbIRNX
-	 QF7lDCHwc/zuNPZW8mtA+63/4r1WXNoawPAP+ZBtDjl3QSUmkTuyDd2U8Owmp1Yo7CsnI
-	 L7kpTgQVQaQB5wDSDnqNfvMT2QJtRT7C4ZqvFxPhAuxwjIJPT89dMPNUzPWn7jtkg5VLL
-	 XDDsRJtBgZ3b4RlChiYD4hb8t5RKXemxjh0nIwTInhasvyuRspAJMXq/FRM4IMBOf+ZMg
-	 rNQ9+se9bIktDjccoyizRfM8iTO+4OOkaC5yIO+GFd/ePWLDBlJ2V8su5PhWK6dJAMw==
+	bh=4sj+KD+Je/b0hCKtrIr+ExZ4BPQSC5VNcragqLBL1VI=;
+	b=Dy+NmEe+qc+R1O4fNHhKyUCMdWjbQRhVWqNZvA7IfWhZUdNBzUmKwAzfgYUlpuekyuEo
+	 tkQ9aFObtBkfhzn0p1rFG3pvKmHAl8JHJGFEcW9Ln/SAmTCUP1JzPs1rj4uM4AkFC7+TS
+	 h2ws4OHu0IJUiTFH0czwV2CyaMrTcPZOBlR8AvTFu6vwhCD5hl37M+NWgoZybIhvSafjz
+	 BdFJQqXa+mkXgKNLSBKA+amYk2BtarB4xZGG/V+vTkXvCBoIVFjd0/rU4dKlKg1MweWA6
+	 8kuqE1P57RzawPHCLYf/OUV8glsEgQqvVCH6OXV1OJpWoaQj13W/VlCf/t/1Dz3BaJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=EhbzcrKW;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=bG2jZ2iI;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC7EB606A688
-	for <linux-trace-devel@vger.kernel.org>; Thu, 17 Dec 2026 17:22:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC7EB606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6760E606A687
+	for <linux-trace-devel@vger.kernel.org>; Thu, 17 Dec 2026 17:22:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6760E606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=EhbzcrKW
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=bG2jZ2iI
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797528162;
+	s=mimecast20190719; t=1797528163;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=ubXHOipTOepv4ikk0kapvM6sNM9WT1RBL1N5meckVFs=;
-	b=EhbzcrKWejhOsu+H+fiQLiAcnSvZCpXQF3NiHSLPd07++2CZ6e2kfxUH9GT2eZ+sGv6g05
-	YLd6XP3gVv9fC/KYHFOhcC7ojCvHj9vwVr/EshPN2kkwsxG3luTI7t7ejOSyfVQjqv9C+Z
-	CAyPZ3c0CdVvl7PaXPTKFUCDcFRxvUA=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+	bh=4sj+KD+Je/b0hCKtrIr+ExZ4BPQSC5VNcragqLBL1VI=;
+	b=bG2jZ2iIdcOFLWmGlSkFdb0u9tn438af+7HIdAcC/UtwJAAVV79CF2bfWDUD2QJt+EwKM1
+	AKVf1eulsTLskLb9JrmVVC6FD7KAeHp7GUchsgnQV/WkwbKie3Hpg6J7RyNBUU2OEeTjAp
+	ytG80Z3v+MMQ9OxGRPT36CCyqLuFmQ8=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-692-b00tNrf4OXOWYfcW5npqHA-1; Thu,
- 17 Dec 2026 17:22:37 +0000
-X-MC-Unique: b00tNrf4OXOWYfcW5npqHA-1
-X-Mimecast-MFC-AGG-ID: b00tNrf4OXOWYfcW5npqHA_1797528157
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-413-3JJ389jZPF2_2eQfcGSwYQ-1; Thu,
+ 17 Dec 2026 17:22:39 +0000
+X-MC-Unique: 3JJ389jZPF2_2eQfcGSwYQ-1
+X-Mimecast-MFC-AGG-ID: 3JJ389jZPF2_2eQfcGSwYQ_1797528158
 Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id DF98D18004FE;
-	Thu, 17 Dec 2026 17:22:36 +0000 (UTC)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 418C21965631;
+	Thu, 17 Dec 2026 17:22:38 +0000 (UTC)
 Received: from jmarchan-thinkpadx1carbongen9.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id DA28830000E7;
-	Thu, 17 Dec 2026 17:22:35 +0000 (UTC)
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 4433630000E7;
+	Thu, 17 Dec 2026 17:22:37 +0000 (UTC)
 From: Jerome Marchand <jmarchan@redhat.com>
 To: linux-trace-devel@vger.kernel.org
 Cc: Steven Rostedt <rostedt@goodmis.org>,
 	Jerome Marchand <jmarchan@redhat.com>
-Subject: [PATCH 28/40] libtracecmd: Prevent misalign write access in make_trace_req_protos()
-Date: Thu, 17 Dec 2026 18:21:42 +0100
-Message-ID: <20261217172154.749973-29-jmarchan@redhat.com>
+Subject: [PATCH 29/40] libtracecmd: Prevent misaligned read memory access in the message code
+Date: Thu, 17 Dec 2026 18:21:43 +0100
+Message-ID: <20261217172154.749973-30-jmarchan@redhat.com>
 In-Reply-To: <20261217172154.749973-1-jmarchan@redhat.com>
 References: <20261217172154.749973-1-jmarchan@redhat.com>
 X-Mailing-List: linux-trace-devel@vger.kernel.org
@@ -81,43 +81,57 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
-ASAN warns about misaligned store in make_trace_req_protos(). The
-issue is we copying an unsigned int to char * pointer which is not
-garanted to be properly aligned with an (nsigned int *) cast.
+ASAN warns about misaligned load access in msg_recv_trace_req_proxy()
+The issue is that we simply cast a char * as (unsigned int *) and
+dereference it to pass as argument to ntohl().
 
-Use memcpy() instead.
+Use memcpy() instead to first properly copy the data in a unsigned int
+that can be passed to ntohl(). Fix same issue in get_trace_req_args()
+too.
 
 Signed-off-by: Jerome Marchand <jmarchan@redhat.com>
 ---
- lib/trace-cmd/trace-msg.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ lib/trace-cmd/trace-msg.c | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
 diff --git a/lib/trace-cmd/trace-msg.c b/lib/trace-cmd/trace-msg.c
-index 1abfbba8..a4efc847 100644
+index a4efc847..332fee80 100644
 --- a/lib/trace-cmd/trace-msg.c
 +++ b/lib/trace-cmd/trace-msg.c
-@@ -1077,6 +1077,7 @@ static int make_trace_req_protos(char **buf, int *size,
+@@ -1265,7 +1265,8 @@ static int get_trace_req_args(char *buf, int length, int *argc, char ***argv)
+ 		goto out;
+ 	}
+ 
+-	nr_args = ntohl(*(unsigned int *)buf);
++	memcpy(&nr_args, buf, sizeof(nr_args));
++	nr_args = ntohl(nr_args);
+ 	buf += sizeof(int);
+ 	length -= sizeof(int);
+ 
+@@ -1313,7 +1314,7 @@ static int msg_recv_trace_req_proxy(struct tracecmd_msg_handle *msg_handle,
  {
- 	int protos_size = 1;
- 	size_t buf_size;
-+	unsigned int tmp;
- 	char **names;
- 	char *nbuf;
+ 	struct tracecmd_msg msg;
+ 	unsigned int param_id;
+-	int param_length;
++	unsigned int param_length;
+ 	ssize_t buf_len;
  	char *p;
-@@ -1095,9 +1096,11 @@ static int make_trace_req_protos(char **buf, int *size,
- 	p = nbuf + *size;
- 	memset(p, 0, buf_size);
- 
--	*(unsigned int *)p = htonl(TRACE_REQUEST_TSYNC_PROTOS);
-+	tmp = htonl(TRACE_REQUEST_TSYNC_PROTOS);
-+	memcpy(p, &tmp, sizeof(tmp));
- 	p += sizeof(int);
--	*(unsigned int *)p = htonl(protos_size);
-+	tmp = htonl(protos_size);
-+	memcpy(p, &tmp, sizeof(tmp));
- 	p += sizeof(int);
- 
- 	names = protos->names;
+ 	int ret;
+@@ -1346,10 +1347,12 @@ static int msg_recv_trace_req_proxy(struct tracecmd_msg_handle *msg_handle,
+ 	*trace_id = ntohll(msg.trace_req.trace_id);
+ 	p = msg.buf;
+ 	while (buf_len > 2 * sizeof(int)) {
+-		param_id = ntohl(*((unsigned int *)p));
++		memcpy(&param_id, p, sizeof(param_id));
++		param_id = ntohl(param_id);
+ 		p += sizeof(int);
+ 		buf_len -= sizeof(int);
+-		param_length = ntohl(*((unsigned int *)p));
++		memcpy(&param_length, p, sizeof(param_length));
++		param_length = ntohl(param_length);
+ 		p += sizeof(int);
+ 		buf_len -= sizeof(int);
+ 		if (buf_len < param_length)
 -- 
 2.56.1
 
