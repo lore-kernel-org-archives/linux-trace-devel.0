@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797528169;
-	b=VD4rrs2nYlAvWn+8g0QlgXNO/3xGS5M6u71aKLN5tUMaIeMWvtdkulVe1M6cqC2SgPM8
-	 8vEeuNHCCdPbU5brVv9C3HdpbXqEyNpGHLoOsytarXeLwSmxhOOg7MrF67JRuHidgIkbG
-	 o6wajDmVsMJmP0jg+HlegnW6emVmfZN719jK1jFfbFgIHABYzomrxpGPmVgenARlkg/I0
-	 5DlDOLFSasYEqkvX7wTKHEn4uHcD3q+d5peFDRvBjjLS0q37/t5pUCyHYkFrRuKmFEFxs
-	 VMsglB13JADDeUcVbLEIudS1GaONbQJUXe7ql4fCuNI5c+ktv4e3Iw04AVdpL6mWL3g==
+	t=1797528170;
+	b=WO382szKaGVKDVt0bnalusDuvBNAs1I1zSzZon8qA+01BOaJhYt5tITYBGBftZQUcGsX
+	 nhX9IzX/2lB21JCFAZQzNWofWzUqqLTkj0ZUf2PKj0yx9UaYHGT1ZV+KK3cmyJ1OCvui7
+	 CtmVstGGiIUVln7raLQK2LrG4gdvsMLO4vnSc5Wly3uyPEKm1Mb87CykQFppWvA/z3clN
+	 VdI3sFrDX9mYlSXWe72r+3ZZHxnE62S91jRXrtM30iZoHaxSQD703UNcZfckBI6Ydz2da
+	 AbKNZ3fdeGAy6Im6ZQkqJWROD9r/AzrLA7mkKmH7BmeS/X1JHSJvMa4vjnzq/IdAitg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797528169;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797528170;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=dWgie9zpOAEE9tgL5sOotdfGlK43pR+GqM0js85Fg6c=;
-	b=SBFsnnMIprvRz6w1OjZUrDz953hYTba5vl10EsAFrWfALJ1aIZ8H4puXZP9k7Vh+rXSz
-	 0JkNj11Xx8BfLmtGmSKLf6nlihlv1B+nM9+COBk4kf/CmAufeD/tX9L3Vi35j6BsIJy5F
-	 zdkiSYpBSioU9thl0e0tEDNKIzaYJ6furywcqBwqhHtrqwiPJsiRNeHPti0chVFsUME8Q
-	 LVPHQZQgUGko9sFs2tgGq5Daw9XqQLTsw92fC/8iHU+rRCeMsKzbjEN7ttK4nad6Cfmoi
-	 hBQ1TE+BQjBW7Q3w62tjCo74ND30Z+BkDNG60HdG/exv+BPJB5HEphSJ76q9aKmVaWA==
+	bh=kR0DROj9aM1aB+/yiYkFURXkmK0uGrw4yvlExQV+7m0=;
+	b=0xA8bhnM9zJgORM0jcLsgKcsuCTdoOt7ERXWDIKI4Jyu+KpXibsRQsLJoJKKP0VKx86q
+	 YWdHj30TkSH0SWcC3YhoH9/LM62M9pPKV/lEOsIDw8Wa22crf6+8NDdnfiByhHPo04/Cy
+	 9bzhXyhJuDeN+Qw9al+A3/g/wkiRsNHYU7Yr8rovV44xuZowsTD6QBZPYjTWS9U9IAxUG
+	 Lb8MkVvHYWyS+amU+01XqQe22V3Lu2VBQT4ak9zBu+Q3Ev2ywp83uNMQb0bQMDaX0auAn
+	 1gis+fNAYrfTZh2EIOt5ZUTJxGPGift6AhoJfcK9mlnURD493f/pDqmaPo0kA/M2Vew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FDgspGgP;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=QTWvnYxO;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3153A606A683
-	for <linux-trace-devel@vger.kernel.org>; Thu, 17 Dec 2026 17:22:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3153A606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52DDF606A337
+	for <linux-trace-devel@vger.kernel.org>; Thu, 17 Dec 2026 17:22:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52DDF606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FDgspGgP
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=QTWvnYxO
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
 	s=mimecast20190719; t=1797528167;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=dWgie9zpOAEE9tgL5sOotdfGlK43pR+GqM0js85Fg6c=;
-	b=FDgspGgPIeQna0ZZcyzvVEITJcYFc56j4SDDqNw3sMX43PdX8+E7kH80YM2ASmbmYbiMxQ
-	OuCV2mqvuBm9MVD+JQJCAr3O6VpqHGCa7l5tGu/hz+LA1ust6D6Hh68ocAXhEZ59YZQiai
-	W7NwVbs7SQ35s/lPGMk2fhfpebxC810=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+	bh=kR0DROj9aM1aB+/yiYkFURXkmK0uGrw4yvlExQV+7m0=;
+	b=QTWvnYxOsbVLZEZbF87Eev/AVI23q1ZmS4FSOxdgutvd8NafK4SzKmCkSJesioCbJF/SyM
+	2gNV2AUxnJLc/LTqI2VC1eEOXayfHglxxULapYjuTKz8J3xR1g7fY2c14zhz+HAs+r6Mby
+	X8RijbboyMT4W1pm6fMQcvz9lgu4cy0=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-80-SoDArPcvPWeaSxBaR-lslQ-1; Thu,
- 17 Dec 2026 17:22:44 +0000
-X-MC-Unique: SoDArPcvPWeaSxBaR-lslQ-1
-X-Mimecast-MFC-AGG-ID: SoDArPcvPWeaSxBaR-lslQ_1797528163
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-641-omNjPZIaN_W70MbrOXoMaA-1; Thu,
+ 17 Dec 2026 17:22:43 +0000
+X-MC-Unique: omNjPZIaN_W70MbrOXoMaA-1
+X-Mimecast-MFC-AGG-ID: omNjPZIaN_W70MbrOXoMaA_1797528162
 Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id B299718003FD;
-	Thu, 17 Dec 2026 17:22:43 +0000 (UTC)
-Received: from jmarchan-thinkpadx1carbongen9.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id ACF6E30000E7;
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 530E919560A2;
 	Thu, 17 Dec 2026 17:22:42 +0000 (UTC)
+Received: from jmarchan-thinkpadx1carbongen9.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 4DBF630000E7;
+	Thu, 17 Dec 2026 17:22:41 +0000 (UTC)
 From: Jerome Marchand <jmarchan@redhat.com>
 To: linux-trace-devel@vger.kernel.org
 Cc: Steven Rostedt <rostedt@goodmis.org>,
 	Jerome Marchand <jmarchan@redhat.com>
-Subject: [PATCH 33/40] libtracecmd: Check that nr_args isn't zero in get_trace_req_args()
-Date: Thu, 17 Dec 2026 18:21:47 +0100
-Message-ID: <20261217172154.749973-34-jmarchan@redhat.com>
+Subject: [PATCH 32/40] trace-cmd agent: Prevent null pointer dereference in agent_handle()
+Date: Thu, 17 Dec 2026 18:21:46 +0100
+Message-ID: <20261217172154.749973-33-jmarchan@redhat.com>
 In-Reply-To: <20261217172154.749973-1-jmarchan@redhat.com>
 References: <20261217172154.749973-1-jmarchan@redhat.com>
 X-Mailing-List: linux-trace-devel@vger.kernel.org
@@ -81,32 +81,32 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
-In get_trace_req_args(), if we receive a zero nr_args, the function
-nonetheless succeed and return a non-null argv although it is empty.
-Also args_buf is leaked in that case.
+In agent_handle() argv is initialised to NULL and only assigned by
+tracecmd_msg_recv_trace_req()/_proxy() when a TRACE_REQUEST_ARGS param
+is present. However, the cleanup path unconditionally does
+free(argv[0]).
 
-Have get_trace_req_args() fails if nr_args is zero.
+Check that argc > 0 before freeing argv[0].
 
 Signed-off-by: Jerome Marchand <jmarchan@redhat.com>
 ---
- lib/trace-cmd/trace-msg.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ tracecmd/trace-agent.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/lib/trace-cmd/trace-msg.c b/lib/trace-cmd/trace-msg.c
-index 332fee80..8739b1b7 100644
---- a/lib/trace-cmd/trace-msg.c
-+++ b/lib/trace-cmd/trace-msg.c
-@@ -1267,6 +1267,10 @@ static int get_trace_req_args(char *buf, int length, int *argc, char ***argv)
- 
- 	memcpy(&nr_args, buf, sizeof(nr_args));
- 	nr_args = ntohl(nr_args);
-+	if (nr_args == 0) {
-+		ret = -EINVAL;
-+		goto out;
-+	}
- 	buf += sizeof(int);
- 	length -= sizeof(int);
- 
+diff --git a/tracecmd/trace-agent.c b/tracecmd/trace-agent.c
+index 10a10464..3c2a9e64 100644
+--- a/tracecmd/trace-agent.c
++++ b/tracecmd/trace-agent.c
+@@ -267,7 +267,8 @@ static void agent_handle(int sd, int nr_cpus, int page_size,
+ 		free(tsync_protos->names);
+ 		free(tsync_protos);
+ 	}
+-	free(argv[0]);
++	if (argc > 0)
++		free(argv[0]);
+ 	free(argv);
+ 	free(ports);
+ 	free(fds);
 -- 
 2.56.1
 
