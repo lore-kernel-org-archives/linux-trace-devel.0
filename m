@@ -1,55 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798052728;
-	b=RdIZ3MFF2VLVFpkSK9AgoUGuafoLj3/ITfB30e0MbhB42w93a1Auc/pdGb+ZUeiS0dKF
-	 dswZig0h9maocTumzEopbGGYnOIyVDQF1j3f3uq7eWBhASjVs8ebU3gYc9YxSOJms6rAQ
-	 d0Gr1DOvVzKtCvJz5AjZdqNICvGBzd0CyPF6gjZcrA6CULgP9rGqBTp7UGagKXxcdbcW4
-	 pRNRH+hPpcRkk+G5R/BNNcG8bHEEbCequKggAN9alWwoY79rZdlbwGaBeuzg46MAI9/lZ
-	 iU3u7jP2IkZ502+FG+IZc8RNB/WaRYhSpZS5MfZdKvxjXn+gS/mS4OCPwNjGKm3eESQ==
+	t=1798055510;
+	b=2O6CiLBBcBNIZDLGKnFObgo4r60jlslwAbnstmEVJp+7aAf2wE0dFpMNYs5dlD9L4XK8
+	 UatpVeB85SU6lNbs6PAaXO5qpnoYS+EV5GlbA7MdNQNk0QtC4o6n4azzA0MX/msXO6bkE
+	 7UCsN3Lwn4n87i8PM0bh7gwOahEyGjtkhraFezjkI4ojZGO3atonIJk46DSNGPa167Y8J
+	 5TDx3XE6pNrVMyi4TcuJAOboAFL01fMxoogmd5y26ZrF/dO0b4s7XKKxonRQnBA+a2djT
+	 8hbCpAhq1/8CetCD5ENrEb24C87x6yaZLrZdFJwPlVXy1zFCs1TmUKSF5+HzpQdVq9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798052728;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Rspamd-Server:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=96AGIGvjGS+tIg2HSEjOYrqY+oj1aLQqF0HJmFjUpoc=;
-	b=Zdas29WAW033DjyLdvIWjeuqv8jAEfYTES5apAIgpufxRIcHQUQpYgu2jicnwzNQauVR
-	 08R1/XMCE1M+tzpYe0INqrEt98OBfA9G/KXMxXFnJzwrin5QTq0FXLD7lI0x0u83A9IUs
-	 wsb0N9IHvVNh4Za2mnxFfKePt7q6rtwa30X7JslYVaZfieZsuqEjYXx5jqn5WsR6ca5iu
-	 cUNVGXH1Pmw37cG/CDQCRo1uU6t90IC8D4TPD8PEQZkHzKPuQzju8lhib0A8B6IZxfeEO
-	 ARZU2Jm9yRws27WTIyoUAT+BkiqVTSNJKaEtn58+n7LsQaDrn4npM6Z4I0wN/0idUEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798055510;
+	h=DMARC-Filter:Received:Received:Date:From:To:Subject:Message-ID:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Stat-Signature:X-Spam-Status:
+	 X-Session-Marker:X-Session-ID:DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=dguODB+t95A//n68eNbu8YsUR7KmtQvgBgwvC3u+1l4=;
+	b=seEg+xc3boOF649NMcZsD0DYORbMb5WI8WoAhFQUiDoYVZWcNrzLyNTL1ojjwVTdmr72
+	 6ab+6ecrYO4UByXrMJ+v/87oL+dqhYCiFKz3/gVNGt6xV1FfBqiqAVdj6OnKnOQ+3aqGP
+	 yrluv2PXr4Q00akBBJ9ruYpMDokENtOjGqMej56BgA7xulyddKxvIjW1e0YRYfaAZvo7r
+	 rO8M5uY+VHhtqe0WnPHb5o+GlQ13VYlaaQbmm8fv1HHUpWhr+O8hLdofyc1r4wWWB4Wz1
+	 XkvIpEFYNZ9iIbgvZCkV4UPycEMu9OyMJhcnCXaic0Chu3/DB/Ua4cJysQ5Ex/la+0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=goodmis.org;
 	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=wZjgeYb7;
-	arc=none smtp.remote-ip=216.40.44.11
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=MA1ZCR5S;
+	arc=none smtp.remote-ip=216.40.44.12
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21B92606A31A
-	for <linux-trace-devel@vger.kernel.org>; Wed, 23 Dec 2026 19:05:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21B92606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E59F606A31A
+	for <linux-trace-devel@vger.kernel.org>; Wed, 23 Dec 2026 19:51:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E59F606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=wZjgeYb7
-Received: from omf05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 88518160852;
-	Wed, 23 Dec 2026 19:05:25 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf05.hostedemail.com (Postfix) with ESMTPA id D4E032000E;
-	Wed, 23 Dec 2026 19:05:23 +0000 (UTC)
-Date: Wed, 23 Dec 2026 14:05:17 -0500
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=MA1ZCR5S
+Received: from omf20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 0B7FEA0927
+	for <linux-trace-devel@vger.kernel.org>; Wed, 23 Dec 2026 19:51:42 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf20.hostedemail.com (Postfix) with ESMTPA id CBF8020026
+	for <linux-trace-devel@vger.kernel.org>; Wed, 23 Dec 2026 19:51:40 +0000 (UTC)
+Date: Wed, 23 Dec 2026 14:51:39 -0500
 From: Steven Rostedt <rostedt@goodmis.org>
-To: Jerome Marchand <jmarchan@redhat.com>
-Cc: linux-trace-devel@vger.kernel.org
-Subject: Re: [PATCH 09/40] trace-cmd: libtracecmd: Use size_t for size
- variables and arguments
-Message-ID: <20261223140517.48ee1e09@gandalf.local.home>
-In-Reply-To: <20261217172154.749973-10-jmarchan@redhat.com>
-References: <20261217172154.749973-1-jmarchan@redhat.com>
-	<20261217172154.749973-10-jmarchan@redhat.com>
+To: Linux Trace Devel <linux-trace-devel@vger.kernel.org>
+Subject: [PATCH] libtracefs: Shut up compiler unused yynerrs set but not
+ used warning
+Message-ID: <20261223145139.6effefe5@gandalf.local.home>
 X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-trace-devel@vger.kernel.org
 List-Id: <linux-trace-devel.vger.kernel.org>
@@ -60,162 +55,71 @@ List-Unsubscribe: <mailto:linux-trace-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-trace-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: D4E032000E
-X-Rspamd-Server: rspamout08
-X-Stat-Signature: ohb36eff7pgwec48ptspinsbrm9oqiui
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Rspamd-Server: rspamout07
+X-Rspamd-Queue-Id: CBF8020026
+X-Stat-Signature: yeaigrzukpkakumx3rwq5fc1ckmi4ntg
 X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX18D9/mR8zzoAjRjuHK1dRmaAjspVnpS4r0=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=96AGIGvjGS+tIg2HSEjOYrqY+oj1aLQqF0HJmFjUpoc=; b=wZjgeYb7B2ZcYsmcLenqIkBQxxnd4mlub8prl/z568BRlYd1MaT2Ef6iXJtZPanDC6m1njldjflObV0M8Z+rkUE/PtT0SxYk4rtdnDLfJPGeuB4R4upG3rTpWsbcySFhiUU9Thi8KsRi/mCa9ECUIHvhPnVJtrwAFV783DzWPqA=
-X-HE-Tag: 1798052723-552680
-X-HE-Meta: U2FsdGVkX1+F4rVX9FZuazVLKlF8DUsISGJPj8uc56/KE4KaY9kL8JZSYl/gmdj0RBkTOtorKs2jCmnzfbkGOa2DOsttGkAIpVqWx1qJ2622670f48/IGM426lVEs20qLlMATUULiNSOlzGQw6cZLWWvMOLoDg6j7ZLoLp73fatZ7M33apfnsLNNNNGv3k60GSRHd67iCkp/EEZ1t19ytLa+KUibIUDJK0qKetbq4GV4cdcwxuGnWEkzf9k1sZRRRaAlc/pD2j8e2xPZKKz9TAD9htOwaCCH+CXD3iafL88h0nry4w/xmh8GMJC5aQqMetbgHh6Y3NJMLbHJDx8VTqUhW5xYyYTz
+X-Session-ID: U2FsdGVkX1/U8IuQmSxcsW1nqqqUm5WAx8g/zVHFiis=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:subject:message-id:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=dguODB+t95A//n68eNbu8YsUR7KmtQvgBgwvC3u+1l4=; b=MA1ZCR5STk4/AhO37x8qBxe2wbskvkhz8J57fxWLFwgGap8u6ecy4ioEQNGuOea65ObyOTzXHXrA28N9gTvGJdjLxTWdk7YbeF262aU0E7A2IaqBh5l0KiBokRezZEePTh0/MWAPwylTYVMONR2eyAG6SvsfpxhVEtbp6zn6kdg=
+X-HE-Tag: 1798055500-486666
+X-HE-Meta: U2FsdGVkX18+ynUlCbxEczWH4dtBbSakRBo1oBCVKnV/MFtmGy5Jy1lrH+pSilj98jFD+MRUeSOeOqSz9m7wdm3UVascyaMO46pWVA7U2DbqLRViptqzBUcFwEb6R60K3I4YGiEnlFAjxqmabhkHiRCrGbyLRlhh4U5K7OAnS8RWT3N9aJBlfiwzNqRX30b1yWRVA0RkfmY4JecAFPxCvwYpl2KzZHZiTkmrqZ2u+7S2lehT5+T87UE58h6MMqZc/PHrymiamxsBbzRhDVtk86s3qHjoGaSK75PZOx+4+VjSbVQ52WWGCyeyd/z0lTcV7HsPeOydNxuc2e8Df5c1/SM2vZ8Iu0ln5OYiauDkE0WqdzPNIMK7rpQ7LDUnOHui
 
-On Thu, 17 Dec 2026 18:21:23 +0100
-Jerome Marchand <jmarchan@redhat.com> wrote:
+From: Steven Rostedt <rostedt@goodmis.org>
 
-> Several functions take a size or a length as a signed int, while the
-> values they receive come from a trace.dat file or from the network as
-> unsigned 32 bits quantities. A malicious size such as 0xFFFFFFFF ends
-> up as a negative int and bypasses the "size < sizeof(...)" style of
-> bounds checks, as is the case for instance in dump_options_read().
-> 
-> Change those size and length parameters and variables from signed int
-> to size_t consistently, and add the few missing checks that the signed
-> arithmetic used to hide.
-> 
+As bison adds a yynerrs variable to count the number of errors that occur,
+nothing in sqlhist references it. This causes the compiler to give the
+following warning:
 
-So the change log should not have a list of files modified. It's pretty
-useless.
+sqlhist.tab.c: In function =E2=80=98tracefs_parse=E2=80=99:
+sqlhist.tab.c:73:25: warning: variable =E2=80=98tracefs_nerrs=E2=80=99 set =
+but not used [-Wunused-but-set-variable=3D]
+   73 | #define yynerrs         tracefs_nerrs
+      |                         ^~~~~~~~~~~~~
+sqlhist.tab.c:992:9: note: in expansion of macro =E2=80=98yynerrs=E2=80=99
+  992 |     int yynerrs =3D 0;
+      |         ^~~~~~~
 
-> Files modified:
-> 
+Add a "if (yyerrs < 0)" test (which will never be true), to shut up that
+warning.
 
-[ cut unneeded list ]
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+---
+ src/sqlhist.tab.c | 2 +-
+ src/sqlhist.y     | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-> 
-> All format specifiers updated (%d => %zu for size_t).
-> 
-> Signed-off-by: Jerome Marchand <jmarchan@redhat.com>
-> ---
->  .../include/private/trace-cmd-private.h       |  2 +-
->  lib/trace-cmd/trace-compress.c                |  2 +-
->  lib/trace-cmd/trace-input.c                   | 54 +++++++------
->  lib/trace-cmd/trace-msg.c                     | 11 ++-
->  lib/trace-cmd/trace-output.c                  |  2 +-
->  lib/trace-cmd/trace-recorder.c                |  2 +-
->  tracecmd/trace-dump.c                         | 78 ++++++++++---------
->  tracecmd/trace-read.c                         |  4 +-
->  8 files changed, 83 insertions(+), 72 deletions(-)
-> 
-> diff --git a/lib/trace-cmd/include/private/trace-cmd-private.h b/lib/trace-cmd/include/private/trace-cmd-private.h
-> index 33fa2f80..74b90fab 100644
-> --- a/lib/trace-cmd/include/private/trace-cmd-private.h
-> +++ b/lib/trace-cmd/include/private/trace-cmd-private.h
-> @@ -215,7 +215,7 @@ unsigned long tracecmd_get_flags(struct tracecmd_input *handle);
->  enum tracecmd_file_states tracecmd_get_file_state(struct tracecmd_input *handle);
->  int tracecmd_enable_tsync(struct tracecmd_input *handle, bool enable);
->  
-> -void tracecmd_parse_trace_clock(struct tracecmd_input *handle, char *file, int size);
-> +void tracecmd_parse_trace_clock(struct tracecmd_input *handle, char *file, size_t size);
->  
->  int tracecmd_make_pipe(struct tracecmd_input *handle, int cpu, int fd, int cpus);
->  
-> diff --git a/lib/trace-cmd/trace-compress.c b/lib/trace-cmd/trace-compress.c
-> index fe4ab84a..5ed82834 100644
-> --- a/lib/trace-cmd/trace-compress.c
-> +++ b/lib/trace-cmd/trace-compress.c
-> @@ -41,7 +41,7 @@ struct tracecmd_compression {
->  	void				*context;
->  };
->  
-> -static ssize_t read_fd(int fd, char *dst, int len)
-> +static ssize_t read_fd(int fd, char *dst, size_t len)
->  {
->  	size_t size = 0;
->  	ssize_t r;
-> diff --git a/lib/trace-cmd/trace-input.c b/lib/trace-cmd/trace-input.c
-> index 2ee44edf..549bd420 100644
-> --- a/lib/trace-cmd/trace-input.c
-> +++ b/lib/trace-cmd/trace-input.c
-> @@ -645,7 +645,7 @@ static int read_header_files(struct tracecmd_input *handle)
->  	return -1;
->  }
->  
-> -static int regex_event_buf(const char *file, int size, regex_t *epreg)
-> +static int regex_event_buf(const char *file, size_t size, regex_t *epreg)
->  {
->  	char *buf;
->  	char *line;
-> @@ -2461,7 +2461,7 @@ tracecmd_get_cursor(struct tracecmd_input *handle, int cpu)
->   */
->  struct tep_record *
->  tracecmd_translate_data(struct tracecmd_input *handle,
-> -			void *ptr, int size)
-> +			void *ptr, size_t size)
->  {
->  	struct tep_handle *pevent = handle->pevent;
->  	struct tep_record *record;
-> @@ -3605,7 +3605,7 @@ static int tsync_offset_cmp(const void *a, const void *b)
->  			safe_read(ts_offsets->ts_samples[ii].type, 8);	\
->  	} while (0)
->  
-> -static int tsync_cpu_offsets_load(struct tracecmd_input *handle, char *buf, int size)
-> +static int tsync_cpu_offsets_load(struct tracecmd_input *handle, char *buf, size_t size)
->  {
->  	struct tep_handle *tep = handle->pevent;
->  	struct timesync_offsets *ts_offsets;
-> @@ -3701,10 +3701,11 @@ static void trace_guests_free(struct tracecmd_input *handle)
->  	}
->  }
->  
-> -static int trace_guest_load(struct tracecmd_input *handle, char *buf, int size)
-> +static int trace_guest_load(struct tracecmd_input *handle, char *buf, size_t size)
->  {
->  	struct guest_trace_info *guest = NULL;
->  	unsigned int cpu;
-> +	size_t len, min_size = sizeof(long long) + sizeof(int) + 1;
->  	int i;
->  
->  	guest = calloc(1, sizeof(struct guest_trace_info));
-> @@ -3720,20 +3721,23 @@ static int trace_guest_load(struct tracecmd_input *handle, char *buf, int size)
->  	 *	int (4 bytes) Host PID, running the guest CPU
->  	 */
->  
-> -	guest->name = strndup(buf, size);
-> +	/*
-> +	 * Make sure the size is enough for at least an empty string,
-> +	 * the trace-id and number of CPUs
-> +	 */
-> +	if (size < min_size)
-> +		goto error;
-> +	guest->name = strndup(buf, size - min_size);
+diff --git a/src/sqlhist.tab.c b/src/sqlhist.tab.c
+index 8c24b36fa3b4..9e50fc385930 100644
+--- a/src/sqlhist.tab.c
++++ b/src/sqlhist.tab.c
+@@ -1470,7 +1470,7 @@ yyreduce:
+=20
+   case 60: /* match: item EQ item  */
+ #line 244 "sqlhist.y"
+-                { CHECK_RETURN_VAL(tfs_add_match(sb, (yyvsp[-2].expr), (yy=
+vsp[0].expr))); }
++                { if (yynerrs < 0) printf("Shutup unused yynerrs message\n=
+"); CHECK_RETURN_VAL(tfs_add_match(sb, (yyvsp[-2].expr), (yyvsp[0].expr)));=
+ }
+ #line 1475 "sqlhist.tab.c"
+     break;
+=20
+diff --git a/src/sqlhist.y b/src/sqlhist.y
+index 96609bb9c12d..df9dc6f0b36a 100644
+--- a/src/sqlhist.y
++++ b/src/sqlhist.y
+@@ -241,7 +241,7 @@ join_clause :
+=20
+ match :
+    item '=3D' item { CHECK_RETURN_VAL(tfs_add_match(sb, $1, $3)); }
+- | item EQ item { CHECK_RETURN_VAL(tfs_add_match(sb, $1, $3)); }
++ | item EQ item { if (yynerrs < 0) printf("Shutup unused yynerrs message\n=
+"); CHECK_RETURN_VAL(tfs_add_match(sb, $1, $3)); }
+=20
+  ;
+=20
+--=20
+2.53.0
 
-This should be split into two patches. One for trivial int -> size_t
-changes, the other that does any code modifications like this.
-
--- Steve
-
->  	if (!guest->name)
->  		goto error;
-> -	buf += strlen(guest->name) + 1;
-> -	size -= strlen(guest->name) + 1;
-> +	len = strlen(guest->name) + 1;
-> +	buf += len;
-> +	size -= len;
->  
-> -	if (size < sizeof(long long))
-> -		goto error;
->  	guest->trace_id = tep_read_number(handle->pevent, buf, sizeof(long long));
->  	buf += sizeof(long long);
->  	size -= sizeof(long long);
->  
-> -	if (size < sizeof(int))
-> -		goto error;
->  	guest->vcpu_count = tep_read_number(handle->pevent, buf, sizeof(int));
->  	buf += sizeof(int);
->  	size -= sizeof(int);
-> @@ -3913,7 +3917,7 @@ __hidden unsigned long long tcmd_get_last_option_offset(struct tracecmd_input *h
->  	return handle->options_last_offset;
->  }
->  
