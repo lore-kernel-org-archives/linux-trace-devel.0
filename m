@@ -1,52 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798042462;
-	b=yNtU7hUvmuRnDKaPuDCuEY/jH4jkgMfoHdise9/1GjmjzfPhV7HGq/tNhSn0dp9k5q2/
-	 6gBZlzhh1Fb3cjTBdnZmYYhj0IusoRUdkNhJb35/6xePjPMyLViXmqcXTE5vclHVf7ize
-	 f4/g+QMPY816RII+ftmy2ItKa2wNqf2HeN6SEhg+82eTlduCRlVQS3ieqpHkl/U6N0sUr
-	 WqGWwPgVtIK5caJ8exafQqKdnhe5FYT8xR1m92AfI9fI3zUFmFYFGSQoamMSbtAHxpb9J
-	 bc0CynPeZm87ovi9IDkLYT/HHqrY0DuCUXbiiT032zm3/BG4tfZvSsd33WEqyyAS8kQ==
+	t=1798043445;
+	b=u5lDq465k8pNQPB0jTR5y7MASa/gODbkTykcjpbVOzOn9k/nZtEN2hBkTSjW3AIIIq0J
+	 iNSYPm0CG1M+8naXXGNQEk7ENtPR6Y2u3/OVwI2G97mfkOSUolgSf2H6tDju3PsNPzi7w
+	 AFd3yEc/8+wRzf9NquTdLrzi21nPAO4RtjxHgNoD5Vclqce/hGCyvaB+G40+hL29g/+60
+	 eid+ACzq/K6DSye8ghd8YY2BLv4minrYe0Zu9yKUrQpa68jsAyGPRwXHvLv+nLeq76ul8
+	 ccbHovY/7APZY2omwdXFsKI0zAoz27wbsqaGWfqJfuuocBIsPbyuymisHi+/QuX6J3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798042462;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798043445;
 	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
 	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
 	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=mjU11teXRIywiasVk6BaxYeEvfJUxpw4ZD3hUe9wXFI=;
-	b=U6W+YozowZTjRsfu8etahJnaGXMTf7dRLXLrpJPIpgGj+hZIqGg3R8K7BD/kCQHa+usw
-	 lt8m0H5S+WH2y3dcxqDAHek/BL7sUIU0GIE6Hj68mogJ12sUbBsKpdXPw0KjnPo7GM5PP
-	 IKF/mwV8u5GxD7qMtfQbXFnBBrDjBTLCBCjMr8yGBv/nYSI3LFk6Fs3eB248FE/9U8/yW
-	 PezxuVslCTpIgKl0VIZH/mbZ+D06/gJzfbrCsLw/7J4heo/fA5jriWP1IBWequh808g3m
-	 GdSDvR9+zVbUvlovbNFTmd7VBHmDTKy6naUXmI4KuijMA1tuZzmdouU14jCeOFtxuPw==
+	bh=+mTc+iR+66AYMGPkgh2iVuq5YNQNnx18Kc6xY/E5cS8=;
+	b=KsX4JBiB5hd+1o3ozMyqb5533/3nYIILHQOBoMkyHSZ7XktDBXf/SM9slI2jo7JKK6ul
+	 A1B9UCO4JQl2O2x5XDWhZ0liAOCYS+Sy01vLhmdY5UUJonrwtPv1gkPvGS0seB8OvTflO
+	 MYuVkgnxttViZhlP9lhb4fMNflFshBVbKvfCLQ6Dz1zp+mk1m0wC0J+JohbGVh4x1y4aW
+	 9UqmV/ztqvn80q36RWO0F0WOM2sCHmkXdZbOYthzy9Qbq/PJA0ADyr/1a8xs7ONQnII+s
+	 MeWKKircnJWOCIpa4rksiVj+jOMgW1k0BmOuCoLWPXlL+91I7P1I13Z/0tQpEa5Wu0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=goodmis.org;
 	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=T4T+57es;
-	arc=none smtp.remote-ip=216.40.44.13
-Received: from relay.hostedemail.com (smtprelay0013.hostedemail.com [216.40.44.13])
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=H4dojQzB;
+	arc=none smtp.remote-ip=216.40.44.15
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77F12606A31A
-	for <linux-trace-devel@vger.kernel.org>; Wed, 23 Dec 2026 16:14:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77F12606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C44EC606A31A
+	for <linux-trace-devel@vger.kernel.org>; Wed, 23 Dec 2026 16:30:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C44EC606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=T4T+57es
-Received: from omf05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id C15D440708;
-	Wed, 23 Dec 2026 16:14:11 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf05.hostedemail.com (Postfix) with ESMTPA id 38C0F2001B;
-	Wed, 23 Dec 2026 16:14:08 +0000 (UTC)
-Date: Wed, 23 Dec 2026 11:14:06 -0500
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=H4dojQzB
+Received: from omf03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id CC9CE1A0817;
+	Wed, 23 Dec 2026 16:30:35 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf03.hostedemail.com (Postfix) with ESMTPA id B24E16000F;
+	Wed, 23 Dec 2026 16:30:31 +0000 (UTC)
+Date: Wed, 23 Dec 2026 11:30:26 -0500
 From: Steven Rostedt <rostedt@goodmis.org>
 To: Giulio Benetti <giulio.benetti@benettiengineering.com>
 Cc: linux-trace-devel@vger.kernel.org
 Subject: Re: [PATCH v4] libtraceevent: Fix build failure due to btf on Linux
  < 6.0
-Message-ID: <20261223111406.6ae6f6db@gandalf.local.home>
+Message-ID: <20261223113026.7671b625@gandalf.local.home>
 In-Reply-To: <20261109102647.331565-1-giulio.benetti@benettiengineering.com>
 References: <20261107162956.3304797b@fedora>
 	<20261109102647.331565-1-giulio.benetti@benettiengineering.com>
@@ -62,70 +62,125 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout07
-X-Rspamd-Queue-Id: 38C0F2001B
-X-Stat-Signature: 4bhdy4c4pz8zzigbt6opc8uc1dktwoz4
+X-Rspamd-Server: rspamout06
+X-Rspamd-Queue-Id: B24E16000F
+X-Stat-Signature: htnxxt6hmrk3e5comhft7h5sm4nnap7f
 X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX18K1d1UsRR40SnuG6+jXt5AaBJIFm22GoA=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=mjU11teXRIywiasVk6BaxYeEvfJUxpw4ZD3hUe9wXFI=; b=T4T+57esjd1iukbJro66T3f65iOSkFdd7riLYRSfrst7TXJE6qUhPe6HLG3+HQUP5avg+yMZs7V6pKwhQFoJJasSAD2SmRLWh9amASMgCjRAe/KGtB6D7MsC8jH4qIDj9Jd7a5PaFdkC5NzIJabLGO6bBEQ2DRY3dXYBjQrsuKY=
-X-HE-Tag: 1798042448-110274
-X-HE-Meta: U2FsdGVkX18z3qncb4NdlnOCCbGc370N7Y4g7U87Wjsy9bjDKZdBPBw044e/7kCe90t296TbWGw3wjFgHro0sx5g6Obv6Syg/TyQPmUgf5tzxMBgBspfIArgkgJaWkmTHs4FSNVh0XsJO96hnY9SKQM3fROh6gwcR5nfLbH7ZDASfFGD/hkxYbacj/aecTZl6oF/iNbshYdR13a+TynoMzuy4IRRy3RWLWgQvUEnDHhVTkY5Ck5gH9YON61HWfjZUELW4RCvMx3FfM9RPEtCHSOTvheDhKCB1/scUGR6EOgce332MLilSG2ego+atUYBMNha2G96BfMy73XGTa2DkNaIwtn/ESUmeOYNVeZoSDsIE5tPZO5/+SFqWmrRXXrikUcI9S0BE1tJlcyyNqXKc8lV9VP5+4SgYZN45Ihsxx5tzAJrALcdV3uj2dZmS+DGHhUCSx2xV/2qXyx/VMAdmw==
+X-Session-ID: U2FsdGVkX1/JsxH5BI0d8zcBguM5nyUb7TeUqcESpFM=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=+mTc+iR+66AYMGPkgh2iVuq5YNQNnx18Kc6xY/E5cS8=; b=H4dojQzBNzHJ/6jz9LvxFj3foQmkZilPRX2p3b0cHbqCPIYpyTQoEaJrfyr7Yw6Of9AvQKa8JHPOVGBnnQnaO+iJVDHg2mK6IU4zHQL1OKPG2W9FV6f7xEvNdQrtRqjy3ISNwVoaf6xb024X4vM+zsVKJhB4ZnAmfClsgEhDR8E=
+X-HE-Tag: 1798043431-860416
+X-HE-Meta: U2FsdGVkX183p/3UDiPDHBJUMvT5eV98x13dOjWATOhLWCRNQIHM+TR0BMfLc+oX55FJ4obQQ3QrsH4gXnWukg6AGwRGU8TvdXnQfeLjfOV4Gx9+eycy5K5oApUKi+IwqxPecgn2TBCPyjsNx77Mu+dYOe48v8VvWPhKFBymhINv33QBs9SNDgaLyyRpEIv26+2mRNiZBNmpFFqp6Qv6pPu9uZpUd7rN47VIWOQgZ8FJ7Bnp0Glrm5pmc0JRhttqHIBzxDpFHOpr4v7seQlW2xjbBqFzuD+39+bxLshsHwMz5JGCtizN6E6F0gZ00YM+0qHVE5N25aO46Bxx+Xh211yz0rzCjpTnyXrSeu4ug7OwP2yQUnLg29N4+ieu4D+KUB5xjWYqERZBf9ttaafk7y9jmm+PHWziCBoVS9SGUtawJiPgFK+4IfvLVmEPMSmbJXIIixj2zqHfJe4+9dnIlg==
 
 On Mon,  9 Nov 2026 11:26:47 +0100
 Giulio Benetti <giulio.benetti@benettiengineering.com> wrote:
 
-Hi Giulio,
-
-Sorry for the late reply, I've been swamped in handling upstream Linux
-kernel patches from AI bots.
-
-Anyway, I'll look at this and I have a couple of comments. You don't need to
-send another patch from these comments. If I find something in my further
-reviews, then you can send a v5.
-
-One, is that new versions of a patch should always start a new thread. That
-is, they should not be a reply to the previous version. That just makes it
-more difficult for maintainers to find versions of a patch when they are
-within a tree of another patch's replies.
+OK, I do have more comments and it will require a v5.
 
 > With commit:
 > https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=6089fb325cf737eeb2c4d236c94697112ca860da
+
+For commits, the format is SHA# ("commit title"). Not the link. For the
+above, I would say:
+
+    The enum BTF_KIND_ENUM64 was first introduced by the Linux kernel commit
+    6089fb325cf7 ("bpf: Add btf enum64 support").
+
+
 > enum BTF_KIND_ENUM64 has been firstly introduced and this is the latest
 > BTF_KIND_* enumaration to be added to libtraceevent. So let's check
 > in runtime, both in Makefile and meson, if BTF_KIND_ENUM64 does exist
+
+Doing this via the Makefile and meson isn't runtime. That's build time.
+Runtime means when the application using libtraceveent detects it.
+
 > as well as struct btf_enum64 members name_off, val_lo32, val_hi32 to
 > make sure the entire enum64 facility is defined and guard for NO_BTF
 > selectively in trace-btf.c.
 > If it's not there let's disable btf support.
 > 
 > Signed-off-by: Steven Rostedt (Google) <rostedt@goodmis.org>
-
-Note, you should never add a "Signed-off-by" from somebody else. I know I
-gave you the code, but the Signed-off-by has legal meaning. You can add
-other tags from other people (like tested-by or reviewed-by) but
-Signed-off-by is similar to a real signature and adding it for someone else
-is similar to forgery. Also, you added "(Google)". I quit Google back in
-March. So not only is adding this not legal, it is also incorrect.
-
-What you should do instead, is state that you based code off of someone
-else and show the link:
-
-  This is based on code by Steven Rostedt.
-
-  Link: https://lore.kernel.org/all/20260208172234.3a181553@robin/
-
 > Co-authored-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
+> Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
+> ---
+> V1->V2:
+> * fixed meson check and all bft C source
+> V2->V3:
+> * check struct parameters other than only BTF_KIND_ENUM64
+> V3->V4:
+> * add "libtraceevent:" prefix to subject
+> * move #include <linux/btf.h> into the #else branch of #ifdef NO_BTF
+> * drop leftover debug code (tee /tmp/t.c and early return -1 in btf_type_size())
+> ---
+>  Makefile        | 30 +++++++++++++++++++++++-------
+>  src/meson.build | 14 ++++++++++++++
+>  src/trace-btf.c |  8 ++++++--
+>  3 files changed, 43 insertions(+), 9 deletions(-)
+> 
+> diff --git a/Makefile b/Makefile
+> index 8a7a1dd..b7d9b25 100644
+> --- a/Makefile
+> +++ b/Makefile
+> @@ -27,6 +27,13 @@ $(call allow-override,PKG_CONFIG,pkg-config)
+>  $(call allow-override,LD_SO_CONF_PATH,/etc/ld.so.conf.d/)
+>  $(call allow-override,LDCONFIG,ldconfig)
+>  
+> +# Set compile option CFLAGS
+> +ifdef EXTRA_CFLAGS
+> +  CFLAGS ?= $(EXTRA_CFLAGS)
+> +else
+> +  CFLAGS ?= -g -Wall
+> +endif
+> +
+>  EXT = -std=gnu99
+>  INSTALL = install
+>  
+> @@ -37,6 +44,22 @@ INSTALL = install
+>  DESTDIR ?=
+>  DESTDIR_SQ = '$(subst ','\'',$(DESTDIR))'
+>  
+> +test-build = $(if $(shell sh -c 'echo "$(1)" | \
+> +	$(CC) -o /dev/null -x c - > /dev/null 2>&1 && echo y'), $2)
+> +
+> +define BTF_LATEST_SOURCE
+> +#include <linux/btf.h>
+> +int main(void) { struct btf_enum64 e = {}; \
+> +		 return e.name_off + e.val_lo32 + e.val_hi32 + \
+> +			BTF_KIND_ENUM64; }
+> +endef
+> +
+> +BTF_OK := $(call test-build,$(BTF_LATEST_SOURCE),y)
+> +
+> +ifneq ($(strip $(BTF_OK)), y)
+> +CFLAGS += -DNO_BTF
+> +endif
 
-And you are the author, not the co-author.
+Now BTF shouldn't fail if ENUM64 isn't defined. It should only fail if BTF
+is not found.
 
-But thank you for trying to give credit to me. Now you know how to do it
-properly next time.
+We should have a different macro for when ENUM64 not defined.
 
-I'll go and review the patch now. If I don't find anything, I'll make the
-proper updates to the change log and pull it in.
+ NO_BTF_ENUM64
 
-Thanks,
+and have the source files have #ifdef around code that uses that, to make
+it still build with BTF but just not support ENUM64.
 
 -- Steve
 
-> Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
+> +
+>  LP64 := $(shell echo __LP64__ | ${CC} ${CFLAGS} -E -x c - | tail -n 1)
+>  ifeq ($(LP64), 1)
+>    libdir_relative_temp = lib64
+> @@ -123,13 +146,6 @@ INCLUDES = -I. -I $(srctree)/include -I $(EP_HEADERS_DIR) $(CONFIG_INCLUDES)
+>  
+>  export LIBTRACEEVENT_STATIC LIBTRACEEVENT_SHARED EP_HEADERS_DIR
+>  
+> -# Set compile option CFLAGS
+> -ifdef EXTRA_CFLAGS
+> -  CFLAGS := $(EXTRA_CFLAGS)
+> -else
+> -  CFLAGS := -g -Wall
+> -endif
+> -
+>  LIBS ?= -ldl
+>  export LIBS
+>  
