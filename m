@@ -1,54 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798051786;
-	b=gOtpA3UDZfLk7afEe/rqUCFfq2sUWjSg9BEFuoKmJtuxMUJHgx5U92lW168PtBd/INir
-	 k1pFT1EOuofRl7P/14TIvRBaRRh1RqIA92ZbUXt7vguMNKd42HQ+Hz84W4qKJ439JsKZ3
-	 Rt5AuStEsMWD1BoGWbNm6RBisEzXGEuHNmIoL7c4VCrikziNSS1lTNNL2BNIYmvnoJe3S
-	 0a++3Y3uN4z93YYmTF+Wvl7hmUMacSxKqMt6rFN//Dnvn+LzPHjX2IBDfWvwi8q7sLXmZ
-	 BAbc2l7vJioWhVbeHe+SrQZ3fWNz5PFbqRtS8vKzEfD3iNRlhDkeF2GOdQtDfs+o5Mw==
+	t=1798052728;
+	b=RdIZ3MFF2VLVFpkSK9AgoUGuafoLj3/ITfB30e0MbhB42w93a1Auc/pdGb+ZUeiS0dKF
+	 dswZig0h9maocTumzEopbGGYnOIyVDQF1j3f3uq7eWBhASjVs8ebU3gYc9YxSOJms6rAQ
+	 d0Gr1DOvVzKtCvJz5AjZdqNICvGBzd0CyPF6gjZcrA6CULgP9rGqBTp7UGagKXxcdbcW4
+	 pRNRH+hPpcRkk+G5R/BNNcG8bHEEbCequKggAN9alWwoY79rZdlbwGaBeuzg46MAI9/lZ
+	 iU3u7jP2IkZ502+FG+IZc8RNB/WaRYhSpZS5MfZdKvxjXn+gS/mS4OCPwNjGKm3eESQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798051786;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798052728;
 	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
-	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Rspamd-Server:
+	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
 	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=RttPrvQQ0lZvHfVV+iB2u1pmnWpX3UO2fXosq+kyeFo=;
-	b=UN1Y1fkO3VLZqVDWVYNhLrelc4n8qzYpP20S8fRDH2DsjOQGWEqRbYvEPcnZGljAYUuu
-	 +5rK/+NpW/YLvNDZj9TC+2UVD2a4A2U5F8jWHSB8dCWEqcI7bScX77to393PSQgdak07z
-	 6ku/s2oqv+QwEFYqUdWAvRsOqO9ogajcMkFVIc4XNYhItefIoHNhlD7ccgeYfvidsqZ2g
-	 cARWTwglMW3JjNk8sE8WpyHq3SKNpIMZ+BZahGUpgf0Qe4HfeEHCM+xOTx0Hzkhtnz25U
-	 q9EaxC2u+VDNGoFwpv56VWdBOqBAIz5hmfrGmzorYZcyBMOIqQlDRZAI+GZZnwMEJWw==
+	bh=96AGIGvjGS+tIg2HSEjOYrqY+oj1aLQqF0HJmFjUpoc=;
+	b=Zdas29WAW033DjyLdvIWjeuqv8jAEfYTES5apAIgpufxRIcHQUQpYgu2jicnwzNQauVR
+	 08R1/XMCE1M+tzpYe0INqrEt98OBfA9G/KXMxXFnJzwrin5QTq0FXLD7lI0x0u83A9IUs
+	 wsb0N9IHvVNh4Za2mnxFfKePt7q6rtwa30X7JslYVaZfieZsuqEjYXx5jqn5WsR6ca5iu
+	 cUNVGXH1Pmw37cG/CDQCRo1uU6t90IC8D4TPD8PEQZkHzKPuQzju8lhib0A8B6IZxfeEO
+	 ARZU2Jm9yRws27WTIyoUAT+BkiqVTSNJKaEtn58+n7LsQaDrn4npM6Z4I0wN/0idUEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=goodmis.org;
 	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=0yq4chap;
-	arc=none smtp.remote-ip=216.40.44.13
-Received: from relay.hostedemail.com (smtprelay0013.hostedemail.com [216.40.44.13])
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=wZjgeYb7;
+	arc=none smtp.remote-ip=216.40.44.11
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC47D606A31A
-	for <linux-trace-devel@vger.kernel.org>; Wed, 23 Dec 2026 18:49:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC47D606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21B92606A31A
+	for <linux-trace-devel@vger.kernel.org>; Wed, 23 Dec 2026 19:05:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21B92606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=0yq4chap
-Received: from omf02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 982C840893;
-	Wed, 23 Dec 2026 18:49:44 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf02.hostedemail.com (Postfix) with ESMTPA id 6312580014;
-	Wed, 23 Dec 2026 18:49:42 +0000 (UTC)
-Date: Wed, 23 Dec 2026 13:49:41 -0500
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=wZjgeYb7
+Received: from omf05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 88518160852;
+	Wed, 23 Dec 2026 19:05:25 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf05.hostedemail.com (Postfix) with ESMTPA id D4E032000E;
+	Wed, 23 Dec 2026 19:05:23 +0000 (UTC)
+Date: Wed, 23 Dec 2026 14:05:17 -0500
 From: Steven Rostedt <rostedt@goodmis.org>
 To: Jerome Marchand <jmarchan@redhat.com>
 Cc: linux-trace-devel@vger.kernel.org
-Subject: Re: [PATCH 08/40] libtracecmd: Limit funcgraph depth to prevent DoS
-Message-ID: <20261223134941.5cf175c1@gandalf.local.home>
-In-Reply-To: <20261217172154.749973-9-jmarchan@redhat.com>
+Subject: Re: [PATCH 09/40] trace-cmd: libtracecmd: Use size_t for size
+ variables and arguments
+Message-ID: <20261223140517.48ee1e09@gandalf.local.home>
+In-Reply-To: <20261217172154.749973-10-jmarchan@redhat.com>
 References: <20261217172154.749973-1-jmarchan@redhat.com>
-	<20261217172154.749973-9-jmarchan@redhat.com>
+	<20261217172154.749973-10-jmarchan@redhat.com>
 X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-trace-devel@vger.kernel.org
 List-Id: <linux-trace-devel.vger.kernel.org>
@@ -61,92 +62,160 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-Stat-Signature: qsxzekcqbomgwrb1a681pmtrqk37krqf
-X-Rspamd-Server: rspamout02
-X-Rspamd-Queue-Id: 6312580014
+X-Rspamd-Queue-Id: D4E032000E
+X-Rspamd-Server: rspamout08
+X-Stat-Signature: ohb36eff7pgwec48ptspinsbrm9oqiui
 X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX18qZshtf9A8KUrRURk1LZoM7VDPlWTTLa8=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=RttPrvQQ0lZvHfVV+iB2u1pmnWpX3UO2fXosq+kyeFo=; b=0yq4chapSPjeUCsZ4BVXm/EMSqsduGJwJ9K7Hl5C/YGx3WgPBQAX6xl+UAxiJI8MnIjLfdG+uHMpinTj70IeMId8T06uMCG9a/6PwoLGiAgtZr+7N7DN8YU/u1nMW1i0RPsEC4ksE0y1nWq4sVLVVeKNFkUsYFaZl5U+APtnO1g=
-X-HE-Tag: 1798051782-109441
-X-HE-Meta: U2FsdGVkX1+NcLbs6OtKUSxWX+pqbw0FZPRdXUiIPbMKFW3xzACHvg3LPibZ6BDiPAXGBeCX/8aMRJPwbq18aVf+er+b1R3BT57mBWmwWku197pq7fGqMTTqRY0IScplPlwUgADZ/fmuMSm51kR+ApHeM4/kbnFcJ4o5HMALpv2/xd4DP8PN1jRmm8m4IGApWADJGQDaoMeiBFSIEePUoj+Vgq4/2hZYdi0CJcXsYgnsLd0ftHH0adhC7v3chNlwl0tP6SjqoqxNniCJUZ7bdP3McvGIsUDASHaEO11jqebdMNTS2ov3rs5cW31GvCsKtQMrMztqMKH4R2lm+idfX8P/68OmcStnXJHHzlOWT9UrhkEd8A4UhfoKVe7rqgKeKkfSpH4pTpckEIaXn5UeNQ==
+X-Session-ID: U2FsdGVkX18D9/mR8zzoAjRjuHK1dRmaAjspVnpS4r0=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=96AGIGvjGS+tIg2HSEjOYrqY+oj1aLQqF0HJmFjUpoc=; b=wZjgeYb7B2ZcYsmcLenqIkBQxxnd4mlub8prl/z568BRlYd1MaT2Ef6iXJtZPanDC6m1njldjflObV0M8Z+rkUE/PtT0SxYk4rtdnDLfJPGeuB4R4upG3rTpWsbcySFhiUU9Thi8KsRi/mCa9ECUIHvhPnVJtrwAFV783DzWPqA=
+X-HE-Tag: 1798052723-552680
+X-HE-Meta: U2FsdGVkX1+F4rVX9FZuazVLKlF8DUsISGJPj8uc56/KE4KaY9kL8JZSYl/gmdj0RBkTOtorKs2jCmnzfbkGOa2DOsttGkAIpVqWx1qJ2622670f48/IGM426lVEs20qLlMATUULiNSOlzGQw6cZLWWvMOLoDg6j7ZLoLp73fatZ7M33apfnsLNNNNGv3k60GSRHd67iCkp/EEZ1t19ytLa+KUibIUDJK0qKetbq4GV4cdcwxuGnWEkzf9k1sZRRRaAlc/pD2j8e2xPZKKz9TAD9htOwaCCH+CXD3iafL88h0nry4w/xmh8GMJC5aQqMetbgHh6Y3NJMLbHJDx8VTqUhW5xYyYTz
 
-On Thu, 17 Dec 2026 18:21:22 +0100
+On Thu, 17 Dec 2026 18:21:23 +0100
 Jerome Marchand <jmarchan@redhat.com> wrote:
 
-> Add TRACE_GRAPH_MAX_DEPTH (1024) to limit indentation loop iterations
-> in funcgraph formatting. Without this limit, malicious trace files with
-> large depth values can cause excessive CPU consumption.
+> Several functions take a size or a length as a signed int, while the
+> values they receive come from a trace.dat file or from the network as
+> unsigned 32 bits quantities. A malicious size such as 0xFFFFFFFF ends
+> up as a negative int and bypasses the "size < sizeof(...)" style of
+> bounds checks, as is the case for instance in dump_options_read().
 > 
-> The depth field from funcgraph_entry and funcgraph_exit events is now
-> clipped before being used in indentation loops in:
-> - print_graph_entry_leaf()
-> - print_graph_nested()
-> - fgraph_ret_handler()
+> Change those size and length parameters and variables from signed int
+> to size_t consistently, and add the few missing checks that the signed
+> arithmetic used to hide.
 > 
-> This prevents a DoS attack where crafted depth values could cause a
-> huge number of iterations per event.
+
+So the change log should not have a list of files modified. It's pretty
+useless.
+
+> Files modified:
+> 
+
+[ cut unneeded list ]
+
+> 
+> All format specifiers updated (%d => %zu for size_t).
 > 
 > Signed-off-by: Jerome Marchand <jmarchan@redhat.com>
 > ---
->  lib/trace-cmd/trace-ftrace.c | 13 +++++++++++++
->  1 file changed, 13 insertions(+)
+>  .../include/private/trace-cmd-private.h       |  2 +-
+>  lib/trace-cmd/trace-compress.c                |  2 +-
+>  lib/trace-cmd/trace-input.c                   | 54 +++++++------
+>  lib/trace-cmd/trace-msg.c                     | 11 ++-
+>  lib/trace-cmd/trace-output.c                  |  2 +-
+>  lib/trace-cmd/trace-recorder.c                |  2 +-
+>  tracecmd/trace-dump.c                         | 78 ++++++++++---------
+>  tracecmd/trace-read.c                         |  4 +-
+>  8 files changed, 83 insertions(+), 72 deletions(-)
 > 
-> diff --git a/lib/trace-cmd/trace-ftrace.c b/lib/trace-cmd/trace-ftrace.c
-> index 069ed51b..de1dc27d 100644
-> --- a/lib/trace-cmd/trace-ftrace.c
-> +++ b/lib/trace-cmd/trace-ftrace.c
-> @@ -104,6 +104,7 @@ static int function_handler(struct trace_seq *s, struct tep_record *record,
+> diff --git a/lib/trace-cmd/include/private/trace-cmd-private.h b/lib/trace-cmd/include/private/trace-cmd-private.h
+> index 33fa2f80..74b90fab 100644
+> --- a/lib/trace-cmd/include/private/trace-cmd-private.h
+> +++ b/lib/trace-cmd/include/private/trace-cmd-private.h
+> @@ -215,7 +215,7 @@ unsigned long tracecmd_get_flags(struct tracecmd_input *handle);
+>  enum tracecmd_file_states tracecmd_get_file_state(struct tracecmd_input *handle);
+>  int tracecmd_enable_tsync(struct tracecmd_input *handle, bool enable);
+>  
+> -void tracecmd_parse_trace_clock(struct tracecmd_input *handle, char *file, int size);
+> +void tracecmd_parse_trace_clock(struct tracecmd_input *handle, char *file, size_t size);
+>  
+>  int tracecmd_make_pipe(struct tracecmd_input *handle, int cpu, int fd, int cpus);
+>  
+> diff --git a/lib/trace-cmd/trace-compress.c b/lib/trace-cmd/trace-compress.c
+> index fe4ab84a..5ed82834 100644
+> --- a/lib/trace-cmd/trace-compress.c
+> +++ b/lib/trace-cmd/trace-compress.c
+> @@ -41,7 +41,7 @@ struct tracecmd_compression {
+>  	void				*context;
+>  };
+>  
+> -static ssize_t read_fd(int fd, char *dst, int len)
+> +static ssize_t read_fd(int fd, char *dst, size_t len)
+>  {
+>  	size_t size = 0;
+>  	ssize_t r;
+> diff --git a/lib/trace-cmd/trace-input.c b/lib/trace-cmd/trace-input.c
+> index 2ee44edf..549bd420 100644
+> --- a/lib/trace-cmd/trace-input.c
+> +++ b/lib/trace-cmd/trace-input.c
+> @@ -645,7 +645,7 @@ static int read_header_files(struct tracecmd_input *handle)
+>  	return -1;
 >  }
 >  
->  #define TRACE_GRAPH_INDENT		2
-> +#define TRACE_GRAPH_MAX_DEPTH		1024
+> -static int regex_event_buf(const char *file, int size, regex_t *epreg)
+> +static int regex_event_buf(const char *file, size_t size, regex_t *epreg)
+>  {
+>  	char *buf;
+>  	char *line;
+> @@ -2461,7 +2461,7 @@ tracecmd_get_cursor(struct tracecmd_input *handle, int cpu)
+>   */
+>  struct tep_record *
+>  tracecmd_translate_data(struct tracecmd_input *handle,
+> -			void *ptr, int size)
+> +			void *ptr, size_t size)
+>  {
+>  	struct tep_handle *pevent = handle->pevent;
+>  	struct tep_record *record;
+> @@ -3605,7 +3605,7 @@ static int tsync_offset_cmp(const void *a, const void *b)
+>  			safe_read(ts_offsets->ts_samples[ii].type, 8);	\
+>  	} while (0)
 >  
->  static struct tep_record *
->  get_return_for_leaf(struct trace_seq *s, int cpu, int cur_pid,
-> @@ -274,6 +275,10 @@ print_graph_entry_leaf(struct trace_seq *s,
->  	if (tep_get_field_val(s, event, "depth", record, &depth, 1))
->  		return trace_seq_putc(s, '!');
+> -static int tsync_cpu_offsets_load(struct tracecmd_input *handle, char *buf, int size)
+> +static int tsync_cpu_offsets_load(struct tracecmd_input *handle, char *buf, size_t size)
+>  {
+>  	struct tep_handle *tep = handle->pevent;
+>  	struct timesync_offsets *ts_offsets;
+> @@ -3701,10 +3701,11 @@ static void trace_guests_free(struct tracecmd_input *handle)
+>  	}
+>  }
 >  
-> +	/* Limit depth to prevent DoS attack */
-> +	if (depth > TRACE_GRAPH_MAX_DEPTH)
-> +		depth = TRACE_GRAPH_MAX_DEPTH;
-> +
->  	/* Function */
->  	for (i = 0; i < (int)(depth * TRACE_GRAPH_INDENT); i++)
->  		trace_seq_putc(s, ' ');
+> -static int trace_guest_load(struct tracecmd_input *handle, char *buf, int size)
+> +static int trace_guest_load(struct tracecmd_input *handle, char *buf, size_t size)
+>  {
+>  	struct guest_trace_info *guest = NULL;
+>  	unsigned int cpu;
+> +	size_t len, min_size = sizeof(long long) + sizeof(int) + 1;
+>  	int i;
+>  
+>  	guest = calloc(1, sizeof(struct guest_trace_info));
+> @@ -3720,20 +3721,23 @@ static int trace_guest_load(struct tracecmd_input *handle, char *buf, int size)
+>  	 *	int (4 bytes) Host PID, running the guest CPU
+>  	 */
+>  
+> -	guest->name = strndup(buf, size);
+> +	/*
+> +	 * Make sure the size is enough for at least an empty string,
+> +	 * the trace-id and number of CPUs
+> +	 */
+> +	if (size < min_size)
+> +		goto error;
+> +	guest->name = strndup(buf, size - min_size);
 
-This should be turned into a helper function. We shouldn't be adding checks
-for depth size all over the place.
-
-Not to mention, this actually adds a bug in the case the depth is greater
-than 1024 as it will incorrectly report it:
-
-	if (fgraph_depth->set)
-		trace_seq_printf(s, " (%lld)", depth);
+This should be split into two patches. One for trivial int -> size_t
+changes, the other that does any code modifications like this.
 
 -- Steve
 
-
-> @@ -335,6 +340,10 @@ static int print_graph_nested(struct trace_seq *s,
->  	if (tep_get_field_val(s, event, "depth", record, &depth, 1))
->  		return trace_seq_putc(s, '!');
+>  	if (!guest->name)
+>  		goto error;
+> -	buf += strlen(guest->name) + 1;
+> -	size -= strlen(guest->name) + 1;
+> +	len = strlen(guest->name) + 1;
+> +	buf += len;
+> +	size -= len;
 >  
-> +	/* Limit depth to prevent DoS attack */
-> +	if (depth > TRACE_GRAPH_MAX_DEPTH)
-> +		depth = TRACE_GRAPH_MAX_DEPTH;
-> +
->  	/* In case this is a retaddr event */
->  	if (!tep_get_field_val(s, event, "retaddr", record, &val, 0)) {
->  		retfunc = tep_find_function(pevent, val);
-> @@ -453,6 +462,10 @@ fgraph_ret_handler(struct trace_seq *s, struct tep_record *record,
->  	if (tep_get_field_val(s, event, "depth", record, &depth, 1))
->  		return trace_seq_putc(s, '!');
+> -	if (size < sizeof(long long))
+> -		goto error;
+>  	guest->trace_id = tep_read_number(handle->pevent, buf, sizeof(long long));
+>  	buf += sizeof(long long);
+>  	size -= sizeof(long long);
 >  
-> +	/* Limit depth to prevent DoS attack */
-> +	if (depth > TRACE_GRAPH_MAX_DEPTH)
-> +		depth = TRACE_GRAPH_MAX_DEPTH;
-> +
->  	/* Function */
->  	for (i = 0; i < (int)(depth * TRACE_GRAPH_INDENT); i++)
->  		trace_seq_putc(s, ' ');
-
+> -	if (size < sizeof(int))
+> -		goto error;
+>  	guest->vcpu_count = tep_read_number(handle->pevent, buf, sizeof(int));
+>  	buf += sizeof(int);
+>  	size -= sizeof(int);
+> @@ -3913,7 +3917,7 @@ __hidden unsigned long long tcmd_get_last_option_offset(struct tracecmd_input *h
+>  	return handle->options_last_offset;
+>  }
+>  
