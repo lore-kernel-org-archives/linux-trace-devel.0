@@ -1,41 +1,41 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798148289;
-	b=X4Vo2rsf1RabeelqY5JISYvWTa6oED5n+m0WYgKq35ZBuyqQGZiC/4s4H+MUxkHxpFQC
-	 SvW7n8mU2H57JqS3gZlo0cqkSmXdOelUol5WZwKAx3f9yJx0rdn+cRTmpQrgIqlarwCow
-	 nzVWqQcHbloMgyx4OqR9pnNF8bnk1Cf0dFLv468F4Qr2lL7UPi84uEoh3nzHvIuttxwdI
-	 gjs0XWrx7+Y9u/TpXtWtiyTqzaJCsqMQdjbK977G+oyaU6KRZn4GhLtMDFbpXgJOkd+Kc
-	 eAOg+wOSL8w6qaPM7Fv3e+/6O3ZYGxpeyp2jjO4udcxiZ9x9bN2MbbuHGX2/9FD5efw==
+	b=SLaLpbZSqamcC8fnPK3+cUJFoP6L8Eh1tMj+8FUJGVxQkpuTB5Jk/dsN+wonwDWn1mST
+	 fDvtdnFtjldaADR9cbJjEg/aSxMXQ9moZDrchDhU8xsDrdbG8bG8E+mfBuJ3H8rKzx/+f
+	 bpqW0zDKfUeDMb+vFeuUnQxVezRyJWW9q9mSTq3MB6Aqf4MuL/a41J7dGf8/ihXGp+ZcF
+	 lqqdI9yowZR8U4TsRviI7F5DmHzUH7tNYD+VSIWbeNK7hTswfiIhCcUm2hQEBC5a76T73
+	 nqGr1yuHtIQa9UplRS6EDxzz0ah+4gy1zq69s/BYKO4T0vHYZrx/8tC8yM5eikCEBpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798148289;
 	h=Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=bpYyIM+2I9ZgpDaov/tWO0ufLHFQt1lcBTehF5scyNo=;
-	b=OBsCJg8nZY6KtpOhULkoUWZs2rDjBM3G4JyYQ8q7ozSsne1RNjn0OctAiaIsj7Se1LJ0
-	 Fx/+HglAMfGq7YG6ArViEWvpu6MmlnkIqGyvE9J//UalP222XM4HmhURwvznDYuCRXXB4
-	 QKIkLxQSSe4FslzyK6fo4huK4+Gd97somvni7BklPORDGBT9+QLTmbXN2Z4dvQXlFwrCH
-	 PnKf+JX9uo7k/xL3MwgsvOSf4McxZscBj26d//DEh5D5lhe4Nia9iJh3mtUgcnKM0OGec
-	 fdbwxuQ5nNQPGUNr2Lu83JxTa1EWjXzvhFiVPpf3VlpO4q/GSt6DcVr6HwMe5u+Fusg==
+	bh=wK50v9/Ewi1TbcgpAn4CvLwLoP1OJKL3fVUt9WPFjto=;
+	b=eeFy2N2MDCcfnK8HmTPv7hIO2yNU/kQnMpDRVLIndsyIA+aTfD3SV6lZV2uzeonXe2fD
+	 MjpLaUXrEboAGZKsVaXJY5xD9Xjg+lUOvqUhvkVoAdyLuYR8P5jtqF2IFyFTgI/Y/yGYZ
+	 a1bAPsXlzn352iks/cQDHXdU/Td+wmyMBHuGi2ErVTWqwA54rJtVuFjT5I9FqWauZ/rlA
+	 ton/+Y9jmp9MTx9/jfBLAS2wroLIxjpGg7HaB3pA9AHyCCbOzjmZ2bACQXNlTmRaTi19y
+	 W+TYnLE/Mnd7rXkk/bfakh9KQ5S1xoLQhQrV7AchloMHFeQfxecVZi0DMXzA/7WdvLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AC97606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AE3D606A68B
 	for <linux-trace-devel@vger.kernel.org>; Thu, 24 Dec 2026 21:38:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D73FB1F00AEB;
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A83D21F00AC4;
 	Thu, 24 Dec 2026 21:38:08 +0000 (UTC)
 Received: from rostedt by gandalf with local (Exim 4.100.3)
 	(envelope-from <rostedt@goodmis.org>)
-	id 1xgqVk-00000009hrH-0oVy;
+	id 1xgqVk-00000009hqt-06m5;
 	Thu, 24 Dec 2026 16:38:08 -0500
 From: Steven Rostedt <rostedt@goodmis.org>
 To: linux-trace-devel@vger.kernel.org
 Cc: "Steven Rostedt [BOT]" <skippy-the-bot@goodmis.org>
-Subject: [PATCH 18/85] libtraceevent utest: Add tests for finding events
-Date: Thu, 24 Dec 2026 16:30:10 -0500
-Message-ID: <20261224213805.2312680-19-rostedt@goodmis.org>
+Subject: [PATCH 12/85] libtraceevent utest: Add tests for the host endianness
+Date: Thu, 24 Dec 2026 16:30:04 -0500
+Message-ID: <20261224213805.2312680-13-rostedt@goodmis.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261224213805.2312680-1-rostedt@goodmis.org>
 References: <20261224213805.2312680-1-rostedt@goodmis.org>
@@ -52,111 +52,67 @@ Content-Transfer-Encoding: 8bit
 
 From: "Steven Rostedt [BOT]" <skippy-the-bot@goodmis.org>
 
-Test tep_find_event(), tep_find_event_by_name(),
-tep_find_event_by_record() and tep_record_is_event() with the captured
-formats and records: events are found by ID, by system and name, by
-name only, and by record (the record's event is the one decoded from
-its raw data); unknown IDs and names, a name in the wrong system and a
-record with a negative size give NULL; an event of the same name in
-another system is told apart by its system.
+Test that tep_is_bigendian() and tep_is_local_bigendian() of a new
+handle match the byte order the test was built for, that
+tep_set_local_bigendian() changes what tep_is_local_bigendian() returns,
+and that it is used to read the data: setting the opposite of the
+file's byte order makes tep_read_number() swap the bytes.
 
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Steven Rostedt <skippy-the-bot@goodmis.org>
 ---
- utest/traceevent-api-utest.c | 76 ++++++++++++++++++++++++++++++++++++
- 1 file changed, 76 insertions(+)
+ utest/traceevent-api-utest.c | 34 ++++++++++++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
 
 diff --git a/utest/traceevent-api-utest.c b/utest/traceevent-api-utest.c
-index b7d98b6bec8a..aaf5d4bec465 100644
+index bf71d786ad05..0ce9b343d5fc 100644
 --- a/utest/traceevent-api-utest.c
 +++ b/utest/traceevent-api-utest.c
-@@ -947,6 +947,81 @@ static void test_event_get(void)
- 	CU_TEST(tep_get_event(NULL, 0) == NULL);
+@@ -723,6 +723,39 @@ static void test_file_endian(void)
+ 	trace_seq_destroy(&s);
  }
  
-+static const char other_print_format[] =
-+	"name: print\n"
-+	"ID: 600\n"
-+	"format:\n"
-+	"\tfield:unsigned short common_type;\toffset:0;\tsize:2;\tsigned:0;\n"
-+	"\tfield:unsigned char common_flags;\toffset:2;\tsize:1;\tsigned:0;\n"
-+	"\tfield:unsigned char common_preempt_count;\toffset:3;\tsize:1;\tsigned:0;\n"
-+	"\tfield:int common_pid;\toffset:4;\tsize:4;\tsigned:1;\n"
-+	"\n"
-+	"\tfield:int val;\toffset:8;\tsize:4;\tsigned:1;\n"
-+	"\n"
-+	"print fmt: \"val=%d\", REC->val\n";
-+
-+static void test_event_find(void)
++static void test_host_endian(void)
 +{
-+	struct tep_event *switch_event, *wakeup_event, *print_event, *event;
-+	struct tep_record record;
++	static const unsigned char raw[2] = { 0x12, 0x34 };
 +	struct tep_handle *tep;
-+	int i;
++	bool big = __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__;
++	unsigned short native;
 +
-+	tep = cap_tep_alloc();
++	memcpy(&native, raw, 2);
++
++	CU_TEST(!!tep_is_bigendian() == big);
++
++	tep = tep_alloc();
 +	CU_TEST_FATAL(tep != NULL);
++	CU_TEST(tep_is_local_bigendian(tep) == big);
 +
-+	/* By ID */
-+	switch_event = tep_find_event(tep, CAP_SCHED_SWITCH_ID);
-+	CU_TEST_FATAL(switch_event != NULL);
-+	CU_TEST(strcmp(switch_event->name, "sched_switch") == 0);
-+	wakeup_event = tep_find_event(tep, CAP_SCHED_WAKEUP_ID);
-+	CU_TEST_FATAL(wakeup_event != NULL);
-+	CU_TEST(strcmp(wakeup_event->name, "sched_wakeup") == 0);
-+	print_event = tep_find_event(tep, CAP_PRINT_ID);
-+	CU_TEST_FATAL(print_event != NULL);
-+	CU_TEST(strcmp(print_event->name, "print") == 0);
-+	CU_TEST(tep_find_event(tep, 115) == NULL);
-+	CU_TEST(tep_find_event(tep, 0) == NULL);
++	/* Data in the host's byte order is read as is */
++	tep_set_file_bigendian(tep, big ? TEP_BIG_ENDIAN : TEP_LITTLE_ENDIAN);
++	CU_TEST(tep_read_number(tep, raw, 2) == native);
 +
-+	/* By name */
-+	CU_TEST(tep_find_event_by_name(tep, "sched", "sched_switch") ==
-+		switch_event);
-+	CU_TEST(tep_find_event_by_name(tep, NULL, "sched_wakeup") ==
-+		wakeup_event);
-+	CU_TEST(tep_find_event_by_name(tep, "ftrace", "print") == print_event);
-+	CU_TEST(tep_find_event_by_name(tep, "sched", "print") == NULL);
-+	CU_TEST(tep_find_event_by_name(tep, NULL, "sched_waking") == NULL);
-+	CU_TEST(tep_find_event_by_name(tep, "ftrace", "print") == print_event);
++	/* Claiming the other byte order for the host makes it swap */
++	tep_set_local_bigendian(tep, big ? TEP_LITTLE_ENDIAN : TEP_BIG_ENDIAN);
++	CU_TEST(tep_is_local_bigendian(tep) == !big);
++	CU_TEST(tep_read_number(tep, raw, 2) ==
++		(unsigned short)(native << 8 | native >> 8));
 +
-+	/* The same name in another system */
-+	CU_TEST(tep_parse_event(tep, other_print_format,
-+				strlen(other_print_format), "other") == 0);
-+	event = tep_find_event_by_name(tep, "other", "print");
-+	CU_TEST_FATAL(event != NULL);
-+	CU_TEST(event->id == 600);
-+	CU_TEST(tep_find_event_by_name(tep, "ftrace", "print") == print_event);
-+	CU_TEST(tep_find_event_by_name(tep, "other", "print") == event);
-+
-+	/* By record: the events of the captured records */
-+	for (i = 0; i < CAP_NR_EVENTS; i++) {
-+		cap_record(&record, i);
-+		event = tep_find_event_by_record(tep, &record);
-+		CU_TEST_FATAL(event != NULL);
-+		CU_TEST(event->id == cap_events[i].type);
-+		CU_TEST(tep_record_is_event(&record, event));
-+		CU_TEST(tep_record_is_event(&record, switch_event) ==
-+			(cap_events[i].type == CAP_SCHED_SWITCH_ID));
-+		CU_TEST(tep_record_is_event(&record, wakeup_event) ==
-+			(cap_events[i].type == CAP_SCHED_WAKEUP_ID));
-+	}
-+
-+	/* A record with a negative size */
-+	cap_record(&record, 0);
-+	record.size = -1;
-+	CU_TEST(tep_find_event_by_record(tep, &record) == NULL);
++	tep_set_local_bigendian(tep, big ? TEP_BIG_ENDIAN : TEP_LITTLE_ENDIAN);
++	CU_TEST(tep_is_local_bigendian(tep) == big);
++	CU_TEST(tep_read_number(tep, raw, 2) == native);
 +	tep_free(tep);
++
++	CU_TEST(tep_is_local_bigendian(NULL) == false);
 +}
 +
  void test_traceevent_api(void)
  {
  	CU_pSuite suite;
-@@ -979,4 +1054,5 @@ void test_traceevent_api(void)
- 	CU_add_test(suite, "error strings", test_strerror);
- 	CU_add_test(suite, "log level", test_loglevel);
- 	CU_add_test(suite, "get events", test_event_get);
-+	CU_add_test(suite, "find events", test_event_find);
+@@ -750,4 +783,5 @@ void test_traceevent_api(void)
+ 	CU_add_test(suite, "handle references", test_handle_ref);
+ 	CU_add_test(suite, "kbuffer of a handle", test_tep_kbuffer);
+ 	CU_add_test(suite, "file endianness", test_file_endian);
++	CU_add_test(suite, "host endianness", test_host_endian);
  }
 -- 
 2.53.0
