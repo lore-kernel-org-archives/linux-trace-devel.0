@@ -1,41 +1,41 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798148290;
-	b=z6j5rsYrhGIK1wYvw59iLt2+8ExMEuC5wZDdBqUTx7wPE4+/TMBGP5IbnEWLwWNxsrR+
-	 BdsXNsIhb1bIdkN80WB4XAb84kIqNZNPS3Qf89zELT4iWTsZl8WiWLJIl2nB/7reOGIb0
-	 CWtUtZn2QCqUHgXNjpc+AHMIo3HpgbF3ldjD+i5U5H+cVCcNICyLaZHWKt/e/RazHCJBa
-	 vHcrpYGhLHGd+jLYlBbFc9duTM4q5L6ioc4fYvTbC5Kig5APLXYzJ5edZfoGE2uiGM/Jq
-	 PqmG+hak8ijp7MsUtldFebEFA2bhutqlXkYQchmM6uTlQlitZVKMzPpmVcrMShdJAQg==
+	b=mxTFubNCejo9+byuTElQ/h/CnhjApe/TCuEKD/5BP1jEO0WFcfPsylOQ8K6qrfY/fPVs
+	 z94PoColzLomF+hpQc70PAqGHlkxtGcTLkDzzUCo1FNrPMdwWbNW+hSrlrtjMtM0Wvl/+
+	 7FrQuGYwON4aPdfBLZW76MvYudX02XNbdUiwCoK8vn50MvpljKPEbCwoClK/79HszR2hj
+	 29NOUI0afOE6CQ49anij0cbRCBsmBl5xrvVxtQ1GNrnQTPtT/ENg6CLtOFvtrvfVASiOZ
+	 BPy7HGsTFn4hJYXdVr0aITdtZW0JF/LhzvwD4MgiU4pbyCxAUMhFzpSzw3Ex5WmoV8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798148290;
 	h=Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=RclkLX6Gt15FrAwe+3ZKearSj8czmMXTspcx7czUMFE=;
-	b=1o6V+lrSejhuQclV7jC6OU8pe/IBlgn34Z8HKkZOPbM4QT5fMsFIE+hI0xyP/IIvyPRk
-	 YCfFYYFNujKhVNgdqdQQlvQazaqErvA+q2WLTb4/rw+qRA6JSJQF8XvZ9TsRQuqoIcXb5
-	 sR/HJaBQtUVk7BDa+YhEtydoX2nfqmbfqlYvhUDctMFIoYCocW7CIH7OzdtEy39kPVwsI
-	 k3u8XMqO3W8EzlpSZc//e8ZV/KpXjlPZkZ6lSUrSJun+MrGRC46NeqY89jP18mzcfM2wt
-	 M5AUAXElVV66iHAksGW547Ff5F3F3ZFZ3AOMeil4zKd46glIBhiK2E+mFM+Jkn42tpA==
+	bh=zxI/Yq7g9L28ILqEwg+e3iWDXaZlqJa8at80xSdIqac=;
+	b=gbz5OW3uarF1ML8iQXyJmMSowvaf7qVZy8OSgxYvMfRCCnzAf7uxDKytLoNq+YDnGZLn
+	 QcGKjX4MTmPywL+huiv3h8hsQiRkyq6UU3X57j0fVFWQky9cengLPq7p8lFM8HaM/uABP
+	 jfVQRiVpoeQKbPUUbjHif1+d8QHC6W8T+faeKKBGNqZBsAPMHEbjp+shl9iPIINeliT+A
+	 FXwZwCDUY6RW7ZeuP8b8kxE4Tk8oWbzyG/Y8+nMG3CrWIU/LFdWq442WpLhlZN3ltuSb/
+	 05MOllJnE755UoclhgOsmnsLxcikqK9MaxMzlV+16ocd4eNEddsn/9suaqMvdasgFvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1843B606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 255F4606A6B0
 	for <linux-trace-devel@vger.kernel.org>; Thu, 24 Dec 2026 21:38:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0946E1F00AE9;
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15F221F00AF5;
 	Thu, 24 Dec 2026 21:38:10 +0000 (UTC)
 Received: from rostedt by gandalf with local (Exim 4.100.3)
 	(envelope-from <rostedt@goodmis.org>)
-	id 1xgqVl-00000009hub-1VO4;
+	id 1xgqVl-00000009huP-1H0F;
 	Thu, 24 Dec 2026 16:38:09 -0500
 From: Steven Rostedt <rostedt@goodmis.org>
 To: linux-trace-devel@vger.kernel.org
 Cc: "Steven Rostedt [BOT]" <skippy-the-bot@goodmis.org>
-Subject: [PATCH 61/85] libtraceevent utest: Add tests for tep_btf_print_args()
-Date: Thu, 24 Dec 2026 16:30:53 -0500
-Message-ID: <20261224213805.2312680-62-rostedt@goodmis.org>
+Subject: [PATCH 59/85] libtraceevent: Call tep_get_ref() by its name in its man page
+Date: Thu, 24 Dec 2026 16:30:51 -0500
+Message-ID: <20261224213805.2312680-60-rostedt@goodmis.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261224213805.2312680-1-rostedt@goodmis.org>
 References: <20261224213805.2312680-1-rostedt@goodmis.org>
@@ -52,116 +52,38 @@ Content-Transfer-Encoding: 8bit
 
 From: "Steven Rostedt [BOT]" <skippy-the-bot@goodmis.org>
 
-Test tep_btf_print_args() with the BTF blob of the prototype test:
-without BTF, with 8 and 4 byte arguments, a negative int, a compiler made
-copy of the function, fewer and more values than parameters, a function
-without parameters, a function and a type that are not found, and the
-failures for a bad size and a NULL function name.
+The DESCRIPTION and RETURN VALUE of libtraceevent-handle describe a
+tep_ref_get(), which does not exist. The function is tep_get_ref(), as
+the NAME, SYNOPSIS and EXAMPLE of the same page have it.
 
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Steven Rostedt <skippy-the-bot@goodmis.org>
 ---
- utest/traceevent-api-utest.c | 80 ++++++++++++++++++++++++++++++++++++
- 1 file changed, 80 insertions(+)
+ Documentation/libtraceevent-handle.txt | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/utest/traceevent-api-utest.c b/utest/traceevent-api-utest.c
-index f9d90d069e63..1359f1c1f19b 100644
---- a/utest/traceevent-api-utest.c
-+++ b/utest/traceevent-api-utest.c
-@@ -3035,6 +3035,85 @@ static char *btf_load_magic(struct tep_handle *tep, struct btf_blob *blob,
- 	return out;
- }
+diff --git a/Documentation/libtraceevent-handle.txt b/Documentation/libtraceevent-handle.txt
+index fd55712db705..bb3fd9beef31 100644
+--- a/Documentation/libtraceevent-handle.txt
++++ b/Documentation/libtraceevent-handle.txt
+@@ -39,7 +39,7 @@ The *tep_unref()* function removes a reference from the _tep_ handler. When
+ the last reference is removed, the _tep_ is destroyed, and all resources that
+ it had used are cleaned up.
  
-+/* Print @nmem of @args of @func into @s, return what was printed */
-+static const char *btf_print(struct tep_handle *tep, struct trace_seq *s,
-+			     void *args, int nmem, int size, const char *func,
-+			     int *ret)
-+{
-+	trace_seq_reset(s);
-+	*ret = tep_btf_print_args(tep, s, args, nmem, size, func);
-+	trace_seq_terminate(s);
-+	return s->buffer;
-+}
-+
-+static void test_btf_print_args(void)
-+{
-+	struct btf_blob blob = {
-+		.magic = 0xeb9f,
-+		.version = 1,
-+		.hdr_len = offsetof(struct btf_blob, types),
-+		.type_off = 0,
-+		.type_len = sizeof(btf_types),
-+		.str_off = sizeof(btf_types),
-+		.str_len = sizeof(btf_strings),
-+	};
-+	unsigned long long args[] = { 0xffff8880deadbeefULL, -3ULL, 7 };
-+	unsigned int args32[] = { 0xdeadbeef, -3U };
-+	struct tep_handle *tep;
-+	struct trace_seq s;
-+	int ret;
-+
-+	memcpy(blob.types, btf_types, sizeof(btf_types));
-+	memcpy(blob.strings, btf_strings, sizeof(btf_strings));
-+
-+	trace_seq_init(&s);
-+	tep = tep_alloc();
-+	CU_TEST_FATAL(tep != NULL);
-+
-+	/* No BTF: the values in hex, without "0x" */
-+	CU_TEST(strcmp(btf_print(tep, &s, args, 2, 8, "test_func", &ret),
-+		       "ffff8880deadbeef, fffffffffffffffd") == 0);
-+	CU_TEST(ret == 0);
-+
-+	CU_TEST_FATAL(tep_load_btf(tep, &blob, sizeof(blob)) == 0);
-+
-+	/* name=value: pointers in hex, signed ints in decimal */
-+	CU_TEST(strcmp(btf_print(tep, &s, args, 2, 8, "test_func", &ret),
-+		       "name=0xffff8880deadbeef, count=-3") == 0);
-+	CU_TEST(ret == 0);
-+	CU_TEST(strcmp(btf_print(tep, &s, args32, 2, 4, "test_func", &ret),
-+		       "name=0xdeadbeef, count=-3") == 0);
-+	/* A compiler made copy */
-+	CU_TEST(strcmp(btf_print(tep, &s, args, 2, 8, "test_func.isra.0", &ret),
-+		       "name=0xffff8880deadbeef, count=-3") == 0);
-+	/* Fewer values than parameters, and more */
-+	CU_TEST(strcmp(btf_print(tep, &s, args, 1, 8, "test_func", &ret),
-+		       "name=0xffff8880deadbeef, ...") == 0);
-+	CU_TEST(strcmp(btf_print(tep, &s, args, 3, 8, "test_func", &ret),
-+		       "name=0xffff8880deadbeef, count=-3") == 0);
-+	CU_TEST(strcmp(btf_print(tep, &s, args, 3, 8, "test_void", &ret),
-+		       "") == 0);
-+	CU_TEST(ret == 0);
-+
-+	/* Not found: the values in hex */
-+	CU_TEST(strcmp(btf_print(tep, &s, args, 1, 8, "test_none", &ret),
-+		       "ffff8880deadbeef") == 0);
-+	CU_TEST(ret == 0);
-+
-+	/* Failures */
-+	btf_print(tep, &s, args, 2, 3, "test_func", &ret);
-+	CU_TEST(ret == -1);
-+	btf_print(tep, &s, args, 2, 8, NULL, &ret);
-+	CU_TEST(ret == -1);
-+	/* A type that is not a function is not found */
-+	CU_TEST(strcmp(btf_print(tep, &s, args, 1, 8, "int", &ret),
-+		       "ffff8880deadbeef") == 0);
-+	CU_TEST(ret == 0);
-+
-+	tep_free(tep);
-+	trace_seq_destroy(&s);
-+}
-+
- static void test_btf_list_args(void)
- {
- 	struct btf_blob blob = {
-@@ -3673,6 +3752,7 @@ void test_traceevent_api(void)
- 	CU_add_test(suite, "trace_seq", test_trace_seq);
- 	CU_add_test(suite, "debug printing", test_debug_print);
- 	CU_add_test(suite, "BTF function prototypes", test_btf_list_args);
-+	CU_add_test(suite, "BTF function arguments", test_btf_print_args);
- 	CU_add_test(suite, "plugin directories", test_plugin_hook);
- 	CU_add_test(suite, "plugin options", test_plugin_options);
- 	CU_add_test(suite, "loading plugins", test_load_plugins);
+-The *tep_ref_get()* functions gets the current references of the _tep_ handler.
++The *tep_get_ref()* function gets the current references of the _tep_ handler.
+ 
+ The *tep_kbuffer()* function allocates a kbuffer descriptor that can be used to
+ parse raw data that is represented by the _tep_ handle descriptor. It must be freed
+@@ -50,7 +50,7 @@ RETURN VALUE
+ *tep_alloc()* returns a pointer to a newly created tep_handle structure.
+ NULL is returned in case there is not enough free memory to allocate it.
+ 
+-*tep_ref_get()* returns the current references of _tep_.
++*tep_get_ref()* returns the current references of _tep_.
+ If _tep_ is NULL, 0 is returned.
+ 
+ *tep_kbuffer()* returns a kbuffer descriptor that can parse the raw data that
 -- 
 2.53.0
 
