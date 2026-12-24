@@ -1,41 +1,41 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798148290;
-	b=ZivB0zAM5JWB1gHnc9Y3mtUZYXE/PNAoAo1SfS0DDOxhHX2cf5vGZGmv0GoA42puW5Pe
-	 /7z6RyKS/xpWMAeuJ8y7TQ8tZuDdjVEl5SghuEbGFc68W825BQ9UrOQ46PD8zoJ6GGtiU
-	 Wcr+y0n/lfJOMwaQYOV3hbv0r+xBat8NzMTet69EAw7wNcNs5oh+4gv5hYkUNOlIxPZc+
-	 GN4voGq2Gw8jm2MDZqzYBUVE+6drMM3Mqn3VnCtxF8wvQHyq1bTaG9878AE+fJzoUGqMp
-	 x0x2ONzHrm2R+4F10y2wGymnuV1h8COVs9bi+I0ppxmyU8dnW2L3mvzjQWl3H3ENeSA==
+	b=YL11oL1SMKe2MyvfJPGfMz2ssA9AMn6mF0oB4vPyh8U77+RF9rW8zpT0nVs3Mil+INCY
+	 4xqO6xgSORNw11SmerjQ7BrtBUtnr4Nl9BAORKnYTjjelB53kKi41TNjM5FQp2XXl/ldT
+	 KXYC5WM2kB/w5uEkrLaUtfOwGDQH2g03bGHiGbZIdZ5qDQ+veouByFo6TdA5J4dhfWJvr
+	 JhujorYrGJ1WVN68qUUMN559sqqDjM06cs/zTHlD/5dhVYOgGw8HXL6+8c7POl8oVXnqd
+	 7k/wpMR8gGJm1wJdfO4MMKRTf+xqiOAERvXlI0/aVAHsZyn8S6YtONVkmcwlHX1K4mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798148290;
 	h=Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=SEUZzYGIk+chZacDuxm++8P2WHSswozJM2V50tJslCM=;
-	b=R4nxP59j29Wy9+pAzKXnOBhEhl0hKoVU4brOQYJXYGDJ80MKg6nb2kzxg8CMDgvCaRgY
-	 QpSou6jQKAXy35W84N9w6vrY3rOjUFOBf7jCP2ggEOrZPZPu1Ije1/ylqeA/0H/4Z7dN2
-	 sOYDVHAXTf1h6eFlhc+3vJfqa1y8PyaA6EmyIbUsoBtLQWw1vjb9hxSw7wYAujR/VTqby
-	 ZhA48FiyZ0bubDkGaVKx/wzAr8yOd4J7BWmyIAN6TuIgqkkKgmFPzm0UwLIcXa7cBUuGG
-	 kura37k86PBGPIlPKVDyCo7fujvblCj4ilo+9p/RlWJ3zdcSxtIfwcQNde1Mwb7vX7g==
+	bh=/CNQxqZIgvAoJbEmJ52xf0VBG68UDoxeuUmaNVz5QPc=;
+	b=DWQNjlr9Rs9dA8TOdT1BY/IKpcHICLCIF2otTGJJn/MLyLNPzbJJufPxrB+ZrlGFOQzN
+	 DrJlwF9p32HdhZ2TrIIND/b7JCk24zgqljhlnhW5EIMdkqhL4eAQuhskjwzpXHTIEvdRf
+	 mQfySHBO7gKjLEj2RDUU46Hc5w0oJDU1bTy3IJobhsHNxxPEfTTr4hX0eStxNm6M0wEVF
+	 SDrhz1KC+Ogv1vXpFOjLPw9pwphu2W2/vpdTQ9rL4N/DTlZ+ZWDm/j65NHDA2nqA3xE4K
+	 A6aM+BNCIv8JJImM+lOCl1XEbrKatRmmA4H7lWWx04PKdp8is+EylQZjBAUmsclNkKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47588606A6B5
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C175606A687
 	for <linux-trace-devel@vger.kernel.org>; Thu, 24 Dec 2026 21:38:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36F031F000DD;
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E46D1F00AF3;
 	Thu, 24 Dec 2026 21:38:10 +0000 (UTC)
 Received: from rostedt by gandalf with local (Exim 4.100.3)
 	(envelope-from <rostedt@goodmis.org>)
-	id 1xgqVl-00000009huk-1iR8;
+	id 1xgqVl-00000009hvD-2Qge;
 	Thu, 24 Dec 2026 16:38:09 -0500
 From: Steven Rostedt <rostedt@goodmis.org>
 To: linux-trace-devel@vger.kernel.org
 Cc: "Steven Rostedt [BOT]" <skippy-the-bot@goodmis.org>
-Subject: [PATCH 63/85] libtraceevent: Correct the man page of tep_print_num/func_field()
-Date: Thu, 24 Dec 2026 16:30:55 -0500
-Message-ID: <20261224213805.2312680-64-rostedt@goodmis.org>
+Subject: [PATCH 69/85] libtraceevent: Fix a double free after a parenthesis in a filter
+Date: Thu, 24 Dec 2026 16:31:01 -0500
+Message-ID: <20261224213805.2312680-70-rostedt@goodmis.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261224213805.2312680-1-rostedt@goodmis.org>
 References: <20261224213805.2312680-1-rostedt@goodmis.org>
@@ -52,81 +52,57 @@ Content-Transfer-Encoding: 8bit
 
 From: "Steven Rostedt [BOT]" <skippy-the-bot@goodmis.org>
 
-The libtraceevent-field_print man page says that tep_print_num_field()
-and tep_print_func_field() return 1 on success and 0 if the buffer is
-full, and that tep_print_func_field() prints the function name and its
-address. None of that is what they do:
+When process_filter() has parsed a parenthesized expression into arg,
+it adds it to the tree, to the right of current_op or as current_exp,
+but leaves arg pointing to it. If the filter then fails before arg is
+set to something else, the failure path frees the expression twice: in
+the tree, and as arg.
 
- - Both return what trace_seq_printf() returns: the number of characters
-   printed with the format, or 0 if the trace_seq is no longer usable.
-   The buffer grows, so it is never "full".
+"(next_pid == 1) == 2" and "(next_pid == 1) (prev_pid == 2)" do that,
+with invalid reads and frees under valgrind.
 
- - tep_print_func_field() passes one string to the format: the function
-   name and the offset of the address in it, "name/0xoffset", or the
-   address in hex when no function is found.
+Clear arg once the tree holds the expression.
 
-Describe that, and also what the format must take (an unsigned long long
-for tep_print_num_field(), a string for tep_print_func_field()), that the
-field must be a 1, 2, 4 or 8 byte number, and the error message printed
-when err is set.
+Add both filters to the unit test. Under valgrind, the suite had 20
+errors, invalid frees and reads, before this change, and none after it.
 
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Steven Rostedt <skippy-the-bot@goodmis.org>
 ---
- Documentation/libtraceevent-field_print.txt | 29 +++++++++++++++------
- 1 file changed, 21 insertions(+), 8 deletions(-)
+ src/parse-filter.c           | 2 ++
+ utest/traceevent-api-utest.c | 6 ++++++
+ 2 files changed, 8 insertions(+)
 
-diff --git a/Documentation/libtraceevent-field_print.txt b/Documentation/libtraceevent-field_print.txt
-index 3844fd1b62f1..58300a3c0f4a 100644
---- a/Documentation/libtraceevent-field_print.txt
-+++ b/Documentation/libtraceevent-field_print.txt
-@@ -40,16 +40,25 @@ them.
- The *tep_print_num_field()* function prints a numeric field with given format
- string. A search is performed in the _event_ for a field with _name_. If such
- field is found, its value is extracted from the _record_ and is printed in the
--_s_, according to the given format string _fmt_. If the argument _err_ is
--non-zero, and an error occures - it is printed in the _s_.
-+_s_, according to the given format string _fmt_. The value is passed to _fmt_
-+as an unsigned long long, so _fmt_ must have exactly one conversion for it,
-+such as "%llu", "%lld" or "%llx". The field must be a number of 1, 2, 4 or 8
-+bytes; any other field (a string, for example) is an error.
+diff --git a/src/parse-filter.c b/src/parse-filter.c
+index 118e8e7965f5..1947e1a75902 100644
+--- a/src/parse-filter.c
++++ b/src/parse-filter.c
+@@ -1036,6 +1036,8 @@ process_filter(struct tep_event *event, struct tep_filter_arg **parg,
  
- The *tep_print_func_field()* function prints a function field with given format
- string.  A search is performed in the _event_ for a field with _name_. If such
- field is found, its value is extracted from the _record_. The value is assumed
--to be a function address, and a search is perform to find the name of this
--function. The function name (if found) and its address are printed in the _s_,
--according to the given format string _fmt_. If the argument _err_ is non-zero,
--and an error occures - it is printed in _s_.
-+to be a function address, and a search is performed to find the function it
-+is in. The result is passed to _fmt_ as a string, so _fmt_ must have exactly
-+one "%s" conversion for it. If a function is found, the string is the function
-+name and the offset of the address in it, in hex: "name/0xoffset", e.g.
-+"schedule/0x41". Otherwise it is the address itself, in hex with at least 8
-+digits: "0xffffffffb8a70041". As for *tep_print_num_field()*, the field must
-+be a number of 1, 2, 4 or 8 bytes.
+ 				if (ret < 0)
+ 					goto fail;
++				/* The tree has it now */
++				arg = NULL;
+ 
+ 			} else { /* ')' */
+ 				if (!current_op && !current_exp)
+diff --git a/utest/traceevent-api-utest.c b/utest/traceevent-api-utest.c
+index d4401dacc746..6530b40fdfd2 100644
+--- a/utest/traceevent-api-utest.c
++++ b/utest/traceevent-api-utest.c
+@@ -2460,6 +2460,12 @@ static void test_filter(void)
+ 	CU_TEST(tep_event_filtered(filter, CAP_SCHED_SWITCH_ID) == 0);
+ 	CU_TEST(tep_filter_strerror(filter, 0, buf, sizeof(buf)) == -1);
+ 
++	/* A failure after a parenthesis */
++	CU_TEST(tep_filter_add_filter_str(filter,
++			"sched_switch: (next_pid == 1) == 2") < 0);
++	CU_TEST(tep_filter_add_filter_str(filter,
++			"sched_switch: (next_pid == 1) (prev_pid == 2)") < 0);
 +
-+For both functions, if the field is not found or cannot be read as a number,
-+nothing is printed with _fmt_. If the argument _err_ is then non-zero, the
-+message CAN'T FIND FIELD "_name_" is printed in _s_ instead.
- 
- The *tep_record_print_fields()* prints the field's name followed by its value
- for all record's field.
-@@ -60,8 +69,12 @@ defined by the _select_mask_ bit mask.
- 
- RETURN VALUE
- ------------
--The *tep_print_num_field()* and *tep_print_func_field()* functions return 1
--on success, -1 in case of an error or 0 if the print buffer _s_ is full.
-+The *tep_print_num_field()* and *tep_print_func_field()* functions return the
-+number of characters printed with _fmt_ on success, which is the return value
-+of *trace_seq_printf(3)*: 0 if _s_ cannot be written to (it failed to grow
-+its buffer, now or before, or was destroyed). They return -1 if the field is not
-+found or cannot be read as a number, also when _err_ is non-zero and the
-+error message is printed in _s_.
- 
- EXAMPLE
- -------
+ 	/* A negated parenthesis, and an item after the last expression */
+ 	tep_filter_reset(filter);
+ 	CU_TEST(tep_filter_add_filter_str(filter,
 -- 
 2.53.0
 
