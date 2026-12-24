@@ -1,41 +1,41 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798148289;
-	b=d98WcWYQI6lbVQfYPEEXEcn8wMakNlj5lYJDjqKsd7txVtDG5nmkGY5v8OV+BLw6RAKN
-	 GU0LUUqzJoySZb5SKtjDlzTpV87yn6+kB7w2FKVidHah2Oa9pZG6rWS3iFPUFDhK+Vrh5
-	 Q+4Xnl8BDTyQjOqZ8TXsV2UEkbRvRCv4YWD1cG+HfF8Bi3OT0j93jjDp7YZSDdMfednj4
-	 8mRRSKgSNfTjW3+LAl9HEMgaamiVtLYcKCZfLGwTvjooCIt+RoamI9GI3o8KiaKsJGhFG
-	 X/sbqtBfWg8eOGVz38JtHn5oP0Pv22zBptnayshQXyYwCpR0mWtTJnW5KT6UMjTycXQ==
+	b=e95g90344msdzWuTAnCsMzaTmsUtaa61M18ydXtrBtLWAsAiOh+Sx4su64wHi/4tAJ29
+	 ium5HR6p9mT+Uc8buOsYMaKHMOIsrv6fJHq6/KhpYF4NonYgotmpqxSlHQECdYKdoGR6m
+	 SbEAqw5NV87nwpOU22ynFGYr2j4l99A+4zDfO9DHdgGXNTO0vrN9erRKNkc7j9Nq6dsM3
+	 +VuO0agH9p4zBjW7aDz+0V1BZqgwVhWghAT3UwK2WkxAaLynlWV0bwjM7kM5zhtjZG/zM
+	 e8mJjz+rZCJN8vNc1mtL689KIeZzTTW3Z0HHU9FwftKmcKL1fqkBZaciVdgxL58rI6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798148289;
 	h=Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=UvI/NLwK0FzDc2V25A0HTXhI0kzUzySHa0AWgkM3Xyo=;
-	b=aeWcwTjAAx+MyDERsgLrvwwc1d09IyPTN0c4eOakgcDNqf02cySwFVLfv20ZeZDOTVRl
-	 yqGFEBsvZyduGBpwQit4wke1/kY40xd3ox3Pmzxk5cYp/Xiw5Dwx9DMMywlHfMkWbhdiu
-	 XRke0DkyES6e1l5qvuCJpEwu8J+cgqhZ3W8lt1MM7UH4c+slRf6G0CBl5QEwDN2axHcd0
-	 2QUT4fs4xP6HZfAlJdO6+FeHcKQFNWCeln/ROOeJED18Kt0LJ7FBGvXBLALS/B6Ec2kei
-	 3Zmxa6/3Y9I5WjYnHmFVulSUFOitHmcFDoplYXwnGmzuKdH4F6nopCEAUfs6p0hgTpg==
+	bh=HorZcUFphKpA2FE8HYE+cHkFoxgVXLwm4jd1m3S0r80=;
+	b=D1rWsL1j2kdMQ08mnwgsxuZOiM9kGqklzF86ovp34T/7Zg+yr7SFIh7ZBkmRqm2T5xVh
+	 NhM7AKl1nbmb8073baUpfk+5cYOb1UNSPUB3X6qKPZ4oJPPKbBRiGVWCH1x07QMdMsevq
+	 wxkYRQq9VHq54SpFRTjbZJZMXmtPx+BGxQzJNAjplFk9TsOdy5t4TkQ0wCiVvL1vfPbFS
+	 djoULoNW9qFDDwmWYVnmmAfc83/q7Ga8AC4uas3D+eqg1lB57S+C8s5tGc+6NltML5DOn
+	 EtMd8P3i/PFxyGUS479n4QGFfQxaz6T3yRDNXgPldMih+ab7NEoBSuJZba0C6YHzQYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4680F606A698
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46013606A697
 	for <linux-trace-devel@vger.kernel.org>; Thu, 24 Dec 2026 21:38:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3536B1F00AEE;
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FA051F008B5;
 	Thu, 24 Dec 2026 21:38:09 +0000 (UTC)
 Received: from rostedt by gandalf with local (Exim 4.100.3)
 	(envelope-from <rostedt@goodmis.org>)
-	id 1xgqVk-00000009hsF-2S5m;
+	id 1xgqVk-00000009hro-1m8z;
 	Thu, 24 Dec 2026 16:38:08 -0500
 From: Steven Rostedt <rostedt@goodmis.org>
 To: linux-trace-devel@vger.kernel.org
 Cc: "Steven Rostedt [BOT]" <skippy-the-bot@goodmis.org>
-Subject: [PATCH 32/85] libtraceevent: Find print strings registered after the first lookup
-Date: Thu, 24 Dec 2026 16:30:24 -0500
-Message-ID: <20261224213805.2312680-33-rostedt@goodmis.org>
+Subject: [PATCH 26/85] libtraceevent utest: Add tests for printing fields
+Date: Thu, 24 Dec 2026 16:30:18 -0500
+Message-ID: <20261224213805.2312680-27-rostedt@goodmis.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261224213805.2312680-1-rostedt@goodmis.org>
 References: <20261224213805.2312680-1-rostedt@goodmis.org>
@@ -52,120 +52,145 @@ Content-Transfer-Encoding: 8bit
 
 From: "Steven Rostedt [BOT]" <skippy-the-bot@goodmis.org>
 
-tep_register_print_string() has the same problem as
-tep_register_function() had: the strings are added to a list, which
-the first lookup of a string sorts into an array, but strings
-registered after that are added to the list, which is no longer looked
-at, while printk_count, the size of the array used by the lookups and
-by tep_free(), is incremented. The new strings are never found, the
-lookups search past the end of the array, and tep_free() frees
-whatever pointers are past the end of it.
+Test tep_print_fields(), tep_record_print_fields() and
+tep_record_print_selected_fields() with captured sched_switch and
+sched_wakeup records: each field is printed as " name=value" with the
+values of the raw data, using the event's print format where a field
+appears in it ("%03d" for target_cpu), and the select mask picks the
+fields by their index.
 
-As for the functions, have the next lookup sort the strings registered
-since the last one into the array, with the ones already in it.
-printk_map_count is the number of strings in the array.
+Test tep_print_num_field() and tep_print_func_field(): the value is
+printed with the given format and a positive number is returned, the
+function field gives the function and the offset of the address in it
+(or the address when no function is known), and missing or non numeric
+fields return -1, printing an error only when asked to.
 
-The unit test that registers print strings after a lookup crashes in
-tep_free() ("free(): invalid pointer").
+The ip of the captured trace_marker write is used for the function
+field, with functions registered around it (kallsyms was not captured
+that far).
 
-Fixes: 6582b0aea1cc ("tools/events: Add files to create libtraceevent.a")
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Steven Rostedt <skippy-the-bot@goodmis.org>
 ---
- src/event-parse-local.h |  1 +
- src/event-parse.c       | 22 +++++++++++++---------
- 2 files changed, 14 insertions(+), 9 deletions(-)
+ utest/traceevent-api-utest.c | 100 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 100 insertions(+)
 
-diff --git a/src/event-parse-local.h b/src/event-parse-local.h
-index 233192b37268..45be491d9383 100644
---- a/src/event-parse-local.h
-+++ b/src/event-parse-local.h
-@@ -60,6 +60,7 @@ struct tep_handle {
- 	struct printk_map *printk_map;
- 	struct printk_list *printklist;
- 	unsigned int printk_count;
-+	unsigned int printk_map_count;
+diff --git a/utest/traceevent-api-utest.c b/utest/traceevent-api-utest.c
+index 2cbd5f615be6..b27c39adc70e 100644
+--- a/utest/traceevent-api-utest.c
++++ b/utest/traceevent-api-utest.c
+@@ -1404,6 +1404,105 @@ static void test_read_number_field(void)
+ 	tep_free(tep);
+ }
  
- 	struct tep_event **events;
- 	int nr_events;
-diff --git a/src/event-parse.c b/src/event-parse.c
-index 7d7e190e30a9..bc6e26a88ec2 100644
---- a/src/event-parse.c
-+++ b/src/event-parse.c
-@@ -1174,13 +1174,15 @@ static int printk_map_init(struct tep_handle *tep)
- 	struct printk_map *printk_map;
- 	int i;
- 
--	printk_map = malloc(sizeof(*printk_map) * (tep->printk_count + 1));
-+	printk_map = realloc(tep->printk_map,
-+			     sizeof(*printk_map) * (tep->printk_count + 1));
- 	if (!printk_map)
- 		return -1;
-+	tep->printk_map = printk_map;
- 
- 	printklist = tep->printklist;
- 
--	i = 0;
-+	i = tep->printk_map_count;
- 	while (printklist) {
- 		printk_map[i].printk = printklist->printk;
- 		printk_map[i].addr = printklist->addr;
-@@ -1192,7 +1194,7 @@ static int printk_map_init(struct tep_handle *tep)
- 
- 	qsort(printk_map, tep->printk_count, sizeof(*printk_map), printk_cmp);
- 
--	tep->printk_map = printk_map;
-+	tep->printk_map_count = tep->printk_count;
- 	tep->printklist = NULL;
- 
- 	return 0;
-@@ -1204,12 +1206,13 @@ find_printk(struct tep_handle *tep, unsigned long long addr)
- 	struct printk_map *printk;
- 	struct printk_map key;
- 
--	if (!tep->printk_map && printk_map_init(tep))
-+	/* Sort in the strings registered since the last lookup */
-+	if ((!tep->printk_map || tep->printklist) && printk_map_init(tep))
- 		return NULL;
- 
- 	key.addr = addr;
- 
--	printk = bsearch(&key, tep->printk_map, tep->printk_count,
-+	printk = bsearch(&key, tep->printk_map, tep->printk_map_count,
- 			 sizeof(*tep->printk_map), printk_cmp);
- 
- 	return printk;
-@@ -1251,6 +1254,7 @@ int tep_register_print_string(struct tep_handle *tep, const char *fmt,
- 	if (strcmp(p, "\\n") == 0)
- 		*p = 0;
- 
-+	/* The next lookup sorts it into printk_map */
- 	tep->printklist = item;
- 	tep->printk_count++;
- 
-@@ -1272,10 +1276,10 @@ void tep_print_printk(struct tep_handle *tep)
++/* Functions around the ip of the captured trace_marker writes (not captured) */
++#define MARKER_IP		0xffffffffb8a70041ULL
++#define MARKER_FUNC		0xffffffffb8a70000ULL
++#define MARKER_FUNC_END		0xffffffffb8a70100ULL
++
++static void test_field_print(void)
++{
++	struct tep_event *switch_event, *wakeup_event, *print_event;
++	struct tep_record record;
++	struct tep_handle *tep;
++	struct trace_seq s;
++
++	trace_seq_init(&s);
++	tep = cap_tep_alloc();
++	CU_TEST_FATAL(tep != NULL);
++	switch_event = tep_find_event(tep, CAP_SCHED_SWITCH_ID);
++	wakeup_event = tep_find_event(tep, CAP_SCHED_WAKEUP_ID);
++	print_event = tep_find_event(tep, CAP_PRINT_ID);
++	CU_TEST_FATAL(switch_event && wakeup_event && print_event);
++
++	/* Every field, by name, from the captured sched_switch record */
++	cap_record(&record, 1);
++	tep_record_print_fields(&s, &record, switch_event);
++	trace_seq_terminate(&s);
++	CU_TEST(strcmp(s.buffer, " prev_comm=init prev_pid=1 prev_prio=120"
++		       " prev_state=1 next_comm=init next_pid=62"
++		       " next_prio=120") == 0);
++	trace_seq_reset(&s);
++	tep_print_fields(&s, record.data, record.size, switch_event);
++	trace_seq_terminate(&s);
++	CU_TEST(strcmp(s.buffer, " prev_comm=init prev_pid=1 prev_prio=120"
++		       " prev_state=1 next_comm=init next_pid=62"
++		       " next_prio=120") == 0);
++
++	/* Bits 1 and 5: prev_pid and next_pid */
++	trace_seq_reset(&s);
++	tep_record_print_selected_fields(&s, &record, switch_event,
++					 1 << 1 | 1 << 5);
++	trace_seq_terminate(&s);
++	CU_TEST(strcmp(s.buffer, " prev_pid=1 next_pid=62") == 0);
++	trace_seq_reset(&s);
++	tep_record_print_selected_fields(&s, &record, switch_event, 0);
++	trace_seq_terminate(&s);
++	CU_TEST(strcmp(s.buffer, "") == 0);
++
++	/* target_cpu is printed with the event's "%03d" */
++	cap_record(&record, 3);
++	trace_seq_reset(&s);
++	tep_record_print_fields(&s, &record, wakeup_event);
++	trace_seq_terminate(&s);
++	CU_TEST(strcmp(s.buffer, " comm=init pid=62 prio=120 target_cpu=000") == 0);
++
++	/* Numeric fields with a given format */
++	cap_record(&record, 1);
++	trace_seq_reset(&s);
++	CU_TEST(tep_print_num_field(&s, "<%llu>", switch_event, "next_pid",
++				    &record, 1) > 0);
++	trace_seq_terminate(&s);
++	CU_TEST(strcmp(s.buffer, "<62>") == 0);
++	trace_seq_reset(&s);
++	CU_TEST(tep_print_num_field(&s, "%llu", switch_event, "nothing",
++				    &record, 0) == -1);
++	CU_TEST(s.len == 0);
++	CU_TEST(tep_print_num_field(&s, "%llu", switch_event, "prev_comm",
++				    &record, 1) == -1);
++	trace_seq_terminate(&s);
++	CU_TEST(strstr(s.buffer, "prev_comm") != NULL);
++
++	/* Function fields: no function is known at the ip */
++	cap_record(&record, 0);
++	trace_seq_reset(&s);
++	CU_TEST(tep_print_func_field(&s, "[%s]", print_event, "ip",
++				     &record, 1) > 0);
++	trace_seq_terminate(&s);
++	CU_TEST(strcmp(s.buffer, "[0xffffffffb8a70041]") == 0);
++	tep_free(tep);
++
++	tep = cap_tep_alloc();
++	CU_TEST_FATAL(tep != NULL);
++	print_event = tep_find_event(tep, CAP_PRINT_ID);
++	CU_TEST_FATAL(print_event != NULL);
++	CU_TEST(tep_register_function(tep, "marker_func", MARKER_FUNC, NULL) == 0);
++	CU_TEST(tep_register_function(tep, "marker_func_end", MARKER_FUNC_END,
++				      NULL) == 0);
++	/* The function and the offset of the ip in it */
++	trace_seq_reset(&s);
++	CU_TEST(tep_print_func_field(&s, "%s", print_event, "ip",
++				     &record, 1) > 0);
++	trace_seq_terminate(&s);
++	CU_TEST(strcmp(s.buffer, "marker_func/0x41") == 0);
++	trace_seq_reset(&s);
++	CU_TEST(tep_print_func_field(&s, "%s", print_event, "nothing",
++				     &record, 1) == -1);
++	trace_seq_terminate(&s);
++	CU_TEST(strstr(s.buffer, "nothing") != NULL);
++	tep_free(tep);
++	trace_seq_destroy(&s);
++}
++
+ void test_traceevent_api(void)
  {
- 	int i;
- 
--	if (!tep->printk_map)
--		printk_map_init(tep);
-+	if ((!tep->printk_map || tep->printklist) && printk_map_init(tep))
-+		return;
- 
--	for (i = 0; i < (int)tep->printk_count; i++) {
-+	for (i = 0; i < (int)tep->printk_map_count; i++) {
- 		printf("%016llx %s\n",
- 		       tep->printk_map[i].addr,
- 		       tep->printk_map[i].printk);
-@@ -9280,7 +9284,7 @@ void tep_free(struct tep_handle *tep)
- 	}
- 
- 	if (tep->printk_map) {
--		for (i = 0; i < (int)tep->printk_count; i++)
-+		for (i = 0; i < (int)tep->printk_map_count; i++)
- 			free(tep->printk_map[i].printk);
- 		free(tep->printk_map);
- 	}
+ 	CU_pSuite suite;
+@@ -1442,4 +1541,5 @@ void test_traceevent_api(void)
+ 	CU_add_test(suite, "find event fields", test_field_find);
+ 	CU_add_test(suite, "get field values", test_field_get_val);
+ 	CU_add_test(suite, "read number fields", test_read_number_field);
++	CU_add_test(suite, "print fields", test_field_print);
+ }
 -- 
 2.53.0
 
