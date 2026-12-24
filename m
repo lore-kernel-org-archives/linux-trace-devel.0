@@ -1,41 +1,41 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798148290;
-	b=wPJZUKXcTNzgKdZlLIxzYdqgdvgRdauyb0cKvekqJWonpc6h1mQ8slDBpIhjbLTaWboA
-	 xlguWtuxKApM1AOp4Qp7TnIvKBTFH6h9F8tnqsw6y+jsEjvnmLtHm5uYUMVWM5PNKcdki
-	 z/iuhjqYGKqUKh/ra4VjOgR5niQpeAUNm1vsedSbHcODVCm6lI3Pwq1LM2EZ9/uxUuonq
-	 thf2q2mNl/eUPiIuaEzrL5qRRj66uzRaamlCCJ2e40qw9ivcB6Z4ELIDf+f1hiH/4Anep
-	 seyYDU6aHxjkTgRpVc8cVzeYnvOzCFHLYpAgOW1YxreKtwjmxSWnWbQv2BdteHyjRsQ==
+	b=JaX9WkoFAWE/w32CFhRJ3gT8Ku2qj0lHLRofIsNRrDiTeNz+xQdh/zfhR+cuvU/bb/v5
+	 WmAcgkjS2rkpwoPgregiMzeDRPmpbhLgC4/5YqgFOnShe73cTie2D5m2baHMGZd5GdoY5
+	 pCz5QRMGXs+xPA6J4t50fr6hQh97hQxzGr9AizuMIoE7LbxxVRmbybAL3yunharS0Ym/J
+	 AVg/lN6m33cIu9ZtQ+9XaGrZiJsIWZGRjQ+KTwQ3kefNytjSONIa6eM5o/X7OtXmBj3S8
+	 9KPqQeGIVtn9/nfXs0QKVCBPH7+9Kfh3aSFAIbqUgOJViC4gjYW2fBRzof0zZdWLAIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798148290;
 	h=Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ud9EH29Q/qUA+FdONbgaUTHGzKnUjJ5h3D0lht9GsXw=;
-	b=uH/uiEF+S6goPoMEixD3ZPc0VxZJQsgw+rzmYNvCnpqXgVUJXmi8Z5ORsm8zoDpRkfnC
-	 iv9g8VRaVW4FSKLXplNemUvodluUqHalEBE3jivu+fPbBFKIGbTLu/thfPjZVIZ2CqmZo
-	 f+AgoB8cgkk8B/aVj4ezE6Zd+xzTgQ7sODkGYclfBgRARBvy+KNZNbBDOQlLsjn3i+aOq
-	 TrXcgB8IF6kz3mvjqaAkwLaTBkIFO1bD/vOmCuodz/J/pMzEUWJCIIUVsIsucVPV76JQN
-	 +SGkUm+vlgVAiZMR9hxP++lm8ThcEIEclN5T1AXqO0jRb/sZcj+kX6xN2/gJl0YTg2A==
+	bh=CAEst5XDhLQFy7lusQa3OCtyQNjuzJQvQVJJAwbRBI8=;
+	b=ln8V4by1aYki2sQRwBJf2Cnt4S+JEa1Z2XvxxTO9EesVSNfC/68kovd2G5E5If2h2ZfR
+	 dvT2HqZa42+Opl5zxCZvJZ4SzBPHST9WBYnVBdPlzDYI60KGgG3XFvwDo1JEENC1Prdq5
+	 pUAph+UfzdBBgg7Bh+MLwb6T291Pqz03tic491gbh05r7l5aB+qEw9VFQqmdFzSt6iE8X
+	 3OddJA7yjtojaj9lB4ntbQySKrZXvvkaySEIcYIiuYatQwXLqhGJBkKH81m3iELM0PwlI
+	 1R+NfRCwdff7pGW/hc3KVINYVX379Me1GrmHmpSvtU5aChgUgcdNmv22dKU2ptQXZUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65D60606A6BF
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65D39606A6BE
 	for <linux-trace-devel@vger.kernel.org>; Thu, 24 Dec 2026 21:38:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5685A1F00AE9;
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 597E31F00AF6;
 	Thu, 24 Dec 2026 21:38:10 +0000 (UTC)
 Received: from rostedt by gandalf with local (Exim 4.100.3)
 	(envelope-from <rostedt@goodmis.org>)
-	id 1xgqVl-00000009hvT-2ktw;
+	id 1xgqVl-00000009hvc-2yPC;
 	Thu, 24 Dec 2026 16:38:09 -0500
 From: Steven Rostedt <rostedt@goodmis.org>
 To: linux-trace-devel@vger.kernel.org
 Cc: "Steven Rostedt [BOT]" <skippy-the-bot@goodmis.org>
-Subject: [PATCH 72/85] libtraceevent: Print string values of a filter as strings
-Date: Thu, 24 Dec 2026 16:31:04 -0500
-Message-ID: <20261224213805.2312680-73-rostedt@goodmis.org>
+Subject: [PATCH 74/85] libtraceevent: Convert a one character filter value to its character
+Date: Thu, 24 Dec 2026 16:31:06 -0500
+Message-ID: <20261224213805.2312680-75-rostedt@goodmis.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261224213805.2312680-1-rostedt@goodmis.org>
 References: <20261224213805.2312680-1-rostedt@goodmis.org>
@@ -52,122 +52,92 @@ Content-Transfer-Encoding: 8bit
 
 From: "Steven Rostedt [BOT]" <skippy-the-bot@goodmis.org>
 
-val_to_str() prints a filter value with "%lld" of value.val. For a
-string or char value, value.str shares that union, so the address of
-the string is printed as a number: "next_pid & \"x\"" prints as
-"next_pid & 78119616". tep_filter_make_string() thus returns a filter
-that does not parse back to the same one.
+add_right() turns a one character value, like 'b', into a number when
+it is compared with ==, !=, < and the others, by changing its type to
+TEP_FILTER_NUMBER. But value.str and value.val share a union, so the
+number is the address of the string, which is also leaked:
+"next_pid == '>'" compares next_pid with that address, not with 62.
+Matching such a filter also read uninitialized memory under valgrind.
 
-Print a string value in double quotes and a char value in single
-quotes, as they were given.
+Set the value to the character, and free the string.
 
-Add a filter syntax unit test that checks how filters print and what
-they match, starting with these values.
+A string field compared with a one character value, like
+"prev_comm == 'b'", is meant as a string compare, not as a compare of
+the field's bytes with a number. Keep it a string, as a value of more
+than one character is. COMM, the comm of the task, is a string field
+too.
 
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Steven Rostedt <skippy-the-bot@goodmis.org>
 ---
- src/parse-filter.c           | 14 +++++++++-
- utest/traceevent-api-utest.c | 53 ++++++++++++++++++++++++++++++++++++
- 2 files changed, 66 insertions(+), 1 deletion(-)
+ src/parse-filter.c           | 19 ++++++++++++++++---
+ utest/traceevent-api-utest.c | 10 ++++++++++
+ 2 files changed, 26 insertions(+), 3 deletions(-)
 
 diff --git a/src/parse-filter.c b/src/parse-filter.c
-index e70eb7186ba0..58f9ee8a8d47 100644
+index a56d34afefb5..f4baae7f7f14 100644
 --- a/src/parse-filter.c
 +++ b/src/parse-filter.c
-@@ -2057,8 +2057,20 @@ static char *op_to_str(struct tep_event_filter *filter, struct tep_filter_arg *a
- static char *val_to_str(struct tep_event_filter *filter, struct tep_filter_arg *arg)
- {
- 	char *str = NULL;
-+	int ret;
- 
--	if (asprintf(&str, "%lld", arg->value.val) < 0)
-+	switch (arg->value.type) {
-+	case TEP_FILTER_STRING:
-+		ret = asprintf(&str, "\"%s\"", arg->value.str);
-+		break;
-+	case TEP_FILTER_CHAR:
-+		ret = asprintf(&str, "'%s'", arg->value.str);
-+		break;
-+	default:
-+		ret = asprintf(&str, "%lld", arg->value.val);
-+		break;
-+	}
-+	if (ret < 0)
- 		str = NULL;
- 
- 	return str;
-diff --git a/utest/traceevent-api-utest.c b/utest/traceevent-api-utest.c
-index 5d549e5b6f6b..f8901103ce27 100644
---- a/utest/traceevent-api-utest.c
-+++ b/utest/traceevent-api-utest.c
-@@ -2323,6 +2323,58 @@ static enum tep_errno expected_match(int i)
- 	}
+@@ -436,6 +436,12 @@ create_arg_cmp(enum tep_filter_cmp_type ctype)
+ 	return arg;
  }
  
-+/*
-+ * Add @str to sched_switch in a new filter. If @print is NULL, check that it
-+ * is refused. Otherwise check that it prints as @print and that @match is the
-+ * result of matching the captured sched_switch record 1 (prev_comm=init
-+ * prev_pid=1 next_pid=62).
-+ */
-+static void check_filter(struct tep_handle *tep, const char *str,
-+			 const char *print, enum tep_errno match)
++/* Is @field compared as a string? COMM is the task's comm. */
++static bool is_string_field(struct tep_format_field *field)
 +{
-+	struct tep_event_filter *filter;
-+	struct tep_record record;
-+	char buf[256];
-+	char *out;
-+	int ret;
-+
-+	filter = tep_filter_alloc(tep);
-+	CU_TEST_FATAL(filter != NULL);
-+	snprintf(buf, sizeof(buf), "sched_switch: %s", str);
-+	ret = tep_filter_add_filter_str(filter, buf);
-+	if (!print) {
-+		CU_TEST(ret < 0);
-+		tep_filter_free(filter);
-+		return;
-+	}
-+	CU_TEST(ret == 0);
-+	out = tep_filter_make_string(filter, CAP_SCHED_SWITCH_ID);
-+	CU_TEST(out != NULL && strcmp(out, print) == 0);
-+	if (out && strcmp(out, print) != 0)
-+		printf("\n  filter \"%s\" printed \"%s\" ", str, out);
-+	free(out);
-+	cap_record(&record, 1);
-+	CU_TEST(tep_filter_match(filter, &record) == match);
-+	tep_filter_free(filter);
++	return field == &comm || field->flags & TEP_FIELD_IS_STRING;
 +}
 +
-+static void test_filter_syntax(void)
-+{
-+	struct tep_handle *tep;
+ static enum tep_errno
+ add_right(struct tep_handle *tep, struct tep_filter_arg *op,
+ 		struct tep_filter_arg *arg, char *error_str)
+@@ -482,13 +488,20 @@ add_right(struct tep_handle *tep, struct tep_filter_arg *op,
+ 		case TEP_FILTER_CHAR:
+ 			/*
+ 			 * A char should be converted to number if
+-			 * the string is 1 byte, and the compare
+-			 * is not a REGEX.
++			 * the string is 1 byte, the compare is not
++			 * a REGEX, and the field is not a string.
+ 			 */
++			left = op->num.left;
+ 			if (strlen(arg->value.str) == 1 &&
+ 			    op->num.type != TEP_FILTER_CMP_REGEX &&
+-			    op->num.type != TEP_FILTER_CMP_NOT_REGEX) {
++			    op->num.type != TEP_FILTER_CMP_NOT_REGEX &&
++			    !(left->type == TEP_FILTER_ARG_FIELD &&
++			      is_string_field(left->field.field))) {
++				/* str and val share a union */
++				str = arg->value.str;
+ 				arg->value.type = TEP_FILTER_NUMBER;
++				arg->value.val = (unsigned char)str[0];
++				free(str);
+ 				goto do_int;
+ 			}
+ 			/* fall through */
+diff --git a/utest/traceevent-api-utest.c b/utest/traceevent-api-utest.c
+index 193950539db3..31716d9ecc08 100644
+--- a/utest/traceevent-api-utest.c
++++ b/utest/traceevent-api-utest.c
+@@ -2372,8 +2372,18 @@ static void test_filter_syntax(void)
+ 	check_filter(tep, "next_pid & 'xy'", "next_pid & 'xy'",
+ 		     TEP_ERRNO__NOT_A_NUMBER);
+ 
++	/* A char is the number of its character, except for string fields */
++	check_filter(tep, "next_pid == '>'", "next_pid == 62", TEP_ERRNO__FILTER_MATCH);
++	check_filter(tep, "next_pid == 'a'", "next_pid == 97", TEP_ERRNO__FILTER_MISS);
++	check_filter(tep, "prev_comm == 'i'", "prev_comm == \"i\"", TEP_ERRNO__FILTER_MISS);
++	check_filter(tep, "prev_comm != 'i'", "prev_comm != \"i\"", TEP_ERRNO__FILTER_MATCH);
++	check_filter(tep, "prev_comm == 'init'", "prev_comm == \"init\"",
++		     TEP_ERRNO__FILTER_MATCH);
++	check_filter(tep, "COMM == 'i'", "COMM == \"i\"", TEP_ERRNO__FILTER_MISS);
 +
-+	tep = cap_tep_alloc();
-+	CU_TEST_FATAL(tep != NULL);
-+
-+	/* Values print as they were given */
-+	check_filter(tep, "next_pid & 2", "next_pid & 2", TEP_ERRNO__FILTER_MATCH);
-+	check_filter(tep, "next_pid & \"x\"", "next_pid & \"x\"",
-+		     TEP_ERRNO__NOT_A_NUMBER);
-+	check_filter(tep, "next_pid & 'xy'", "next_pid & 'xy'",
-+		     TEP_ERRNO__NOT_A_NUMBER);
-+
-+	tep_free(tep);
-+}
-+
- static void test_filter(void)
- {
- 	struct tep_event_filter *filter, *copy;
-@@ -3834,6 +3886,7 @@ void test_traceevent_api(void)
- 	CU_add_test(suite, "event handlers", test_event_handler);
- 	CU_add_test(suite, "print helper functions", test_print_function);
- 	CU_add_test(suite, "event filters", test_filter);
-+	CU_add_test(suite, "filter syntax", test_filter_syntax);
- 	CU_add_test(suite, "kbuffer create", test_kbuffer_create);
- 	CU_add_test(suite, "kbuffer read", test_kbuffer_read);
- 	CU_add_test(suite, "kbuffer timestamps", test_kbuffer_timestamp);
+ 	/* A bad string compare frees what was parsed (checked by valgrind) */
+ 	check_filter(tep, "prev_comm < \"ab\"", NULL, 0);
++	check_filter(tep, "prev_comm > 'i'", NULL, 0);
+ 	check_filter(tep, "prev_comm =~ \"[\"", NULL, 0);
+ 	check_filter(tep, "prev_pid == 1 && prev_comm >= \"ab\"", NULL, 0);
+ 
 -- 
 2.53.0
 
