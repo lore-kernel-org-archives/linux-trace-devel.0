@@ -1,41 +1,41 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798148289;
-	b=KR3qVvW0qJCWgE3g7CrJDQb5gltIH7G9WIMVDc7vIY1rc7uJPL87D0irnuTLl/4EKnxL
-	 lQFduascKWba6xDKXAYBJNLYOWtg+dx0euqqoVlHddqlxcifnYt2UZVWYh67/ioFUvyec
-	 Hi9EMVDHfbEE75ZxVDpnqh6TYARM0ClLpjXtLTNrqij0W73tNfCvl/6TP16D/qfoW/XK7
-	 Uej9NtNefsnVh8HvhjxKU51WqDwVXfNelQs4WvEOVR4bI6Trbk2lw27S2YWLauRizQUGA
-	 53lE2BEocxiwlKzt5O2bYKo3wlrlfxzfS0xXWyd7sw0nI+kpyidNmRz5ZwfhjZmUihA==
+	b=Tj6IyOYB5e+YXRwXHXYfXOec8xVf66y51LzErb6AetfBRTCgaxK7RQmHyrnC9MrxTCEM
+	 4IPTOTLoUxM7fMLDQidVd2NlmLhkMItyPES9GX0kT2ORhMzmptlDWXz20yFp0JKywjLH1
+	 37W6NDPXjj1YMJqnM3B5z0qEZTzsekdLqrpWaNrMLZQunAsDy2ZYPiyQxateB4t0JG+B6
+	 Gz6XRmaD37LV6HXigRPVHnflhkftBDNNmyF6tFjwBiA2CEG1bY07tkUKQuCTavVZQ3DeH
+	 EDuYq0OQ+lBX7f6xdt+bRjVLAnjOeGUo2S5LrosIo/ND73ZRza0oKzQ4iZyhDD3/xZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798148289;
 	h=Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=esBnhTv5lJZymzD9pU4OXjwdHj43IfZyXq+1NFU6L9c=;
-	b=1b2WNCdxJ2iDRwNoUfK5yUaISFAlIb02+hjZ3CLj1yPOJtdlM/WXve4w9BXBZJveHm/j
-	 eUm0ahwFvEIhxm6Jt3MZ/2FrHKI7pRFtjDE0ehR1nx/OSOWAvq0Stx6Tk3Qbw+GXJxFcH
-	 ufG8zkcqorcnlcy9VQZsFdaFCILoXpCCP1T3XQhiEBobbwTzqeWTsCEzmXVYIx252FFok
-	 eXjW7Qkc0AP9AFB1J60blD5Z6UYu/zDe5+DyApqhb/mh84wEpvX2C69fyJNMf9Ac5BQ7n
-	 f+PDZevMHuzy8qT8DS+vmvJbJL2s7sMeRDDnX2Yv5IF0Cbp36hplOCUz2EPOHdCdIZg==
+	bh=pfGj/0EEZ9mXXOiLoyxXLsSzYqfNT0Nht9cWtjJjRd0=;
+	b=brOiRt/oOAsZZCN4f/H7WSL/wu6aM/lYC0eyHf/HBfa56SnNrA3PNmMj1Ytxjg/nKGCB
+	 ZTNQjUgagYDBPCZUQTvinKMZ74bodPn0fT9VjHDekl3kVsN5p1upi67Czst06NhQcc24H
+	 kkKxeoLQFI8lEfL1TOgsE35vA43YfYJbksVzh3djoY7Ig6NQ9IfhQixSNc+RjRAfsHZDD
+	 584mH/vfFGy3JY/yzGFHTLKxq2v+M5WLVKdd4p7NzVceJpHalHFSU6nMSyjT/xfic5WsR
+	 v+iw0PAubTahpwxWM4GdBS8YHadSy6r9MEvEew5oS8dScvbelB1cJFt6blNCOT4Hq7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31F8B606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D564606A324
 	for <linux-trace-devel@vger.kernel.org>; Thu, 24 Dec 2026 21:38:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 219CA1F000DB;
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 245181F00AED;
 	Thu, 24 Dec 2026 21:38:09 +0000 (UTC)
 Received: from rostedt by gandalf with local (Exim 4.100.3)
 	(envelope-from <rostedt@goodmis.org>)
-	id 1xgqVk-00000009hrs-1uLt;
+	id 1xgqVk-00000009hs0-27IQ;
 	Thu, 24 Dec 2026 16:38:08 -0500
 From: Steven Rostedt <rostedt@goodmis.org>
 To: linux-trace-devel@vger.kernel.org
 Cc: "Steven Rostedt [BOT]" <skippy-the-bot@goodmis.org>
-Subject: [PATCH 27/85] libtraceevent utest: Add tests for reading the common fields of records
-Date: Thu, 24 Dec 2026 16:30:19 -0500
-Message-ID: <20261224213805.2312680-28-rostedt@goodmis.org>
+Subject: [PATCH 29/85] libtraceevent utest: Add tests for the pid to comm mappings
+Date: Thu, 24 Dec 2026 16:30:21 -0500
+Message-ID: <20261224213805.2312680-30-rostedt@goodmis.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261224213805.2312680-1-rostedt@goodmis.org>
 References: <20261224213805.2312680-1-rostedt@goodmis.org>
@@ -52,72 +52,128 @@ Content-Transfer-Encoding: 8bit
 
 From: "Steven Rostedt [BOT]" <skippy-the-bot@goodmis.org>
 
-Test that tep_data_type(), tep_data_pid(), tep_data_preempt_count() and
-tep_data_flags() return the common fields of every captured record as
-decoded from the raw data, that the flags of a wakeup from a hard
-interrupt have TRACE_FLAG_IRQS_OFF and TRACE_FLAG_HARDIRQ set, and that
-they return a negative number when the handle has no event formats to
-find the common fields in.
+Test tep_register_comm(), tep_override_comm(), tep_is_pid_registered(),
+tep_data_comm_from_pid(), tep_data_pid_from_comm() and tep_cmdline_pid()
+with the captured saved_cmdlines: iterating over the pids of a comm
+gives all of them ("init" has four) before and after the comms are
+sorted by the first lookup, a pid that is registered again fails with
+EEXIST while an override replaces its comm, new pids are added in
+every position, and unknown pids give "<...>".
 
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Steven Rostedt <skippy-the-bot@goodmis.org>
 ---
- utest/traceevent-api-utest.c | 38 ++++++++++++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
+ utest/traceevent-api-utest.c | 93 ++++++++++++++++++++++++++++++++++++
+ 1 file changed, 93 insertions(+)
 
 diff --git a/utest/traceevent-api-utest.c b/utest/traceevent-api-utest.c
-index b27c39adc70e..3c7094ebc38d 100644
+index 3c7094ebc38d..fad098b7d2da 100644
 --- a/utest/traceevent-api-utest.c
 +++ b/utest/traceevent-api-utest.c
-@@ -1503,6 +1503,43 @@ static void test_field_print(void)
- 	trace_seq_destroy(&s);
+@@ -1540,6 +1540,98 @@ static void test_record_parse(void)
+ 	tep_free(tep);
  }
  
-+static void test_record_parse(void)
++/* Collect the pids of @comm into @pids, at most @max, and return how many */
++static int pids_of_comm(struct tep_handle *tep, const char *comm,
++			int *pids, int max)
 +{
-+	struct tep_record record;
-+	struct tep_handle *tep;
-+	int i;
++	struct tep_cmdline *cmdline = NULL;
++	int n = 0;
 +
-+	tep = cap_tep_alloc();
-+	CU_TEST_FATAL(tep != NULL);
-+
-+	/* The common fields of every captured record */
-+	for (i = 0; i < CAP_NR_EVENTS; i++) {
-+		cap_record(&record, i);
-+		CU_TEST(tep_data_type(tep, &record) == cap_events[i].type);
-+		CU_TEST(tep_data_pid(tep, &record) == cap_events[i].pid);
-+		CU_TEST(tep_data_preempt_count(tep, &record) ==
-+			cap_events[i].preempt_count);
-+		CU_TEST(tep_data_flags(tep, &record) == cap_events[i].flags);
++	while (n < max) {
++		cmdline = tep_data_pid_from_comm(tep, comm, cmdline);
++		if (!cmdline)
++			break;
++		pids[n++] = tep_cmdline_pid(tep, cmdline);
 +	}
++	return n;
++}
 +
-+	/* Event 3 is a wakeup from hard interrupt context, irqs off */
-+	cap_record(&record, 3);
-+	CU_TEST(tep_data_flags(tep, &record) & TRACE_FLAG_IRQS_OFF);
-+	CU_TEST(tep_data_flags(tep, &record) & TRACE_FLAG_HARDIRQ);
-+	CU_TEST(!(tep_data_flags(tep, &record) & TRACE_FLAG_SOFTIRQ));
-+	tep_free(tep);
++static int cmp_int(const void *a, const void *b)
++{
++	return *(const int *)a - *(const int *)b;
++}
 +
-+	/* No event formats to find the common fields in */
++static void check_init_pids(struct tep_handle *tep)
++{
++	int pids[8];
++	int n;
++
++	/* The pids of "init" in the captured saved_cmdlines */
++	n = pids_of_comm(tep, "init", pids, 8);
++	CU_TEST(n == 4);
++	if (n != 4)
++		return;
++	qsort(pids, n, sizeof(int), cmp_int);
++	CU_TEST(pids[0] == 1 && pids[1] == 62 && pids[2] == 63 && pids[3] == 64);
++
++	n = pids_of_comm(tep, "kworker/0:1", pids, 8);
++	CU_TEST(n == 1 && pids[0] == 12);
++	CU_TEST(pids_of_comm(tep, "kworker", pids, 8) == 0);
++}
++
++static void test_commands(void)
++{
++	struct tep_handle *tep;
++
 +	tep = tep_alloc();
 +	CU_TEST_FATAL(tep != NULL);
-+	cap_record(&record, 1);
-+	CU_TEST(tep_data_type(tep, &record) < 0);
-+	CU_TEST(tep_data_pid(tep, &record) < 0);
-+	CU_TEST(tep_data_preempt_count(tep, &record) < 0);
-+	CU_TEST(tep_data_flags(tep, &record) < 0);
++	CU_TEST(tep_parse_saved_cmdlines(tep, cap_saved_cmdlines) == 0);
++
++	/* Before and after the first lookup by pid sorts the comms */
++	check_init_pids(tep);
++	CU_TEST(strcmp(tep_data_comm_from_pid(tep, 16), "rcu_preempt") == 0);
++	check_init_pids(tep);
++
++	CU_TEST(tep_cmdline_pid(tep, NULL) == -1);
++
++	CU_TEST(tep_is_pid_registered(tep, 28));
++	CU_TEST(!tep_is_pid_registered(tep, 29));
++
++	/* A pid can only be registered once */
++	errno = 0;
++	CU_TEST(tep_register_comm(tep, "other", 28) == -1);
++	CU_TEST(errno == EEXIST);
++	CU_TEST(strcmp(tep_data_comm_from_pid(tep, 28), "pr/ttyS0") == 0);
++
++	/* But can be overridden */
++	CU_TEST(tep_override_comm(tep, "other", 28) == 0);
++	CU_TEST(strcmp(tep_data_comm_from_pid(tep, 28), "other") == 0);
++
++	/* New pids, before, between and after the ones there */
++	CU_TEST(tep_register_comm(tep, "new1", 29) == 0);
++	CU_TEST(tep_override_comm(tep, "new2", 100) == 0);
++	CU_TEST(tep_register_comm(tep, "new3", 2) == 0);
++	CU_TEST(tep_is_pid_registered(tep, 29));
++	CU_TEST(strcmp(tep_data_comm_from_pid(tep, 29), "new1") == 0);
++	CU_TEST(strcmp(tep_data_comm_from_pid(tep, 100), "new2") == 0);
++	CU_TEST(strcmp(tep_data_comm_from_pid(tep, 2), "new3") == 0);
++	CU_TEST(strcmp(tep_data_comm_from_pid(tep, 28), "other") == 0);
++	CU_TEST(strcmp(tep_data_comm_from_pid(tep, 63), "init") == 0);
++	CU_TEST(strcmp(tep_data_comm_from_pid(tep, 30), "<...>") == 0);
++	check_init_pids(tep);
++	tep_free(tep);
++
++	/* A handle with no comms */
++	tep = tep_alloc();
++	CU_TEST_FATAL(tep != NULL);
++	CU_TEST(!tep_is_pid_registered(tep, 1));
++	CU_TEST(tep_data_pid_from_comm(tep, "init", NULL) == NULL);
++	CU_TEST(strcmp(tep_data_comm_from_pid(tep, 1), "<...>") == 0);
++	CU_TEST(tep_register_comm(tep, "init", 1) == 0);
++	CU_TEST(strcmp(tep_data_comm_from_pid(tep, 1), "init") == 0);
 +	tep_free(tep);
 +}
 +
  void test_traceevent_api(void)
  {
  	CU_pSuite suite;
-@@ -1542,4 +1579,5 @@ void test_traceevent_api(void)
- 	CU_add_test(suite, "get field values", test_field_get_val);
+@@ -1580,4 +1672,5 @@ void test_traceevent_api(void)
  	CU_add_test(suite, "read number fields", test_read_number_field);
  	CU_add_test(suite, "print fields", test_field_print);
-+	CU_add_test(suite, "parse record common fields", test_record_parse);
+ 	CU_add_test(suite, "parse record common fields", test_record_parse);
++	CU_add_test(suite, "pid to comm mappings", test_commands);
  }
 -- 
 2.53.0
