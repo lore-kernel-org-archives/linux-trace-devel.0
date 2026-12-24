@@ -1,41 +1,41 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798148289;
-	b=e95g90344msdzWuTAnCsMzaTmsUtaa61M18ydXtrBtLWAsAiOh+Sx4su64wHi/4tAJ29
-	 ium5HR6p9mT+Uc8buOsYMaKHMOIsrv6fJHq6/KhpYF4NonYgotmpqxSlHQECdYKdoGR6m
-	 SbEAqw5NV87nwpOU22ynFGYr2j4l99A+4zDfO9DHdgGXNTO0vrN9erRKNkc7j9Nq6dsM3
-	 +VuO0agH9p4zBjW7aDz+0V1BZqgwVhWghAT3UwK2WkxAaLynlWV0bwjM7kM5zhtjZG/zM
-	 e8mJjz+rZCJN8vNc1mtL689KIeZzTTW3Z0HHU9FwftKmcKL1fqkBZaciVdgxL58rI6w==
+	b=P/bvnEDdmrcaMCFBYnxvqZtzU08Gd/s6ZvJcgRXSxstqvSUHpTH5gmg4D576t7YIx8B0
+	 GCwAI4EW/6kjbvtiNDNjhMQGhoKszn4mt5cEPnVj/wqgp9G5ZV39BwoqEfWkb1ahO1TtY
+	 0sDVvgTUrLNEL5KG0SZBHhdHQDoPCcanxDy9rHKp3PhMkoLK4e+glEwPqoWUTeYQRtN2D
+	 lzbpxVBmPvKte3tKCJ7FPmr6qAnGRW+MmYz+pd7qmoLRJz7Zr9NrmXkJS2IJ62JfOpzk7
+	 9wwb6R+1jhvYREdTDuW8BimIF7UCQEUHNA88RgTgxHrbQlCkWaxumPefZ16pK9VmizQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798148289;
 	h=Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=HorZcUFphKpA2FE8HYE+cHkFoxgVXLwm4jd1m3S0r80=;
-	b=D1rWsL1j2kdMQ08mnwgsxuZOiM9kGqklzF86ovp34T/7Zg+yr7SFIh7ZBkmRqm2T5xVh
-	 NhM7AKl1nbmb8073baUpfk+5cYOb1UNSPUB3X6qKPZ4oJPPKbBRiGVWCH1x07QMdMsevq
-	 wxkYRQq9VHq54SpFRTjbZJZMXmtPx+BGxQzJNAjplFk9TsOdy5t4TkQ0wCiVvL1vfPbFS
-	 djoULoNW9qFDDwmWYVnmmAfc83/q7Ga8AC4uas3D+eqg1lB57S+C8s5tGc+6NltML5DOn
-	 EtMd8P3i/PFxyGUS479n4QGFfQxaz6T3yRDNXgPldMih+ab7NEoBSuJZba0C6YHzQYg==
+	bh=UfQWvBqnuurNMhtpNB4nx6kD8MDmTjRv7RzMnd0+qZk=;
+	b=2Da1t0pjLryheQiEpw2wLKlZL0pYwgvatDh7UgbT+9g5LoazeTs//iFC7Dxv8NWBsDIU
+	 QyFXOb0U0PjpI5qK3LteuAlUShrVIxnZh+K5M5WRzJzT3ufJdn/MP5YSRlfUqGXchyFUZ
+	 /xz5cSbOVS1Y14eTjDHfrzOOeLWoA20DT11V23T5gBArO6V8FTsOt8EcU0pdrZm8ws02p
+	 yu4LpkkV78A9a4+mGV3InvxEiDoVZtateemZwB3fC5h04etG5TdKGL+7IXCtwyLwxY0vZ
+	 j7kWH2RPHuSmJxMNLvUQt/2Muh5tqT5RCWT9KIDvFYIZ+xbXMeyy3rQj26TlBed9MWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46013606A697
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 553ED606A69A
 	for <linux-trace-devel@vger.kernel.org>; Thu, 24 Dec 2026 21:38:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FA051F008B5;
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45BB01F000E4;
 	Thu, 24 Dec 2026 21:38:09 +0000 (UTC)
 Received: from rostedt by gandalf with local (Exim 4.100.3)
 	(envelope-from <rostedt@goodmis.org>)
-	id 1xgqVk-00000009hro-1m8z;
+	id 1xgqVk-00000009hsL-2YPD;
 	Thu, 24 Dec 2026 16:38:08 -0500
 From: Steven Rostedt <rostedt@goodmis.org>
 To: linux-trace-devel@vger.kernel.org
 Cc: "Steven Rostedt [BOT]" <skippy-the-bot@goodmis.org>
-Subject: [PATCH 26/85] libtraceevent utest: Add tests for printing fields
-Date: Thu, 24 Dec 2026 16:30:18 -0500
-Message-ID: <20261224213805.2312680-27-rostedt@goodmis.org>
+Subject: [PATCH 33/85] libtraceevent: Fix out of bounds access on short print strings
+Date: Thu, 24 Dec 2026 16:30:25 -0500
+Message-ID: <20261224213805.2312680-34-rostedt@goodmis.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261224213805.2312680-1-rostedt@goodmis.org>
 References: <20261224213805.2312680-1-rostedt@goodmis.org>
@@ -52,145 +52,62 @@ Content-Transfer-Encoding: 8bit
 
 From: "Steven Rostedt [BOT]" <skippy-the-bot@goodmis.org>
 
-Test tep_print_fields(), tep_record_print_fields() and
-tep_record_print_selected_fields() with captured sched_switch and
-sched_wakeup records: each field is printed as " name=value" with the
-values of the raw data, using the event's print format where a field
-appears in it ("%03d" for target_cpu), and the select mask picks the
-fields by their index.
+tep_register_print_string() strips a trailing quote, and then a "\n"
+before it, from the string. But it does not check the length of the
+string: for an empty string it reads (and if it is a quote, clears)
+the byte before the string's buffer, and for strings shorter than two
+characters after the quote, it compares from before the start of the
+buffer when looking for "\n".
 
-Test tep_print_num_field() and tep_print_func_field(): the value is
-printed with the given format and a positive number is returned, the
-function field gives the function and the offset of the address in it
-(or the address when no function is known), and missing or non numeric
-fields return -1, printing an error only when asked to.
+Only look at the bytes that are in the string, and only look for "\n"
+when a quote was stripped, as before (without a quote, the old code
+compared the last three characters with the two of "\n", which never
+matched).
 
-The ip of the captured trace_marker write is used for the function
-field, with functions registered around it (kallsyms was not captured
-that far).
+This was found by reading the code; the unit tests register "", "\"\""
+and "\"x\"", which read out of bounds without this, but that is only
+visible with a memory checker.
 
+Fixes: 6582b0aea1cc ("tools/events: Add files to create libtraceevent.a")
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Steven Rostedt <skippy-the-bot@goodmis.org>
 ---
- utest/traceevent-api-utest.c | 100 +++++++++++++++++++++++++++++++++++
- 1 file changed, 100 insertions(+)
+ src/event-parse.c | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
-diff --git a/utest/traceevent-api-utest.c b/utest/traceevent-api-utest.c
-index 2cbd5f615be6..b27c39adc70e 100644
---- a/utest/traceevent-api-utest.c
-+++ b/utest/traceevent-api-utest.c
-@@ -1404,6 +1404,105 @@ static void test_read_number_field(void)
- 	tep_free(tep);
- }
- 
-+/* Functions around the ip of the captured trace_marker writes (not captured) */
-+#define MARKER_IP		0xffffffffb8a70041ULL
-+#define MARKER_FUNC		0xffffffffb8a70000ULL
-+#define MARKER_FUNC_END		0xffffffffb8a70100ULL
-+
-+static void test_field_print(void)
-+{
-+	struct tep_event *switch_event, *wakeup_event, *print_event;
-+	struct tep_record record;
-+	struct tep_handle *tep;
-+	struct trace_seq s;
-+
-+	trace_seq_init(&s);
-+	tep = cap_tep_alloc();
-+	CU_TEST_FATAL(tep != NULL);
-+	switch_event = tep_find_event(tep, CAP_SCHED_SWITCH_ID);
-+	wakeup_event = tep_find_event(tep, CAP_SCHED_WAKEUP_ID);
-+	print_event = tep_find_event(tep, CAP_PRINT_ID);
-+	CU_TEST_FATAL(switch_event && wakeup_event && print_event);
-+
-+	/* Every field, by name, from the captured sched_switch record */
-+	cap_record(&record, 1);
-+	tep_record_print_fields(&s, &record, switch_event);
-+	trace_seq_terminate(&s);
-+	CU_TEST(strcmp(s.buffer, " prev_comm=init prev_pid=1 prev_prio=120"
-+		       " prev_state=1 next_comm=init next_pid=62"
-+		       " next_prio=120") == 0);
-+	trace_seq_reset(&s);
-+	tep_print_fields(&s, record.data, record.size, switch_event);
-+	trace_seq_terminate(&s);
-+	CU_TEST(strcmp(s.buffer, " prev_comm=init prev_pid=1 prev_prio=120"
-+		       " prev_state=1 next_comm=init next_pid=62"
-+		       " next_prio=120") == 0);
-+
-+	/* Bits 1 and 5: prev_pid and next_pid */
-+	trace_seq_reset(&s);
-+	tep_record_print_selected_fields(&s, &record, switch_event,
-+					 1 << 1 | 1 << 5);
-+	trace_seq_terminate(&s);
-+	CU_TEST(strcmp(s.buffer, " prev_pid=1 next_pid=62") == 0);
-+	trace_seq_reset(&s);
-+	tep_record_print_selected_fields(&s, &record, switch_event, 0);
-+	trace_seq_terminate(&s);
-+	CU_TEST(strcmp(s.buffer, "") == 0);
-+
-+	/* target_cpu is printed with the event's "%03d" */
-+	cap_record(&record, 3);
-+	trace_seq_reset(&s);
-+	tep_record_print_fields(&s, &record, wakeup_event);
-+	trace_seq_terminate(&s);
-+	CU_TEST(strcmp(s.buffer, " comm=init pid=62 prio=120 target_cpu=000") == 0);
-+
-+	/* Numeric fields with a given format */
-+	cap_record(&record, 1);
-+	trace_seq_reset(&s);
-+	CU_TEST(tep_print_num_field(&s, "<%llu>", switch_event, "next_pid",
-+				    &record, 1) > 0);
-+	trace_seq_terminate(&s);
-+	CU_TEST(strcmp(s.buffer, "<62>") == 0);
-+	trace_seq_reset(&s);
-+	CU_TEST(tep_print_num_field(&s, "%llu", switch_event, "nothing",
-+				    &record, 0) == -1);
-+	CU_TEST(s.len == 0);
-+	CU_TEST(tep_print_num_field(&s, "%llu", switch_event, "prev_comm",
-+				    &record, 1) == -1);
-+	trace_seq_terminate(&s);
-+	CU_TEST(strstr(s.buffer, "prev_comm") != NULL);
-+
-+	/* Function fields: no function is known at the ip */
-+	cap_record(&record, 0);
-+	trace_seq_reset(&s);
-+	CU_TEST(tep_print_func_field(&s, "[%s]", print_event, "ip",
-+				     &record, 1) > 0);
-+	trace_seq_terminate(&s);
-+	CU_TEST(strcmp(s.buffer, "[0xffffffffb8a70041]") == 0);
-+	tep_free(tep);
-+
-+	tep = cap_tep_alloc();
-+	CU_TEST_FATAL(tep != NULL);
-+	print_event = tep_find_event(tep, CAP_PRINT_ID);
-+	CU_TEST_FATAL(print_event != NULL);
-+	CU_TEST(tep_register_function(tep, "marker_func", MARKER_FUNC, NULL) == 0);
-+	CU_TEST(tep_register_function(tep, "marker_func_end", MARKER_FUNC_END,
-+				      NULL) == 0);
-+	/* The function and the offset of the ip in it */
-+	trace_seq_reset(&s);
-+	CU_TEST(tep_print_func_field(&s, "%s", print_event, "ip",
-+				     &record, 1) > 0);
-+	trace_seq_terminate(&s);
-+	CU_TEST(strcmp(s.buffer, "marker_func/0x41") == 0);
-+	trace_seq_reset(&s);
-+	CU_TEST(tep_print_func_field(&s, "%s", print_event, "nothing",
-+				     &record, 1) == -1);
-+	trace_seq_terminate(&s);
-+	CU_TEST(strstr(s.buffer, "nothing") != NULL);
-+	tep_free(tep);
-+	trace_seq_destroy(&s);
-+}
-+
- void test_traceevent_api(void)
+diff --git a/src/event-parse.c b/src/event-parse.c
+index bc6e26a88ec2..d460a205fcc0 100644
+--- a/src/event-parse.c
++++ b/src/event-parse.c
+@@ -1231,7 +1231,7 @@ int tep_register_print_string(struct tep_handle *tep, const char *fmt,
+ 			      unsigned long long addr)
  {
- 	CU_pSuite suite;
-@@ -1442,4 +1541,5 @@ void test_traceevent_api(void)
- 	CU_add_test(suite, "find event fields", test_field_find);
- 	CU_add_test(suite, "get field values", test_field_get_val);
- 	CU_add_test(suite, "read number fields", test_read_number_field);
-+	CU_add_test(suite, "print fields", test_field_print);
- }
+ 	struct printk_list *item = malloc(sizeof(*item));
+-	char *p;
++	size_t len;
+ 
+ 	if (!item)
+ 		return -1;
+@@ -1246,13 +1246,12 @@ int tep_register_print_string(struct tep_handle *tep, const char *fmt,
+ 	if (!item->printk)
+ 		goto out_free;
+ 
+-	p = item->printk + strlen(item->printk) - 1;
+-	if (*p == '"')
+-		*p = 0;
+-
+-	p -= 2;
+-	if (strcmp(p, "\\n") == 0)
+-		*p = 0;
++	len = strlen(item->printk);
++	if (len && item->printk[len - 1] == '"') {
++		item->printk[--len] = 0;
++		if (len >= 2 && strcmp(item->printk + len - 2, "\\n") == 0)
++			item->printk[len - 2] = 0;
++	}
+ 
+ 	/* The next lookup sorts it into printk_map */
+ 	tep->printklist = item;
 -- 
 2.53.0
 
