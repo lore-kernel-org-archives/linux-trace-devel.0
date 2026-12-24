@@ -1,41 +1,41 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798148289;
-	b=RWKYt5sxk2ooy+SuddgLXz7TPLZi5N79hIJmx/Xv84UqUYH/cciDMW4W1+BvR4ESulDX
-	 VZaI4ZHFwDoXgoD8lhoGPawAvhbsf7BSyrm+wvs1mJoHM0SJHY0trgo8e3gPF05f2AMph
-	 6DhnlJfY3TmxHSEeoKFMCrZu3LorkC1Fj4msdNROV0Pdl89/qLszLPamhAjVF4zFLc6+A
-	 /Os36m3EzA35ILroXbj0iE7VGnkOoRLAUJqBp8gIdqY9QDRCH4ABNVp21pRxwVuSvi49J
-	 MfZTo7KQnEE+togRZgEK2YivMdtPshBVyL4CoUu3PsJscgi6Jqgdd8Ht8k8ScKPuMhg==
+	b=SdPEdm3UsIo3ZdWWr84eeM49G1JcA4yp8i/Rgc+AR+CCovjc21JtW3MPlBPxGOOUPQN8
+	 tU4J/vmDVMszeRjCqRorhjJlhYQkRgvpGBJX0Oja4AetpBEAF2bb5l/uuMkWdfaUC9bpw
+	 y0CL2KQ20Jag2MfyE3d5+mPozfzhH5X642n71YBzhivjeO19O1LqvdgCmjLQ+YXd/qlv7
+	 iOdOFJSNRuuawv8a8ChSppdVCjshFQikigk3dIA5vY20jHlaJqRUZY2K8XfRGlkNG0+4S
+	 yjZ2daLik1YLEhrM0PTmncOipjH98f6dHa7XicXfgKxLaCHpYPBn0s128GA3CulDDTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798148289;
 	h=Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Nw4wjHpOHzhZCdQEioa/bGcQ8/NNi5tKoMgMJeN5zBM=;
-	b=ZIiKLz4sXUPoQq1JanzGPeX21FKjbtZbYdifMRfZP8lYttG3vJarmW9xZ0ztbdNHGpce
-	 knuKsNmjBQUMyZovlsav1rkT02M6FZNxm9BAs8uPBVIVcBSt8UJX9jiphXO+hUZwYlCYi
-	 GlWj2O0uRO1S0RnAvHXUdiKt4fFtPIuaLZFUb6twJUd2M73bMp50B/o5CpXaCJAMt1AwS
-	 W8i2Cs9TzjNEdqsNUNy7GUXBmwjiSAy09wekUQBMIDqePiwoxwaKcKxCY5P1jc0mjAKP4
-	 2OZgNx/O5ExWCwkAgZZ5ZfsMSBq/NeljKcievtjbbnPhtmBezkmOovPIz4m3G06E1Tg==
+	bh=gkioaYw2wMeBnq0LMnR5e85wpnS6xijLVHeQ8xlF1oc=;
+	b=BvVm/wPPqlc5T4qToUewJnUKtcD75tKKkrCbAUk90i5Ytcggvbzh4jtCKFct+VAkXsLX
+	 X/9rtdFSbKLslzPcw49egyBVJz43NdR7sXEQMVzpscHj/hmVNV8cjTlcuHOuBh4iEilz/
+	 QebWx3+6wH5/NnlFnAhuoAAxeZ+1H222VqnliEMXgpOiu1ql3mkZ2Gha6qLZ6Qw8g8jGE
+	 BCIW3WtUCdvVTAL5DQEHek+ADJmF/I5frnjvj2gJzYiEgKnfwD+r9/A6jApxE837dAZ/b
+	 MT9l924y3af7eKcLnDUy8h5eOCK3VWiCxGWYusTNY5FznVmSLRrKyUmBPJbOqAVWyJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A54BB606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A571B606A69E
 	for <linux-trace-devel@vger.kernel.org>; Thu, 24 Dec 2026 21:38:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93B861F00AEA;
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 963231F00AF1;
 	Thu, 24 Dec 2026 21:38:09 +0000 (UTC)
 Received: from rostedt by gandalf with local (Exim 4.100.3)
 	(envelope-from <rostedt@goodmis.org>)
-	id 1xgqVk-00000009htN-41DV;
+	id 1xgqVk-00000009ht8-3hqD;
 	Thu, 24 Dec 2026 16:38:08 -0500
 From: Steven Rostedt <rostedt@goodmis.org>
 To: linux-trace-devel@vger.kernel.org
 Cc: "Steven Rostedt [BOT]" <skippy-the-bot@goodmis.org>
-Subject: [PATCH 46/85] libtraceevent utest: Add tests for the debug printing functions
-Date: Thu, 24 Dec 2026 16:30:38 -0500
-Message-ID: <20261224213805.2312680-47-rostedt@goodmis.org>
+Subject: [PATCH 43/85] libtraceevent utest: Add tests for kbuffer timestamps
+Date: Thu, 24 Dec 2026 16:30:35 -0500
+Message-ID: <20261224213805.2312680-44-rostedt@goodmis.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261224213805.2312680-1-rostedt@goodmis.org>
 References: <20261224213805.2312680-1-rostedt@goodmis.org>
@@ -52,222 +52,153 @@ Content-Transfer-Encoding: 8bit
 
 From: "Steven Rostedt [BOT]" <skippy-the-bot@goodmis.org>
 
-Test tep_print_funcs(), tep_print_printk(), tep_set_test_filters() and
-tep_plugin_print_options(), capturing what they write to stdout:
-
-- tep_print_funcs() prints every function of the captured kallsyms
-  (and a registered module function with its module), sorted by
-  address, and tep_print_printk() every captured printk format; the
-  expected lines are made from the captured text by the test.
-
-- With test filters set, adding a filter prints it; without, or after
-  they are cleared, nothing is printed.
-
-- tep_plugin_print_options() writes the fields of registered options,
-  and no longer writes them once they are removed.
-
-Make the stderr capture helper work for stdout as well.
+Test kbuffer_timestamp() and kbuffer_subbuf_timestamp(): with the
+captured sub-buffer, the sub-buffer timestamp is the one in its header
+and the timestamp of each event, read in order or at its offset, is the
+one decoded from the raw deltas. A sub-buffer made by the test, in
+both little and big endian, checks that time extends add to the time
+of the next event and absolute time stamps replace it.
 
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Steven Rostedt <skippy-the-bot@goodmis.org>
 ---
- utest/traceevent-api-utest.c | 156 +++++++++++++++++++++++++++++++++--
- 1 file changed, 150 insertions(+), 6 deletions(-)
+ utest/traceevent-api-utest.c | 119 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 119 insertions(+)
 
 diff --git a/utest/traceevent-api-utest.c b/utest/traceevent-api-utest.c
-index b0973e932293..f466cd1319da 100644
+index 75eccc6c636b..314fd7b14d5d 100644
 --- a/utest/traceevent-api-utest.c
 +++ b/utest/traceevent-api-utest.c
-@@ -831,8 +831,10 @@ static void test_strerror(void)
+@@ -2542,6 +2542,124 @@ static void test_kbuffer_read(void)
+ 	kbuffer_free(kbuf);
  }
  
- /* Run @func with stderr going to a file, and return what it printed */
--static char *capture_stderr(void (*func)(void *), void *data)
-+/* Return what @func wrote to @stream (stdout or stderr) */
-+static char *capture_output(FILE *stream, void (*func)(void *), void *data)
- {
-+	int stream_fd = fileno(stream);
- 	char *buf = NULL;
- 	size_t size = 0;
- 	FILE *fp;
-@@ -842,12 +844,12 @@ static char *capture_stderr(void (*func)(void *), void *data)
- 	fp = tmpfile();
- 	if (!fp)
- 		return NULL;
--	fflush(stderr);
--	save = dup(STDERR_FILENO);
--	dup2(fileno(fp), STDERR_FILENO);
-+	fflush(stream);
-+	save = dup(stream_fd);
-+	dup2(fileno(fp), stream_fd);
- 	func(data);
--	fflush(stderr);
--	dup2(save, STDERR_FILENO);
-+	fflush(stream);
-+	dup2(save, stream_fd);
- 	close(save);
- 
- 	fd = fileno(fp);
-@@ -861,6 +863,11 @@ static char *capture_stderr(void (*func)(void *), void *data)
- 	return buf;
- }
- 
-+static char *capture_stderr(void (*func)(void *), void *data)
++static void put_32(unsigned char *p, unsigned int val, bool big_endian)
 +{
-+	return capture_output(stderr, func, data);
++	int i;
++
++	for (i = 0; i < 4; i++)
++		p[big_endian ? 3 - i : i] = val >> (i * 8);
 +}
 +
- /* Fails with the warning "Failed to parse kallsyms" */
- static void bad_kallsyms(void *data)
- {
-@@ -2753,6 +2760,142 @@ static void test_trace_seq(void)
- 	trace_seq_destroy(&s);
- }
- 
-+static void call_print_funcs(void *data)
++static void put_64(unsigned char *p, unsigned long long val, bool big_endian)
 +{
-+	tep_print_funcs(data);
++	put_32(p + (big_endian ? 4 : 0), val, big_endian);
++	put_32(p + (big_endian ? 0 : 4), val >> 32, big_endian);
 +}
 +
-+static void call_print_printk(void *data)
++/* The 4 byte header of a ring buffer event */
++static void put_event_header(unsigned char *p, unsigned int type_len,
++			     unsigned int delta, bool big_endian)
 +{
-+	tep_print_printk(data);
++	put_32(p, big_endian ? (type_len << 27) | delta :
++		   (delta << 5) | type_len, big_endian);
 +}
 +
-+static void add_test_filter(void *data)
-+{
-+	struct tep_event_filter *filter = data;
++#define TS_SUBBUF	1000ULL
++#define TS_EXTEND	((3ULL << 27) + 7)
++#define TS_ABSOLUTE	5000000ULL
 +
-+	CU_TEST(tep_filter_add_filter_str(filter,
-+			"sched_switch: next_pid == 62") == 0);
++/*
++ * A sub-buffer with an event 5 after the sub-buffer timestamp, a time
++ * extend, an event 2 after it, an absolute time stamp, and an event 10
++ * after that, each event with a 4 byte payload.
++ */
++static void make_ts_subbuf(unsigned char *subbuf, bool big_endian)
++{
++	unsigned char *data = subbuf + 16;
++
++	memset(subbuf, 0, 64);
++	put_64(subbuf, TS_SUBBUF, big_endian);
++	put_64(subbuf + 8, 40, big_endian);
++	put_event_header(data, 1, 5, big_endian);
++	put_32(data + 4, 0x11111111, big_endian);
++	put_event_header(data + 8, 30, TS_EXTEND & ((1 << 27) - 1), big_endian);
++	put_32(data + 12, TS_EXTEND >> 27, big_endian);
++	put_event_header(data + 16, 1, 2, big_endian);
++	put_32(data + 20, 0x22222222, big_endian);
++	put_event_header(data + 24, 31, TS_ABSOLUTE & ((1 << 27) - 1), big_endian);
++	put_32(data + 28, TS_ABSOLUTE >> 27, big_endian);
++	put_event_header(data + 32, 1, 10, big_endian);
++	put_32(data + 36, 0x33333333, big_endian);
 +}
 +
-+/* The number of lines in @out, or -1 if they are not sorted by address */
-+static int count_sorted_lines(const char *out)
++static void test_kbuffer_ts_subbuf(bool big_endian)
 +{
-+	unsigned long long addr, last = 0;
-+	const char *p;
-+	int n = 0;
++	unsigned char subbuf[64];
++	unsigned long long ts;
++	struct kbuffer *kbuf;
 +
-+	for (p = out; *p; p = strchr(p, '\n') + 1, n++) {
-+		if (!strchr(p, '\n') || sscanf(p, "%llx", &addr) != 1 ||
-+		    addr < last)
-+			return -1;
-+		last = addr;
++	make_ts_subbuf(subbuf, big_endian);
++	kbuf = kbuffer_alloc(KBUFFER_LSIZE_8, big_endian ?
++			     KBUFFER_ENDIAN_BIG : KBUFFER_ENDIAN_LITTLE);
++	CU_TEST_FATAL(kbuf != NULL);
++	CU_TEST(kbuffer_subbuf_timestamp(kbuf, subbuf) == TS_SUBBUF);
++	CU_TEST(kbuffer_load_subbuffer(kbuf, subbuf) == 0);
++	CU_TEST(kbuffer_subbuf_timestamp(kbuf, subbuf) == TS_SUBBUF);
++
++	CU_TEST(kbuffer_read_event(kbuf, &ts) == subbuf + 16 + 4);
++	CU_TEST(ts == TS_SUBBUF + 5);
++	CU_TEST(kbuffer_timestamp(kbuf) == TS_SUBBUF + 5);
++
++	/* The time extend is not an event, but adds to the time */
++	CU_TEST(kbuffer_next_event(kbuf, &ts) == subbuf + 16 + 20);
++	CU_TEST(ts == TS_SUBBUF + 5 + TS_EXTEND + 2);
++	CU_TEST(kbuffer_timestamp(kbuf) == TS_SUBBUF + 5 + TS_EXTEND + 2);
++
++	/* The absolute time stamp replaces the time */
++	CU_TEST(kbuffer_next_event(kbuf, &ts) == subbuf + 16 + 36);
++	CU_TEST(ts == TS_ABSOLUTE + 10);
++	CU_TEST(kbuffer_timestamp(kbuf) == TS_ABSOLUTE + 10);
++
++	CU_TEST(kbuffer_next_event(kbuf, &ts) == NULL);
++
++	/* Reading at an offset gives the time of that event */
++	CU_TEST(kbuffer_read_at_offset(kbuf, 16 + 16, &ts) == subbuf + 16 + 20);
++	CU_TEST(ts == TS_SUBBUF + 5 + TS_EXTEND + 2);
++	CU_TEST(kbuffer_timestamp(kbuf) == TS_SUBBUF + 5 + TS_EXTEND + 2);
++	kbuffer_free(kbuf);
++}
++
++static void test_kbuffer_timestamp(void)
++{
++	unsigned long long ts;
++	struct kbuffer *kbuf;
++	int i;
++
++	kbuf = kbuffer_alloc(KBUFFER_LSIZE_8, KBUFFER_ENDIAN_LITTLE);
++	CU_TEST_FATAL(kbuf != NULL);
++	CU_TEST(kbuffer_load_subbuffer(kbuf, (void *)cap_subbuf) == 0);
++	CU_TEST(kbuffer_subbuf_timestamp(kbuf, (void *)cap_subbuf) ==
++		CAP_SUBBUF_TS);
++	/* The timestamp of each captured event, as decoded from the deltas */
++	for (i = 0; i < CAP_NR_EVENTS; i++) {
++		CU_TEST(kbuffer_read_event(kbuf, &ts) == cap_data(i));
++		CU_TEST(kbuffer_timestamp(kbuf) == cap_events[i].ts);
++		kbuffer_next_event(kbuf, NULL);
 +	}
-+	return n;
-+}
-+
-+static void test_debug_print(void)
-+{
-+	static struct tep_plugin_option options[] = {
-+		{ .file = "plugin_test.so", .name = "opt1",
-+		  .plugin_alias = "test", .description = "first option",
-+		  .value = "1", .set = 1 },
-+		{ .file = "plugin_test.so", .name = "opt2",
-+		  .description = "second option" },
-+		{ .name = NULL },
-+	};
-+	const char expect_options[] =
-+		"    file:\tplugin_test.so\n"
-+		"  plugin:\ttest\n"
-+		"  option:\topt1\n"
-+		"    desc:\tfirst option\n"
-+		"   value:\t1\n"
-+		"     set:\t1\n"
-+		"------------\n"
-+		"    file:\tplugin_test.so\n"
-+		"  option:\topt2\n"
-+		"    desc:\tsecond option\n"
-+		"     set:\t0\n";
-+	struct tep_event_filter *filter;
-+	unsigned long long addr;
-+	struct tep_handle *tep;
-+	char line[256], name[128];
-+	struct trace_seq s;
-+	const char *p;
-+	char *out;
-+	int n;
-+
-+	tep = tep_alloc();
-+	CU_TEST_FATAL(tep != NULL);
-+	CU_TEST(tep_parse_kallsyms(tep, cap_kallsyms) == 0);
-+	CU_TEST(tep_parse_printk_formats(tep, cap_printk_formats) == 0);
-+	CU_TEST(tep_register_function(tep, "mod_func", 0xffffffffc0001000ULL,
-+				      "test_mod") == 0);
-+
-+	/* Every captured (text) symbol, sorted, and the module function */
-+	out = capture_output(stdout, call_print_funcs, tep);
-+	CU_TEST_FATAL(out != NULL);
-+	for (n = 0, p = cap_kallsyms; *p; p = strchr(p, '\n') + 1, n++) {
-+		CU_TEST_FATAL(sscanf(p, "%llx %*c %127s", &addr, name) == 2);
-+		snprintf(line, sizeof(line), "%016llx %s\n", addr, name);
-+		CU_TEST(strstr(out, line) != NULL);
++	for (i = 0; i < CAP_NR_EVENTS; i += 7) {
++		kbuffer_read_at_offset(kbuf, cap_events[i].offset, NULL);
++		CU_TEST(kbuffer_timestamp(kbuf) == cap_events[i].ts);
 +	}
-+	CU_TEST(n == 49);
-+	CU_TEST(strstr(out, "ffffffffc0001000 mod_func [test_mod]\n") != NULL);
-+	CU_TEST(count_sorted_lines(out) == n + 1);
-+	free(out);
++	/* The sub-buffer timestamp is not changed by reading events */
++	CU_TEST(kbuffer_subbuf_timestamp(kbuf, (void *)cap_subbuf) ==
++		CAP_SUBBUF_TS);
++	kbuffer_free(kbuf);
 +
-+	/* Every captured printk format, sorted */
-+	out = capture_output(stdout, call_print_printk, tep);
-+	CU_TEST_FATAL(out != NULL);
-+	for (n = 0, p = cap_printk_formats; *p; p = strchr(p, '\n') + 1, n++) {
-+		CU_TEST_FATAL(sscanf(p, "0x%llx : \"%127[^\"]\"", &addr,
-+				     name) == 2);
-+		snprintf(line, sizeof(line), "%016llx %s\n", addr, name);
-+		CU_TEST(strstr(out, line) != NULL);
-+	}
-+	CU_TEST(n == 59);
-+	CU_TEST(count_sorted_lines(out) == n);
-+	free(out);
-+	tep_free(tep);
-+
-+	/* Test filters print the filter when it is added */
-+	tep = cap_tep_alloc();
-+	CU_TEST_FATAL(tep != NULL);
-+	filter = tep_filter_alloc(tep);
-+	CU_TEST_FATAL(filter != NULL);
-+	out = capture_output(stdout, add_test_filter, filter);
-+	CU_TEST(out != NULL && strlen(out) == 0);
-+	free(out);
-+	tep_set_test_filters(tep, 1);
-+	out = capture_output(stdout, add_test_filter, filter);
-+	CU_TEST(out != NULL && strncmp(out, " 'sched_switch: ", 16) == 0 &&
-+		strstr(out, "next_pid") && strstr(out, "62"));
-+	free(out);
-+	tep_set_test_filters(tep, 0);
-+	out = capture_output(stdout, add_test_filter, filter);
-+	CU_TEST(out != NULL && strlen(out) == 0);
-+	free(out);
-+	tep_filter_free(filter);
-+	tep_free(tep);
-+	/* Can take NULL */
-+	tep_set_test_filters(NULL, 1);
-+
-+	/* The registered plugin options, the last registered first */
-+	trace_seq_init(&s);
-+	CU_TEST(tep_plugin_add_options("plugin_test.so", options) == 0);
-+	tep_plugin_print_options(&s);
-+	trace_seq_terminate(&s);
-+	CU_TEST(strncmp(s.buffer, expect_options,
-+			strlen(expect_options)) == 0);
-+	tep_plugin_remove_options(options);
-+	trace_seq_reset(&s);
-+	tep_plugin_print_options(&s);
-+	trace_seq_terminate(&s);
-+	CU_TEST(strstr(s.buffer, "plugin_test.so") == NULL);
-+	trace_seq_destroy(&s);
++	/* Time extends and absolute time stamps, in both byte orders */
++	test_kbuffer_ts_subbuf(false);
++	test_kbuffer_ts_subbuf(true);
 +}
 +
  void test_traceevent_api(void)
  {
  	CU_pSuite suite;
-@@ -2805,4 +2948,5 @@ void test_traceevent_api(void)
+@@ -2592,4 +2710,5 @@ void test_traceevent_api(void)
+ 	CU_add_test(suite, "event filters", test_filter);
+ 	CU_add_test(suite, "kbuffer create", test_kbuffer_create);
  	CU_add_test(suite, "kbuffer read", test_kbuffer_read);
- 	CU_add_test(suite, "kbuffer timestamps", test_kbuffer_timestamp);
- 	CU_add_test(suite, "trace_seq", test_trace_seq);
-+	CU_add_test(suite, "debug printing", test_debug_print);
++	CU_add_test(suite, "kbuffer timestamps", test_kbuffer_timestamp);
  }
 -- 
 2.53.0
