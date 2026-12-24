@@ -1,41 +1,41 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798148289;
-	b=P/bvnEDdmrcaMCFBYnxvqZtzU08Gd/s6ZvJcgRXSxstqvSUHpTH5gmg4D576t7YIx8B0
-	 GCwAI4EW/6kjbvtiNDNjhMQGhoKszn4mt5cEPnVj/wqgp9G5ZV39BwoqEfWkb1ahO1TtY
-	 0sDVvgTUrLNEL5KG0SZBHhdHQDoPCcanxDy9rHKp3PhMkoLK4e+glEwPqoWUTeYQRtN2D
-	 lzbpxVBmPvKte3tKCJ7FPmr6qAnGRW+MmYz+pd7qmoLRJz7Zr9NrmXkJS2IJ62JfOpzk7
-	 9wwb6R+1jhvYREdTDuW8BimIF7UCQEUHNA88RgTgxHrbQlCkWaxumPefZ16pK9VmizQ==
+	b=QsQuKDcspK89kTOcMs8Dsrf8Oz8tOi9koNw1hM0vqW42UwnK16YZ0rGsyNJLtp45sT7H
+	 etcrD/fdULqlusjpOz1UIRTXw9RKfsj1vDw5HdgGn0qq2UmSi7jV1UzsFwOdoEkVPqhrE
+	 gibZfKD6Q4+JxAiC7mB3MT3wdcmxduD7GnYGWa2FsdWA4W3guHx1Ycz7b7dLbz/9ONXab
+	 ViGV7BZNOurXy6NfodZvK8thMxrXQifPDn01OVV0O5AZQgvXEmQvXArHH01BnvhMA05vL
+	 JPtHmx18L1lsnV8pCliaUmjDTSluCP7bNGPg3DtfTCVcnvUyF7Rx1Dhr+K4tiOn55pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798148289;
 	h=Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=UfQWvBqnuurNMhtpNB4nx6kD8MDmTjRv7RzMnd0+qZk=;
-	b=2Da1t0pjLryheQiEpw2wLKlZL0pYwgvatDh7UgbT+9g5LoazeTs//iFC7Dxv8NWBsDIU
-	 QyFXOb0U0PjpI5qK3LteuAlUShrVIxnZh+K5M5WRzJzT3ufJdn/MP5YSRlfUqGXchyFUZ
-	 /xz5cSbOVS1Y14eTjDHfrzOOeLWoA20DT11V23T5gBArO6V8FTsOt8EcU0pdrZm8ws02p
-	 yu4LpkkV78A9a4+mGV3InvxEiDoVZtateemZwB3fC5h04etG5TdKGL+7IXCtwyLwxY0vZ
-	 j7kWH2RPHuSmJxMNLvUQt/2Muh5tqT5RCWT9KIDvFYIZ+xbXMeyy3rQj26TlBed9MWQ==
+	bh=4v6ej7eH0+IxkXytegn5GBu+/YPEMJ4h6iJIEO14pAs=;
+	b=JuiY+RhglzMMcYAvOrPe1I+paCEHYXsP83DaON67D/TsezXom6m1WhYxmcPrtlz8CCxN
+	 HAHY24wFANvVyiw7eDkbf2DSK4vX2vh6A4Vs+h2wemXIVekDGrC7HjOQ9xfNlDpTc1319
+	 nGlkmkee6Cn4d4XTQWZC0fvseuJ4xs8FPz4t/1uOnVPvfA2kYrevFBqRBNJOWQoJpfCqn
+	 6TJeAcyrllb92nZjJDmIdiKoPjHBlILQkr7lqKyKP5O92gVpHr5YAUOsfk/NfbPGhjW52
+	 2uvYyDyTphfX/dp4EnCbHYTdPFNQ9ToTA0nTRw4l/xuUqHVfnU3WKC19KMhwgULj6pA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 553ED606A69A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66D9E606A684
 	for <linux-trace-devel@vger.kernel.org>; Thu, 24 Dec 2026 21:38:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45BB01F000E4;
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5722D1F00AEB;
 	Thu, 24 Dec 2026 21:38:09 +0000 (UTC)
 Received: from rostedt by gandalf with local (Exim 4.100.3)
 	(envelope-from <rostedt@goodmis.org>)
-	id 1xgqVk-00000009hsL-2YPD;
+	id 1xgqVk-00000009hsX-2mj9;
 	Thu, 24 Dec 2026 16:38:08 -0500
 From: Steven Rostedt <rostedt@goodmis.org>
 To: linux-trace-devel@vger.kernel.org
 Cc: "Steven Rostedt [BOT]" <skippy-the-bot@goodmis.org>
-Subject: [PATCH 33/85] libtraceevent: Fix out of bounds access on short print strings
-Date: Thu, 24 Dec 2026 16:30:25 -0500
-Message-ID: <20261224213805.2312680-34-rostedt@goodmis.org>
+Subject: [PATCH 35/85] libtraceevent utest: Add tests for registering event handlers
+Date: Thu, 24 Dec 2026 16:30:27 -0500
+Message-ID: <20261224213805.2312680-36-rostedt@goodmis.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261224213805.2312680-1-rostedt@goodmis.org>
 References: <20261224213805.2312680-1-rostedt@goodmis.org>
@@ -52,62 +52,158 @@ Content-Transfer-Encoding: 8bit
 
 From: "Steven Rostedt [BOT]" <skippy-the-bot@goodmis.org>
 
-tep_register_print_string() strips a trailing quote, and then a "\n"
-before it, from the string. But it does not check the length of the
-string: for an empty string it reads (and if it is a quote, clears)
-the byte before the string's buffer, and for strings shorter than two
-characters after the quote, it compares from before the start of the
-buffer when looking for "\n".
+Test tep_register_event_handler() and tep_unregister_event_handler()
+with the captured formats and records:
 
-Only look at the bytes that are in the string, and only look for "\n"
-when a quote was stripped, as before (without a quote, the old code
-compared the last three characters with the two of "\n", which never
-matched).
+- A handler registered by ID, or by system and name, for a parsed event
+  returns TEP_REGISTER_SUCCESS_OVERWRITE and prints the record instead
+  of its print format, with its context; when it returns non zero, the
+  print format output follows. Other events and the raw output are not
+  affected.
 
-This was found by reading the code; the unit tests register "", "\"\""
-and "\"x\"", which read out of bounds without this, but that is only
-visible with a memory checker.
+- Unregistering needs the same function and context, and brings back
+  the print format output; a name that does not match the ID does not
+  select the event.
 
-Fixes: 6582b0aea1cc ("tools/events: Add files to create libtraceevent.a")
+- Handlers registered before their event is parsed return
+  TEP_REGISTER_SUCCESS, are used once it is parsed, and can be
+  unregistered before or after that.
+
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Steven Rostedt <skippy-the-bot@goodmis.org>
 ---
- src/event-parse.c | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+ utest/traceevent-api-utest.c | 113 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 113 insertions(+)
 
-diff --git a/src/event-parse.c b/src/event-parse.c
-index bc6e26a88ec2..d460a205fcc0 100644
---- a/src/event-parse.c
-+++ b/src/event-parse.c
-@@ -1231,7 +1231,7 @@ int tep_register_print_string(struct tep_handle *tep, const char *fmt,
- 			      unsigned long long addr)
- {
- 	struct printk_list *item = malloc(sizeof(*item));
--	char *p;
-+	size_t len;
+diff --git a/utest/traceevent-api-utest.c b/utest/traceevent-api-utest.c
+index 468e8e6dfd84..48e715a78e91 100644
+--- a/utest/traceevent-api-utest.c
++++ b/utest/traceevent-api-utest.c
+@@ -1957,6 +1957,118 @@ static void test_register_print_string(void)
+ 	trace_seq_destroy(&s);
+ }
  
- 	if (!item)
- 		return -1;
-@@ -1246,13 +1246,12 @@ int tep_register_print_string(struct tep_handle *tep, const char *fmt,
- 	if (!item->printk)
- 		goto out_free;
- 
--	p = item->printk + strlen(item->printk) - 1;
--	if (*p == '"')
--		*p = 0;
--
--	p -= 2;
--	if (strcmp(p, "\\n") == 0)
--		*p = 0;
-+	len = strlen(item->printk);
-+	if (len && item->printk[len - 1] == '"') {
-+		item->printk[--len] = 0;
-+		if (len >= 2 && strcmp(item->printk + len - 2, "\\n") == 0)
-+			item->printk[len - 2] = 0;
++/* Print the pid of a sched_wakeup or next_pid of a sched_switch */
++static int pid_handler(struct trace_seq *s, struct tep_record *record,
++		       struct tep_event *event, void *context)
++{
++	unsigned long long val;
++	const char *name;
++
++	name = strcmp(event->name, "sched_switch") == 0 ? "next_pid" : "pid";
++	if (tep_get_field_val(s, event, name, record, &val, 1))
++		return -1;
++	trace_seq_printf(s, "%s:%llu", (char *)context, val);
++	return 0;
++}
++
++/* The same, but asks for the default output to follow */
++static int pid_handler_pretty(struct trace_seq *s, struct tep_record *record,
++			      struct tep_event *event, void *context)
++{
++	pid_handler(s, record, event, context);
++	trace_seq_puts(s, " | ");
++	return 1;
++}
++
++static void test_event_handler(void)
++{
++	char ctx1[] = "ctx1", ctx2[] = "ctx2";
++	struct tep_handle *tep;
++	struct trace_seq s;
++
++	trace_seq_init(&s);
++	tep = cap_tep_alloc();
++	CU_TEST_FATAL(tep != NULL);
++
++	/* By ID, on an event that is already parsed */
++	CU_TEST(tep_register_event_handler(tep, CAP_SCHED_WAKEUP_ID, NULL, NULL,
++					   pid_handler, ctx1) ==
++		TEP_REGISTER_SUCCESS_OVERWRITE);
++	CU_TEST(strcmp(cap_print(tep, &s, 3, "%s"), "ctx1:62") == 0);
++	/* Other events are not affected */
++	CU_TEST(strcmp(cap_print(tep, &s, 1, "%s"), CAP_EV1_SWITCH_INFO) == 0);
++
++	/* By system and name, replacing the handler and context */
++	CU_TEST(tep_register_event_handler(tep, -1, "sched", "sched_wakeup",
++					   pid_handler_pretty, ctx2) ==
++		TEP_REGISTER_SUCCESS_OVERWRITE);
++	CU_TEST(strcmp(cap_print(tep, &s, 3, "%s"),
++		       "ctx2:62 | " CAP_EV3_WAKEUP_INFO) == 0);
++
++	/* The raw output does not use the handler */
++	{
++		struct tep_record record;
++
++		cap_record(&record, 3);
++		trace_seq_reset(&s);
++		tep_print_event(tep, &s, &record, "%s", TEP_PRINT_INFO_RAW);
++		trace_seq_terminate(&s);
++		CU_TEST(strstr(s.buffer, "ctx2") == NULL);
 +	}
- 
- 	/* The next lookup sorts it into printk_map */
- 	tep->printklist = item;
++
++	/* Unregistering needs the same function and context */
++	CU_TEST(tep_unregister_event_handler(tep, -1, "sched", "sched_wakeup",
++					     pid_handler_pretty, ctx1) == -1);
++	CU_TEST(tep_unregister_event_handler(tep, -1, "sched", "sched_wakeup",
++					     pid_handler, ctx2) == -1);
++	CU_TEST(strcmp(cap_print(tep, &s, 3, "%s"),
++		       "ctx2:62 | " CAP_EV3_WAKEUP_INFO) == 0);
++	CU_TEST(tep_unregister_event_handler(tep, CAP_SCHED_WAKEUP_ID, NULL,
++					     NULL, pid_handler_pretty,
++					     ctx2) == 0);
++	CU_TEST(strcmp(cap_print(tep, &s, 3, "%s"), CAP_EV3_WAKEUP_INFO) == 0);
++	CU_TEST(tep_unregister_event_handler(tep, CAP_SCHED_WAKEUP_ID, NULL,
++					     NULL, pid_handler_pretty,
++					     ctx2) == -1);
++
++	/* A name that does not match the ID */
++	CU_TEST(tep_register_event_handler(tep, CAP_SCHED_WAKEUP_ID, "sched",
++					   "sched_switch", pid_handler,
++					   ctx1) == TEP_REGISTER_SUCCESS);
++	CU_TEST(strcmp(cap_print(tep, &s, 3, "%s"), CAP_EV3_WAKEUP_INFO) == 0);
++	CU_TEST(strcmp(cap_print(tep, &s, 1, "%s"), CAP_EV1_SWITCH_INFO) == 0);
++	CU_TEST(tep_unregister_event_handler(tep, CAP_SCHED_WAKEUP_ID, "sched",
++					     "sched_switch", pid_handler,
++					     ctx1) == 0);
++	tep_free(tep);
++
++	/* Handlers for events that are parsed later */
++	tep = tep_alloc();
++	CU_TEST_FATAL(tep != NULL);
++	tep_set_file_bigendian(tep, TEP_LITTLE_ENDIAN);
++	tep_set_long_size(tep, CAP_LONG_SIZE);
++	CU_TEST(tep_register_event_handler(tep, -1, "sched", "sched_switch",
++					   pid_handler, ctx1) ==
++		TEP_REGISTER_SUCCESS);
++	CU_TEST(tep_register_event_handler(tep, CAP_SCHED_WAKEUP_ID, NULL, NULL,
++					   pid_handler, ctx2) ==
++		TEP_REGISTER_SUCCESS);
++	/* Removed before the event is parsed */
++	CU_TEST(tep_unregister_event_handler(tep, CAP_SCHED_WAKEUP_ID, NULL,
++					     NULL, pid_handler, ctx2) == 0);
++	CU_TEST(tep_parse_event(tep, cap_sched_switch_format,
++				strlen(cap_sched_switch_format), "sched") == 0);
++	CU_TEST(tep_parse_event(tep, cap_sched_wakeup_format,
++				strlen(cap_sched_wakeup_format), "sched") == 0);
++	CU_TEST(strcmp(cap_print(tep, &s, 1, "%s"), "ctx1:62") == 0);
++	CU_TEST(strcmp(cap_print(tep, &s, 3, "%s"), CAP_EV3_WAKEUP_INFO) == 0);
++	CU_TEST(tep_unregister_event_handler(tep, -1, "sched", "sched_switch",
++					     pid_handler, ctx1) == 0);
++	CU_TEST(strcmp(cap_print(tep, &s, 1, "%s"), CAP_EV1_SWITCH_INFO) == 0);
++	tep_free(tep);
++	trace_seq_destroy(&s);
++}
++
+ void test_traceevent_api(void)
+ {
+ 	CU_pSuite suite;
+@@ -2002,4 +2114,5 @@ void test_traceevent_api(void)
+ 	CU_add_test(suite, "function APIs", test_func_apis);
+ 	CU_add_test(suite, "register many functions", test_register_function_many);
+ 	CU_add_test(suite, "register print strings", test_register_print_string);
++	CU_add_test(suite, "event handlers", test_event_handler);
+ }
 -- 
 2.53.0
 
