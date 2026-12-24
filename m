@@ -1,41 +1,41 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798148289;
-	b=iJ5EZ9rMe6CrObAJdP77dNedWi6cxk0MHF08qUcVElBGRaBjmipBJ+VwUk4v6euYjaKS
-	 kAuEJxu6MJBDNFKgt86shJ/izpJACpV9KDBbAx660RpFnSK6Te/fjQrBLBB0ID4OOo0iZ
-	 VjPHDjcX9TkVuQE5vR/70DhKwh0cfFlplSjf4vOcrtb3IzH49hOGmnG2HakdSdCARU/3j
-	 4hjnI98eh87uiC4lhXeoRkgPzWU95U52hZZ+DwU4YsXiTTUGli0h7KwMs902ktq0GHc+S
-	 Op6UJrM4hW0e5EPZvRN6zqVOa5ZG7YArDYA0E0/FgDnFl9244PrRu4Wvvs5lx9gUEXQ==
+	b=gIIcuZTIHd/ofe8LHyY8FQzxgW9I99tBO6xj0uwUSIGwNlS044OjdoJByz0JcI/c6F/9
+	 PVfpFcafKt0Bb8vSZhI6sWPjGhDx4lxwmVbPOjE0EvECagHSaQRfpUzwGmN9bBs67LEM1
+	 M/A+dcpSXQ2u+xzj2ftBYWc7nZh3mEZDrKVBiXdsS20SfxsZVUNPsSfAAnpUG+XwH8uOR
+	 HgOpu+Nr2ArCnPEu5aXhoaRbtil78DLEJppomu7QXHkTH39ty8N852S6v3kiagj8uvkZa
+	 Qdr4/aQRd/DM100jnaEpxZ0dSjO8CPBQpvhC3L5V1FlIikbYZ3YYGCWsmCnVsNsJnug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798148289;
 	h=Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=SYMyjl1ek3j5fO+iq4VCzZOQhg/H+kKnQF9xKw3gBQU=;
-	b=Pdm8fuAnT/vwBqswmF+ejpEY2dcyBaaPHqTF0IIp7GJABzlA04Q8/aTVXSOWwCcKXAto
-	 eBzY+wClqyU/I93GZlzo4LdYur9nWD/FtUfGobULNBGvMuw8ZVJgdMYOG4kkUyr0kUem9
-	 jE0Xdjzfk8O5oPnP0LrRVfVeRDCXfoKnhfEn3naE2Sr70JlA7Qe7ODJ6Fh/ZkRpuCMlzv
-	 dTsF/BfBhM1y3cuBreaDE43Iql+400EqBgGd+ZGvn3pI6NeQo5jZt4a9x1GlJZ5TNWh3d
-	 bemdxhM8Y5m3eyYKbcSWtsSACsPcBMjqL/d9eBAzX2zLQiHv0sicU/zNSMty11NsPIQ==
+	bh=a3qOIQVUWOOrsVrPCeSOKpE9BJh1x+nN62Zab9loZE8=;
+	b=FGjUfpBiYakLWn1ZbVnD/aB/FSe6tzznOtmQ7SMHAd4SO8Z5rMsC+aLLH9QotOIU78IB
+	 T6YLC9mzkhh5Fy5A9sEuAWW6u9Mt1TzqrKah2vT1fkWvFychRWDwFCwnQItSBwWRUQnIE
+	 ZCu05/yVLV/RtR0Q7SE4Dsv11D9nhCB+EZkdnu1cUHh05xQ62uU6dD19kilaa2EESxiOw
+	 PJV6EJzqHMxJXivG3r0yzKvdhgdygOcoHrlTHzSDwno2Hnl+yGOI5II6DuKOKz1aoHLKg
+	 LMSGFVZqg/wHuWfJ7WpdJsZDs6R9AKWu5UVZf0aBDbyGZrFKpz8ePOfEb3Se6JX/pUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE8BF606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F00EC606A33F
 	for <linux-trace-devel@vger.kernel.org>; Thu, 24 Dec 2026 21:38:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE0EF1F00AE9;
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC5AE1F000DE;
 	Thu, 24 Dec 2026 21:38:08 +0000 (UTC)
 Received: from rostedt by gandalf with local (Exim 4.100.3)
 	(envelope-from <rostedt@goodmis.org>)
-	id 1xgqVk-00000009hr5-0SlZ;
+	id 1xgqVk-00000009hrD-0hig;
 	Thu, 24 Dec 2026 16:38:08 -0500
 From: Steven Rostedt <rostedt@goodmis.org>
 To: linux-trace-devel@vger.kernel.org
 Cc: "Steven Rostedt [BOT]" <skippy-the-bot@goodmis.org>
-Subject: [PATCH 15/85] libtraceevent utest: Add tests for tep_set_loglevel()
-Date: Thu, 24 Dec 2026 16:30:07 -0500
-Message-ID: <20261224213805.2312680-16-rostedt@goodmis.org>
+Subject: [PATCH 17/85] libtraceevent utest: Add tests for getting events by index
+Date: Thu, 24 Dec 2026 16:30:09 -0500
+Message-ID: <20261224213805.2312680-18-rostedt@goodmis.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261224213805.2312680-1-rostedt@goodmis.org>
 References: <20261224213805.2312680-1-rostedt@goodmis.org>
@@ -52,107 +52,77 @@ Content-Transfer-Encoding: 8bit
 
 From: "Steven Rostedt [BOT]" <skippy-the-bot@goodmis.org>
 
-Test that a library warning (from parsing a malformed kallsyms) is
-printed to stderr when the log level is TEP_LOG_WARNING or above, and
-not when it is TEP_LOG_ERROR or below. The level is set back to the
-default, TEP_LOG_CRITICAL, at the end.
+Test tep_get_events_count(), tep_get_first_event() and tep_get_event():
+a new handle has no events, the handle with the captured formats has
+three, kept in the order of their IDs, and an index out of range
+(including a negative one) or a NULL handle gives NULL.
 
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Steven Rostedt <skippy-the-bot@goodmis.org>
 ---
- utest/traceevent-api-utest.c | 75 ++++++++++++++++++++++++++++++++++++
- 1 file changed, 75 insertions(+)
+ utest/traceevent-api-utest.c | 45 ++++++++++++++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
 
 diff --git a/utest/traceevent-api-utest.c b/utest/traceevent-api-utest.c
-index 555c66a470dd..59ef5e06d2d0 100644
+index 59ef5e06d2d0..b7d98b6bec8a 100644
 --- a/utest/traceevent-api-utest.c
 +++ b/utest/traceevent-api-utest.c
-@@ -829,6 +829,80 @@ static void test_strerror(void)
+@@ -903,6 +903,50 @@ static void test_loglevel(void)
  	tep_free(tep);
  }
  
-+/* Run @func with stderr going to a file, and return what it printed */
-+static char *capture_stderr(void (*func)(void *), void *data)
++static void test_event_get(void)
 +{
-+	char *buf = NULL;
-+	size_t size = 0;
-+	FILE *fp;
-+	int save;
-+	int fd;
-+
-+	fp = tmpfile();
-+	if (!fp)
-+		return NULL;
-+	fflush(stderr);
-+	save = dup(STDERR_FILENO);
-+	dup2(fileno(fp), STDERR_FILENO);
-+	func(data);
-+	fflush(stderr);
-+	dup2(save, STDERR_FILENO);
-+	close(save);
-+
-+	fd = fileno(fp);
-+	size = lseek(fd, 0, SEEK_END);
-+	buf = calloc(1, size + 1);
-+	if (buf && pread(fd, buf, size, 0) != (ssize_t)size) {
-+		free(buf);
-+		buf = NULL;
-+	}
-+	fclose(fp);
-+	return buf;
-+}
-+
-+/* Fails with the warning "Failed to parse kallsyms" */
-+static void bad_kallsyms(void *data)
-+{
-+	struct tep_handle *tep = data;
-+
-+	errno = 0;
-+	CU_TEST(tep_parse_kallsyms(tep, "nonsense\n") == -1);
-+}
-+
-+static void test_loglevel(void)
-+{
-+	static const enum tep_loglevel quiet[] = {
-+		TEP_LOG_NONE, TEP_LOG_CRITICAL, TEP_LOG_ERROR,
-+	};
-+	static const enum tep_loglevel loud[] = {
-+		TEP_LOG_WARNING, TEP_LOG_INFO, TEP_LOG_DEBUG, TEP_LOG_ALL,
-+	};
 +	struct tep_handle *tep;
-+	unsigned int i;
-+	char *out;
++	struct tep_event *event;
 +
 +	tep = tep_alloc();
 +	CU_TEST_FATAL(tep != NULL);
-+
-+	/* Warnings are printed at the warning level and above only */
-+	for (i = 0; i < ARRAY_SIZE(quiet); i++) {
-+		tep_set_loglevel(quiet[i]);
-+		out = capture_stderr(bad_kallsyms, tep);
-+		CU_TEST(out != NULL && strlen(out) == 0);
-+		free(out);
-+	}
-+	for (i = 0; i < ARRAY_SIZE(loud); i++) {
-+		tep_set_loglevel(loud[i]);
-+		out = capture_stderr(bad_kallsyms, tep);
-+		CU_TEST(out != NULL && strstr(out, "Failed to parse kallsyms"));
-+		free(out);
-+	}
-+
-+	/* Back to the default */
-+	tep_set_loglevel(TEP_LOG_CRITICAL);
++	/* No events */
++	CU_TEST(tep_get_events_count(tep) == 0);
++	CU_TEST(tep_get_first_event(tep) == NULL);
++	CU_TEST(tep_get_event(tep, 0) == NULL);
 +	tep_free(tep);
++
++	tep = cap_tep_alloc();
++	CU_TEST_FATAL(tep != NULL);
++	CU_TEST(tep_get_events_count(tep) == 3);
++
++	/* The events are kept sorted by ID */
++	event = tep_get_first_event(tep);
++	CU_TEST_FATAL(event != NULL);
++	CU_TEST(event->id == CAP_PRINT_ID);
++	CU_TEST(strcmp(event->name, "print") == 0);
++	CU_TEST(tep_get_event(tep, 0) == event);
++
++	event = tep_get_event(tep, 1);
++	CU_TEST_FATAL(event != NULL);
++	CU_TEST(event->id == CAP_SCHED_SWITCH_ID);
++	CU_TEST(strcmp(event->name, "sched_switch") == 0);
++
++	event = tep_get_event(tep, 2);
++	CU_TEST_FATAL(event != NULL);
++	CU_TEST(event->id == CAP_SCHED_WAKEUP_ID);
++	CU_TEST(strcmp(event->name, "sched_wakeup") == 0);
++
++	/* Out of range */
++	CU_TEST(tep_get_event(tep, 3) == NULL);
++	CU_TEST(tep_get_event(tep, -1) == NULL);
++	tep_free(tep);
++
++	CU_TEST(tep_get_events_count(NULL) == 0);
++	CU_TEST(tep_get_first_event(NULL) == NULL);
++	CU_TEST(tep_get_event(NULL, 0) == NULL);
 +}
 +
  void test_traceevent_api(void)
  {
  	CU_pSuite suite;
-@@ -859,4 +933,5 @@ void test_traceevent_api(void)
- 	CU_add_test(suite, "host endianness", test_host_endian);
+@@ -934,4 +978,5 @@ void test_traceevent_api(void)
  	CU_add_test(suite, "read numbers", test_read_number);
  	CU_add_test(suite, "error strings", test_strerror);
-+	CU_add_test(suite, "log level", test_loglevel);
+ 	CU_add_test(suite, "log level", test_loglevel);
++	CU_add_test(suite, "get events", test_event_get);
  }
 -- 
 2.53.0
