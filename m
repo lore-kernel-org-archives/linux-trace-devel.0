@@ -1,41 +1,41 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798148289;
-	b=uLd8hwZL8eb+J3HMjD/pYS0x+zTUlFrO+yL28RwmGKdeg1YJxLtvlk8r9akDbSbIF+NG
-	 I7ioYKnXrFnbuySvAL6ipdrBV/zuDL4K99eMwDbpfBQrMtHDzIagpGjNEYnbIJu5sNS1A
-	 kX97JCitmCQLGVX1X8H7LLCgoDA0mhaJ0KmXmedKGbJRzUcld/va33yAvoxs8NlUl70Xp
-	 XLL5x9WZVcn18V4bINFUf2vuLiI+lcAN0Ukr1fjz25oDE6VIax95z2PJh5hL0Ia2IBWiD
-	 GCo8q4G3K/QGgNSdsI1TUdbPFlFGrDUukKQGtoCxTJO8Xnh04Sg6jNPl6VQIBRLuBoA==
+	t=1798148290;
+	b=uHtzubYaMvTMmuV8UqZ6HqOSswrdJ5JJ2ou0egtUQyO3h+nZ+0hzJ0MEPYz/8FukiVHI
+	 1O5DQv/2TbyD+eExxG7LuNUYp6CbI89MX0jXx3f0l5Y8MC1ktpT33UaPaB/jrJ32U0Dwv
+	 hwE+3k8yUCtreit1IfaD+uWI9CDHUQ/a9Ow+y/83r+2zuKfbA/Fm9D4K5bZCZHxD+Ilb+
+	 8/GIzKYjtifoXEHYg5TEnTn/Sa1hAlUwiT8h39XKOFojx9Sk3yuvK0VxB8UF4zMaBWiVZ
+	 zWIZ9HGGYsO8QTOsmyYmw/4Q4lvsdadBE+H8w0qsTf9I/JluQh83B4kR0MCwwlpXrWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798148289;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798148290;
 	h=Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=DwWhjX6BkgKv25oidQ8pK0TMTLzXfMgT2hOfj/fYzi8=;
-	b=wSVQXe7MIRFhhueJTFa1jBNwhdM9WaDYOMkqPdImkCSjfiU1tTx8TPcioY8LERXUj6aF
-	 B/FWGsBs6LnbGo1vCxQ7K0t0iv5/QSHppuObdFaOyg7yvmUW9KFYGTpJ7om4CL8MR4nzV
-	 nvCs+7Wmqi+r6Z5/QZ3kLJhPQK00DAo4V9X10M2VLEbxo9t1dIjWTTjUcsmsxT7JKtDDZ
-	 n0/Kvi8tICbBIwLqzGeFiKWE5XM+gcwOej2oWM65XMzMLx15RECV2qO04HuKH9DQOoh8N
-	 0PSl7/scPloZ7Qg81IbEz8nzNwfNKOBe5w3hM87JE5Jky/dOJSV4AEE/sxMGKu8vhnA==
+	bh=cZKOWgPTnmHfgu8M5HA6YmChBsVuufwA9MMIVNmCEJw=;
+	b=nRCcgz2c4TVvNCwC6b52eCMuAAEeHPbojvixznbqRtHtDYUcLoWCbYuBRt3odSRgVAET
+	 +XWlEBe75h0D4gzzu6NzpHpJ6vzvvEmQyFKqNexqydJKP3gHBNDT6ahp9LYzoBIWv9gm8
+	 ad+B9fixoNQqQB4VCEvfbsYk9iUG5lCGy/TcwuubHm8M0zteZJiETQlAEQXAmxcSCPnI7
+	 X6SIoWDUcbd25Cz8SSMjH7F1IMM5xmXwMaVnDZUcUSBR5ZM5x7Nkm3iStCKKG0mxLwK2E
+	 pXMigCUI7KUazovgtM3502kDQCrmurFQR8Pw4I+lmQEvnP8AUdeLBzXKbqGDgHNanLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB879606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF824606A690
 	for <linux-trace-devel@vger.kernel.org>; Thu, 24 Dec 2026 21:38:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC4FA1F00AEE;
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E111F1F000DD;
 	Thu, 24 Dec 2026 21:38:09 +0000 (UTC)
 Received: from rostedt by gandalf with local (Exim 4.100.3)
 	(envelope-from <rostedt@goodmis.org>)
-	id 1xgqVl-00000009hu2-0jhG;
+	id 1xgqVl-00000009huA-0wKX;
 	Thu, 24 Dec 2026 16:38:09 -0500
 From: Steven Rostedt <rostedt@goodmis.org>
 To: linux-trace-devel@vger.kernel.org
 Cc: "Steven Rostedt [BOT]" <skippy-the-bot@goodmis.org>
-Subject: [PATCH 54/85] libtraceevent: Document that duplicate comms are not always caught
-Date: Thu, 24 Dec 2026 16:30:46 -0500
-Message-ID: <20261224213805.2312680-55-rostedt@goodmis.org>
+Subject: [PATCH 56/85] libtraceevent: Name plugin options without an alias by plugin, not file
+Date: Thu, 24 Dec 2026 16:30:48 -0500
+Message-ID: <20261224213805.2312680-57-rostedt@goodmis.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261224213805.2312680-1-rostedt@goodmis.org>
 References: <20261224213805.2312680-1-rostedt@goodmis.org>
@@ -52,75 +52,145 @@ Content-Transfer-Encoding: 8bit
 
 From: "Steven Rostedt [BOT]" <skippy-the-bot@goodmis.org>
 
-The man page says tep_register_comm() fails with EEXIST if the pid is
-already registered, and that tep_override_comm() updates the process name
-of a registered pid. Neither is true before the first lookup.
+A plugin option is named "<plugin>:<option>". With an alias, the plugin
+part is the alias, e.g. "ftrace:parent". Without one it is not the same
+name everywhere:
 
-Until a process name is first looked up by pid, or tep_override_comm() is
-first called, tep_register_comm() only adds the mapping to a list, with no
-check for the pid: registering a pid twice succeeds and keeps both
-mappings, which is also what tep_parse_saved_cmdlines() does with a file
-that lists a pid twice. The first lookup turns the list into a sorted
-array with the duplicates in it; only then does tep_register_comm() return
-EEXIST. tep_override_comm() then updates the one entry its search finds,
-and the other keeps its name: after registering pid 5 as "a" and "b", a
-lookup and an override with "d", pid 5 is found under both "d" and "b".
+ - Options set before the plugin registers them are matched by the name
+   the plugin passes to tep_plugin_add_options(), up to its first '.'.
 
-Callers may depend on the current behaviour, so document it instead of
-changing the code.
+ - tep_plugin_list_options() lists, and tep_plugin_add_option() after
+   registration matches, the whole file name that the plugin set in the
+   option (op->file; the library does not set it), "plugin_utest.so:uopt2"
+   for the unit test's plugin.
+
+So for a plugin that passes its file name to tep_plugin_add_options(),
+as the unit test's does, no name works both before and after the plugin
+is loaded, and the listed names carry a ".so" that aliased ones do not.
+
+Take the plugin name of an option without an alias from its file name up
+to the first '.', as update_option() does with the name it is given, in
+tep_plugin_list_options() and in the lookup of registered options. For
+such a plugin, that is the name its options are matched by before
+registration too. The lookup still accepts the whole file name, so that
+callers using the listed names of before keep working. An option with
+neither an alias nor a file is listed by its name alone, rather than as
+"(null):<option>".
 
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Steven Rostedt <skippy-the-bot@goodmis.org>
 ---
- Documentation/libtraceevent-commands.txt | 22 ++++++++++++++++++----
- 1 file changed, 18 insertions(+), 4 deletions(-)
+ src/event-plugin.c           | 49 +++++++++++++++++++++++++++++-------
+ utest/traceevent-api-utest.c |  9 +++++--
+ 2 files changed, 47 insertions(+), 11 deletions(-)
 
-diff --git a/Documentation/libtraceevent-commands.txt b/Documentation/libtraceevent-commands.txt
-index cea3001df888..a11448a476e5 100644
---- a/Documentation/libtraceevent-commands.txt
-+++ b/Documentation/libtraceevent-commands.txt
-@@ -29,15 +29,28 @@ of the process, instead of its pid. This information can be retrieved from
- tracefs/saved_cmdlines file.
+diff --git a/src/event-plugin.c b/src/event-plugin.c
+index 500dcf902cff..400b6320bb46 100644
+--- a/src/event-plugin.c
++++ b/src/event-plugin.c
+@@ -91,6 +91,38 @@ static int update_option_value(struct tep_plugin_option *op, const char *val)
+ 	return 0;
+ }
  
- The *tep_register_comm()* function registers a _pid_ / process name mapping.
--If a command with the same _pid_ is already registered, an error is returned.
- The _pid_ argument is the process ID, the _comm_ argument is the process name,
- _tep_ is the event context. The _comm_ is duplicated internally.
- 
-+Duplicates are not always caught. Until the first lookup of a process name by
-+pid (*tep_data_comm_from_pid()*, *tep_is_pid_registered()*, printing an event)
-+or the first call of *tep_override_comm()*, the mappings are only added to a
-+list, and *tep_register_comm()* does not check whether the _pid_ is already
-+registered: it succeeds, and both mappings are kept. That is also the case for
-+the mappings added by *tep_parse_saved_cmdlines()*, which uses this function.
-+After that first lookup, registering a _pid_ that is already registered fails
-+with EEXIST. When a _pid_ was registered more than once before the first
-+lookup, which of its process names a lookup by pid returns is not defined, and
-+*tep_data_pid_from_comm()* can find the _pid_ under each of them.
++/*
++ * Length of the plugin name in an option's file name: up to the first '.',
++ * as update_option() takes it from the name it is given. So
++ * "plugin_function.so" names the plugin "plugin_function", as an alias
++ * would, without the ".so".
++ */
++static int option_file_len(const char *file)
++{
++	return strcspn(file, ".");
++}
 +
- The *tep_override_comm()* function registers a _pid_ / process name mapping.
- If a process with the same pid is already registered, the process name string is
--udapted with the new one. The _pid_ argument is the process ID, the _comm_
-+updated with the new one. The _pid_ argument is the process ID, the _comm_
- argument is the process name, _tep_ is the event context. The _comm_ is
--duplicated internally.
-+duplicated internally. It does not remove duplicates: if the _pid_ was
-+registered more than once by *tep_register_comm()* before the first lookup
-+(see above), only one of its mappings is updated, and the others keep their
-+process names.
++/*
++ * Does @plugin name the plugin of @op: its alias, or, without one, its file
++ * name without the extension? The whole file name, extension included,
++ * still matches, as that was the name before.
++ */
++static bool option_plugin_match(const struct tep_plugin_option *op,
++				const char *plugin)
++{
++	int len;
++
++	if (op->plugin_alias)
++		return strcmp(plugin, op->plugin_alias) == 0;
++	if (!op->file)
++		return false;
++
++	len = option_file_len(op->file);
++	if (strncmp(plugin, op->file, len) == 0 && plugin[len] == '\0')
++		return true;
++	return strcmp(plugin, op->file) == 0;
++}
++
+ /**
+  * tep_plugin_list_options - get list of plugin options
+  *
+@@ -113,11 +145,16 @@ char **tep_plugin_list_options(void)
  
- The *tep_is_pid_registered()* function checks if a pid has a process name
- mapping registered. The _pid_ argument is the process ID, _tep_ is the event
-@@ -64,7 +77,8 @@ RETURN VALUE
- *tep_register_comm()* function returns 0 on success. In case of an error -1 is
- returned and errno is set to indicate the cause of the problem: ENOMEM, if there
- is not enough memory to duplicate the _comm_ or EEXIST if a mapping for this
--_pid_ is already registered.
-+_pid_ is already registered and a process name has already been looked up by
-+pid (before that, a duplicate _pid_ is not detected and 0 is returned).
+ 	for (reg = registered_options; reg; reg = reg->next) {
+ 		for (op = reg->options; op->name; op++) {
+-			char *alias = op->plugin_alias ? op->plugin_alias : op->file;
+ 			char **temp = list;
+ 			int ret;
  
- *tep_override_comm()* function returns 0 on success. In case of an error -1 is
- returned and errno is set to indicate the cause of the problem: ENOMEM, if there
+-			ret = asprintf(&name, "%s:%s", alias, op->name);
++			if (op->plugin_alias)
++				ret = asprintf(&name, "%s:%s", op->plugin_alias, op->name);
++			else if (op->file)
++				ret = asprintf(&name, "%.*s:%s", option_file_len(op->file),
++					       op->file, op->name);
++			else
++				ret = asprintf(&name, "%s", op->name);
+ 			if (ret < 0)
+ 				goto err;
+ 
+@@ -275,16 +312,10 @@ find_registered_option(const char *plugin, const char *option)
+ {
+ 	struct registered_plugin_options *reg;
+ 	struct tep_plugin_option *op;
+-	const char *op_plugin;
+ 
+ 	for (reg = registered_options; reg; reg = reg->next) {
+ 		for (op = reg->options; op->name; op++) {
+-			if (op->plugin_alias)
+-				op_plugin = op->plugin_alias;
+-			else
+-				op_plugin = op->file;
+-
+-			if (plugin && strcmp(plugin, op_plugin) != 0)
++			if (plugin && !option_plugin_match(op, plugin))
+ 				continue;
+ 			if (strcmp(option, op->name) != 0)
+ 				continue;
+diff --git a/utest/traceevent-api-utest.c b/utest/traceevent-api-utest.c
+index 7ce240a9d41a..3b17718123f7 100644
+--- a/utest/traceevent-api-utest.c
++++ b/utest/traceevent-api-utest.c
+@@ -3257,7 +3257,7 @@ static struct tep_plugin_option utest_options[] = {
+ static void test_plugin_options(void)
+ {
+ 	static const char * const names[] = {
+-		"utest:uopt1", "plugin_utest.so:uopt2", "utest:uopt3",
++		"utest:uopt1", "plugin_utest:uopt2", "utest:uopt3",
+ 		"utest:uopt4", "utest:uopt5", "utest:uopt6",
+ 	};
+ 	char **list;
+@@ -3278,7 +3278,12 @@ static void test_plugin_options(void)
+ 	CU_TEST(tep_plugin_add_option("utest:uopt1", "late") == 0);
+ 	CU_TEST(strcmp(utest_options[0].value, "late") == 0);
+ 	/* Without an alias, by the name tep_plugin_list_options() gives */
+-	CU_TEST(tep_plugin_add_option("plugin_utest.so:uopt2", "0") == 0);
++	CU_TEST(tep_plugin_add_option("plugin_utest:uopt2", "0") == 0);
++	CU_TEST(utest_options[1].set == 0);
++	/* and by the whole file name, as before */
++	CU_TEST(tep_plugin_add_option("plugin_utest.so:uopt2", "1") == 0);
++	CU_TEST(utest_options[1].set == 1);
++	CU_TEST(tep_plugin_add_option("plugin_utest:uopt2", "0") == 0);
+ 	CU_TEST(utest_options[1].set == 0);
+ 	CU_TEST(tep_plugin_add_option("utest:uopt3", "true") == 0);
+ 	CU_TEST(utest_options[2].set == 1);
 -- 
 2.53.0
 
