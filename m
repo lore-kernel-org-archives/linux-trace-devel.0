@@ -1,41 +1,41 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798148289;
-	b=vetFSzb7KvKZsnCmlYajHNULLyQMJSm3R66EIabEZ4eMwg+hX6xKt67K75okCawrrJN3
-	 3LdDdhVjCU0fFtFs5gamMIR3N95anWOnpqGLxT5DRMRheP1vTizR8gyIESbmWidzwNpLR
-	 0vZgC6IspL+9NiKLCd8YwwuQgiTNyxzXhj/i33uPwDNpIhpxhYvL2KUt9cL5qGoeqoAwD
-	 bo4v69N+YALkMt+og7clQH9IZmJ8dE6N6XAAjdKGIy4VTwr4GKv+kuzUHUSrwGGjcyNL0
-	 0RxVBTUz55Ti+y91n6E7QqDkYlmluAQKYtjH8hVcyIjcee9usoZLpnE6y6GM4T4QwgQ==
+	b=C8U1lDORuvT919YcrWhL1bNIdtFINdnq4mcSkmnKVgNN1BUe9ng8GXg5EXj6E/JmlirK
+	 3VCnbcJf0nVyoy0/2NHiN5dVSs7Z8BV/4aw08P6FdoGvXudzjI5x/yIMqeUvNSwnMH8xu
+	 tW1UOHWoIBdGwUQmmpPnRGnnHpvDxlFey3hwu2K8M3ACxcKUIZO14olNcJwYILw1QZ1Vi
+	 p34Rs9u3nGqxwPMpBBBkUPPrPnHGKqQVN6UtzQakarxVhD+GSaujSi017vdCz1fjKZAER
+	 uNxAQw+XEYRMGUg8TMrFbuoSBrIKbDVVDjDetUO2LLM5IFV50gSbStlSAXbuzQ6cXGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798148289;
 	h=Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=8nlwacczOX8Ks/vEZx+fOSWOBY5samWVLdHUcctQyXA=;
-	b=dXgUsC3YV9sLImapABsWZ2VVc1+gcn5EtyWpO6rFrYouL6Zu/nTcS3G5Iq+hlrQXbrFi
-	 J7ZPi4HRKd1pcgxVM+pNejSbeH4oou2LhxWbPLTwd4yCJkY/ZcR5+H3pPfisPSDTPUF41
-	 yT/FnwE4gKW06jCW343WuIMLiw+hHOdyo9MLS1cc+oRz0eHUGYe+s3QSwIwNEZIf+p0tW
-	 bHnGAbf0c0ZEEhJiU6SVuuUYqWkXI0xXO23cnvgSgN6GtqcPOWey/tqiZzeRH7D4yZUTq
-	 h+hp4CMO5euAWEmTp4W4jyBwO6k3kkigMI2qZ8rI+GIlo3dVKDL+FCGCB4Wyqmthhxg==
+	bh=IiIPFPTGyNIpOXnbLhAaAuOc0utnhHclq57Uyft/q9U=;
+	b=ZjKpsclIGC37zpkC7skJUKNc8kM1vyT5bXPrmTO0qA8nQnIO2VtRss6jFBKQYNLG5mtt
+	 Bp5/jiz+ybv/vSg6f/eu+953/sl9DnG0i2+5qR1Rc0YftOMloYD/yfEgCWUCsMkj8GAfA
+	 Z+SoAvNdwA1tBCrj8GUOxFrk5pdV7+LHOQ7dhUr5dRoIdpAUTMlhBReuZbRzi6w7h23LV
+	 thueEYlilXUoB2O3czTTyTA7EejkFzOQyOHJWoVFWMZkGbdvwjpTt7zVWdHGWPKEchBrg
+	 EFvQC+DBm/2kstv5w4llL52z9j0nLKIVbXiN0R8sl/gmlt2jBIih7S2wDAPozXNeNkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09B62606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13035606A680
 	for <linux-trace-devel@vger.kernel.org>; Thu, 24 Dec 2026 21:38:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF5211F000DB;
-	Thu, 24 Dec 2026 21:38:08 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05F891F000E8;
+	Thu, 24 Dec 2026 21:38:09 +0000 (UTC)
 Received: from rostedt by gandalf with local (Exim 4.100.3)
 	(envelope-from <rostedt@goodmis.org>)
-	id 1xgqVk-00000009hrT-19tJ;
+	id 1xgqVk-00000009hrf-1WkS;
 	Thu, 24 Dec 2026 16:38:08 -0500
 From: Steven Rostedt <rostedt@goodmis.org>
 To: linux-trace-devel@vger.kernel.org
 Cc: "Steven Rostedt [BOT]" <skippy-the-bot@goodmis.org>
-Subject: [PATCH 21/85] libtraceevent utest: Add tests for the event field lists
-Date: Thu, 24 Dec 2026 16:30:13 -0500
-Message-ID: <20261224213805.2312680-22-rostedt@goodmis.org>
+Subject: [PATCH 24/85] libtraceevent utest: Add tests for tep_read_number_field()
+Date: Thu, 24 Dec 2026 16:30:16 -0500
+Message-ID: <20261224213805.2312680-25-rostedt@goodmis.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261224213805.2312680-1-rostedt@goodmis.org>
 References: <20261224213805.2312680-1-rostedt@goodmis.org>
@@ -52,115 +52,86 @@ Content-Transfer-Encoding: 8bit
 
 From: "Steven Rostedt [BOT]" <skippy-the-bot@goodmis.org>
 
-Test that tep_event_common_fields() and tep_event_fields() return NULL
-terminated arrays (freed with free()) of the common and the event
-fields of the captured sched_switch and print events, in the order of
-the format files, with their offsets, sizes and type flags.
+Test that tep_read_number_field() reads the 1, 2, 4 and 8 byte fields
+of the captured sched_wakeup and sched_switch records as their raw data
+holds them, and fails, leaving the value alone, for an array field and
+for a NULL field.
 
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Steven Rostedt <skippy-the-bot@goodmis.org>
 ---
- utest/traceevent-api-utest.c | 83 ++++++++++++++++++++++++++++++++++++
- 1 file changed, 83 insertions(+)
+ utest/traceevent-api-utest.c | 54 ++++++++++++++++++++++++++++++++++++
+ 1 file changed, 54 insertions(+)
 
 diff --git a/utest/traceevent-api-utest.c b/utest/traceevent-api-utest.c
-index e9d86f7f458d..c3c4a3db5db0 100644
+index 89c559b9516a..2cbd5f615be6 100644
 --- a/utest/traceevent-api-utest.c
 +++ b/utest/traceevent-api-utest.c
-@@ -1103,6 +1103,88 @@ static void test_event_list(void)
- 	CU_TEST(tep_list_events_copy(NULL, TEP_EVENT_SORT_ID) == NULL);
+@@ -1351,6 +1351,59 @@ static void test_field_get_val(void)
+ 	trace_seq_destroy(&s);
  }
  
-+/* A field as described in a format file */
-+struct field_desc {
-+	const char	*name;
-+	int		offset;
-+	int		size;
-+	unsigned long	flags;	/* flags that must be set */
-+};
-+
-+static const struct field_desc switch_common_fields[] = {
-+	{ "common_type", 0, 2, 0 },
-+	{ "common_flags", 2, 1, 0 },
-+	{ "common_preempt_count", 3, 1, 0 },
-+	{ "common_pid", 4, 4, TEP_FIELD_IS_SIGNED },
-+	{ NULL }
-+};
-+
-+static const struct field_desc switch_fields[] = {
-+	{ "prev_comm", 8, 16, TEP_FIELD_IS_ARRAY | TEP_FIELD_IS_STRING },
-+	{ "prev_pid", 24, 4, TEP_FIELD_IS_SIGNED },
-+	{ "prev_prio", 28, 4, TEP_FIELD_IS_SIGNED },
-+	{ "prev_state", 32, 8, TEP_FIELD_IS_SIGNED | TEP_FIELD_IS_LONG },
-+	{ "next_comm", 40, 16, TEP_FIELD_IS_ARRAY | TEP_FIELD_IS_STRING },
-+	{ "next_pid", 56, 4, TEP_FIELD_IS_SIGNED },
-+	{ "next_prio", 60, 4, TEP_FIELD_IS_SIGNED },
-+	{ NULL }
-+};
-+
-+static const struct field_desc print_fields[] = {
-+	{ "ip", 8, 8, TEP_FIELD_IS_LONG },
-+	{ "buf", 16, 0, TEP_FIELD_IS_ARRAY | TEP_FIELD_IS_STRING },
-+	{ NULL }
-+};
-+
-+static void check_fields(struct tep_format_field **fields,
-+			 struct tep_event *event, const struct field_desc *desc)
++static void test_read_number_field(void)
 +{
-+	int i;
-+
-+	CU_TEST_FATAL(fields != NULL);
-+	for (i = 0; desc[i].name; i++) {
-+		CU_TEST_FATAL(fields[i] != NULL);
-+		CU_TEST(strcmp(fields[i]->name, desc[i].name) == 0);
-+		CU_TEST(fields[i]->offset == desc[i].offset);
-+		CU_TEST(fields[i]->size == desc[i].size);
-+		CU_TEST((fields[i]->flags & desc[i].flags) == desc[i].flags);
-+		CU_TEST(fields[i]->event == event);
-+	}
-+	CU_TEST(fields[i] == NULL);
-+}
-+
-+static void test_event_fields(void)
-+{
-+	struct tep_format_field **fields;
++	struct tep_format_field *field;
++	unsigned long long val;
 +	struct tep_handle *tep;
 +	struct tep_event *event;
++	const unsigned char *data;
++	int i;
 +
 +	tep = cap_tep_alloc();
 +	CU_TEST_FATAL(tep != NULL);
++	event = tep_find_event(tep, CAP_SCHED_WAKEUP_ID);
++	CU_TEST_FATAL(event != NULL);
 +
++	/* All the captured sched_wakeup events */
++	for (i = 0; i < CAP_NR_EVENTS; i++) {
++		if (cap_events[i].type != CAP_SCHED_WAKEUP_ID)
++			continue;
++		data = cap_data(i);
++
++		field = tep_find_any_field(event, "common_type");
++		CU_TEST(tep_read_number_field(field, data, &val) == 0);
++		CU_TEST(val == CAP_SCHED_WAKEUP_ID);
++		field = tep_find_any_field(event, "common_flags");
++		CU_TEST(tep_read_number_field(field, data, &val) == 0);
++		CU_TEST(val == (unsigned long long)cap_events[i].flags);
++		field = tep_find_any_field(event, "pid");
++		CU_TEST(tep_read_number_field(field, data, &val) == 0);
++		CU_TEST(val == cap_le32(data + 24));
++		field = tep_find_any_field(event, "prio");
++		CU_TEST(tep_read_number_field(field, data, &val) == 0);
++		CU_TEST(val == cap_le32(data + 28));
++		field = tep_find_any_field(event, "target_cpu");
++		CU_TEST(tep_read_number_field(field, data, &val) == 0);
++		CU_TEST(val == 0);
++	}
++
++	/* An 8 byte field */
 +	event = tep_find_event(tep, CAP_SCHED_SWITCH_ID);
 +	CU_TEST_FATAL(event != NULL);
-+	fields = tep_event_common_fields(event);
-+	check_fields(fields, event, switch_common_fields);
-+	free(fields);
-+	fields = tep_event_fields(event);
-+	check_fields(fields, event, switch_fields);
-+	CU_TEST(fields[1]->arraylen == 0);
-+	CU_TEST(fields[0]->arraylen == 16);
-+	free(fields);
++	field = tep_find_field(event, "prev_state");
++	CU_TEST(tep_read_number_field(field, cap_data(9), &val) == 0);
++	CU_TEST(val == 0x80);
 +
-+	event = tep_find_event(tep, CAP_PRINT_ID);
-+	CU_TEST_FATAL(event != NULL);
-+	fields = tep_event_common_fields(event);
-+	check_fields(fields, event, switch_common_fields);
-+	free(fields);
-+	fields = tep_event_fields(event);
-+	check_fields(fields, event, print_fields);
-+	free(fields);
-+
++	/* Not a number */
++	val = 1234;
++	field = tep_find_field(event, "prev_comm");
++	CU_TEST(tep_read_number_field(field, cap_data(9), &val) == -1);
++	CU_TEST(tep_read_number_field(NULL, cap_data(9), &val) == -1);
++	CU_TEST(val == 1234);
 +	tep_free(tep);
 +}
 +
  void test_traceevent_api(void)
  {
  	CU_pSuite suite;
-@@ -1137,4 +1219,5 @@ void test_traceevent_api(void)
- 	CU_add_test(suite, "get events", test_event_get);
- 	CU_add_test(suite, "find events", test_event_find);
- 	CU_add_test(suite, "list events", test_event_list);
-+	CU_add_test(suite, "event field lists", test_event_fields);
+@@ -1388,4 +1441,5 @@ void test_traceevent_api(void)
+ 	CU_add_test(suite, "event field lists", test_event_fields);
+ 	CU_add_test(suite, "find event fields", test_field_find);
+ 	CU_add_test(suite, "get field values", test_field_get_val);
++	CU_add_test(suite, "read number fields", test_read_number_field);
  }
 -- 
 2.53.0
