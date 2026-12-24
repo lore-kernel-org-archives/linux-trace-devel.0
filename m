@@ -1,41 +1,41 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798148289;
-	b=1D+375TjrNiZCo0bj6mmU4wXwi5rXF2OSA+22VjOzg390hyUumJz185aYlEWMh47O6eq
-	 z+DMH8W2wBPBx/4dC91Sht6xKLFvlfPlr2CrFRQXuTAKn7SpHPLJ1vDTZ6iudB5NYLpge
-	 avp6Gw7TX25zrobIDPC015+nX5jI3w3ikVvlOOvAg4rd7l8dZtWEZzQk1bqB6UHhto/iE
-	 CcDc5NAsvClp95p29iXSnzNk2DM+rJ1miEaiu7IXYYQA/lGVOFHynSRzAmzJuiDveFEG0
-	 MekaKdFARooH152bMpUBs9JYeVBotZvpBaCqNxBrJ8O7x0qYkps/CcpbpQHx2/2KfYA==
+	b=G8wviCB8si8HYDHihKFKgCuhiO8VzEFyWU1K44tf9y7uAb3s7L0HQz0HKmwB9f/a/XUY
+	 dPXeQQ1Zp61DG0F0mAvX2X3SLUd0f7AuqJx0HaQujAULJpKgUVeeZwhMumclGTtj6/fNz
+	 9IZ5HPm3hdftla2GPC6wFU5KmHXyRKdXXv4seNamJOr9k3gyPbfU1fE58gvyKyZ/C5h+h
+	 EoYNE0L1b52A9JkxW7+mrsfxEYhEJpyergjQM75/V7IQn16egNUXlyjKuq6CqooRxs6NS
+	 dvKFpaj+JEZD8DpYbZlYvA4Q+otJky0a18CNUd3P7puwB1t1UIyhxkjwczkdFSCdp2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798148289;
 	h=Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=iH18jjNnGz0FL09yGo6aeP64wC/q56cgOfKncpdBGOM=;
-	b=Ls2uvP6GDjz7TPyh3jxlZieQWtMbKOZWs1354kBX4cT3inl42IpjAQEv8hPwHH4AvqE+
-	 UpV70czXuMaa30GRxlox/XnRaorIhpWUgihW0KHm/wvHt2vrp9csowvW+3zyHV8+xgpfH
-	 0Vo97ur07H5hsSiMkPqSBcwhMhq9wQWLkrIkUR4dgKnscC8ogcZb3FMRQEqllQYFQHr/t
-	 Ve9TBaZTL3rxKbUubbBiyguEmTkNvuewQb+Y0F51ZWusqpg56z/jhGUyTEPAJwPsjAzK4
-	 WvVHbvfkuQe6IxHWYluzi8fMXpGjjyI7dFlgrk3oipyqt8uSDHeSl1HyJIUohZdOkXQ==
+	bh=Fg3EN/n8N9zBzbd0oO0uBHQGYhMm3CIDZO9JoYmDlHM=;
+	b=fZZO0lt37g9lwngz54sgkywwdBL/G+zl94wih3OOhadhA6Iek/50ezdD0NJSZFItzC5Q
+	 5HXuzOf9x41FKgyKpFVP+kDfjjFsyElh/5G8BEbyqB3E+0L412hd8NDMN2XFmWr402Wlt
+	 29T1KSU2OpqHbe7+3GVPg/gFyQZnlCnXpogPbRGEFfdpqqBYHD5GV5aP9FNuPfI06wtFn
+	 Q4DhU1gaDfPQ+7X2GDVfyR2YYdleNGgKXdNFjcYrJkUrVNn/hIjqoJijC0mw7MeM+zLvT
+	 rm57cMaaboPrqgPzlTVkWeoUP0BoLxEgTrcs7MxzylH7zvxxK3Zq9vcNe6ga5WIJPYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE687606A6A6
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3325606A6A9
 	for <linux-trace-devel@vger.kernel.org>; Thu, 24 Dec 2026 21:38:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF8AE1F008B4;
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4CFA1F00AEA;
 	Thu, 24 Dec 2026 21:38:09 +0000 (UTC)
 Received: from rostedt by gandalf with local (Exim 4.100.3)
 	(envelope-from <rostedt@goodmis.org>)
-	id 1xgqVl-00000009htr-0VMe;
+	id 1xgqVl-00000009htw-0beK;
 	Thu, 24 Dec 2026 16:38:09 -0500
 From: Steven Rostedt <rostedt@goodmis.org>
 To: linux-trace-devel@vger.kernel.org
 Cc: "Steven Rostedt [BOT]" <skippy-the-bot@goodmis.org>
-Subject: [PATCH 52/85] libtraceevent utest: Add tests for the KVM plugin's function lookup
-Date: Thu, 24 Dec 2026 16:30:44 -0500
-Message-ID: <20261224213805.2312680-53-rostedt@goodmis.org>
+Subject: [PATCH 53/85] libtraceevent: Document that kbuffer_subbuffer_size() excludes the header
+Date: Thu, 24 Dec 2026 16:30:45 -0500
+Message-ID: <20261224213805.2312680-54-rostedt@goodmis.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261224213805.2312680-1-rostedt@goodmis.org>
 References: <20261224213805.2312680-1-rostedt@goodmis.org>
@@ -52,162 +52,50 @@ Content-Transfer-Encoding: 8bit
 
 From: "Steven Rostedt [BOT]" <skippy-the-bot@goodmis.org>
 
-Test tep_plugin_kvm_get_func() and tep_plugin_kvm_put_func() the way
-the man page describes them: defined by the application (here the test
-program, linked with -rdynamic) in place of the KVM plugin's weak
-functions. With the plugins built with the library loaded, a kvm_entry
-event (modeled on the kernel's, as there is no captured one) is printed
-with the guest function name the application returns, with the offset
-from the start address it gives back, and the returned name is passed
-to tep_plugin_kvm_put_func(); for unknown addresses only the address is
-printed. The test is skipped when the built plugins are not found.
+The man page says kbuffer_subbuffer_size() returns the location, or the
+index on the sub-buffer, of the end of the last event. It returns the
+sub-buffer's commit value, which counts from the start of the event data,
+after the sub-buffer's header (the timestamp and commit fields: 16 bytes
+on 64-bit, 12 on 32-bit). For a v7.4 sub-buffer whose last event ends at
+byte 2732 of the sub-buffer, it returns 2716.
+
+Callers may already rely on the value, so document what the function
+returns instead of changing it.
 
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Steven Rostedt <skippy-the-bot@goodmis.org>
 ---
- utest/traceevent-api-utest.c | 124 +++++++++++++++++++++++++++++++++++
- 1 file changed, 124 insertions(+)
+ Documentation/libtraceevent-kbuffer-create.txt | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/utest/traceevent-api-utest.c b/utest/traceevent-api-utest.c
-index 32123b837387..a1b0e899c832 100644
---- a/utest/traceevent-api-utest.c
-+++ b/utest/traceevent-api-utest.c
-@@ -3383,6 +3383,129 @@ static void test_load_plugins(void)
- 	restore_env("TRACEEVENT_PLUGIN_DIR", save_dir);
- }
+diff --git a/Documentation/libtraceevent-kbuffer-create.txt b/Documentation/libtraceevent-kbuffer-create.txt
+index 6f89de914f39..3d8358636d7f 100644
+--- a/Documentation/libtraceevent-kbuffer-create.txt
++++ b/Documentation/libtraceevent-kbuffer-create.txt
+@@ -76,8 +76,10 @@ into sub buffers. Each sub buffer is as stand alone data segment that has all th
+ information to split out the individual events and time stamps. This sub buffer
+ is what kbuffer uses to walk the events.
  
-+/* Modeled on the kernel's kvm_entry event (x86) */
-+static const char kvm_entry_format[] =
-+	"name: kvm_entry\n"
-+	"ID: 980\n"
-+	"format:\n"
-+	"\tfield:unsigned short common_type;\toffset:0;\tsize:2;\tsigned:0;\n"
-+	"\tfield:unsigned char common_flags;\toffset:2;\tsize:1;\tsigned:0;\n"
-+	"\tfield:unsigned char common_preempt_count;\toffset:3;\tsize:1;\tsigned:0;\n"
-+	"\tfield:int common_pid;\toffset:4;\tsize:4;\tsigned:1;\n"
-+	"\n"
-+	"\tfield:unsigned int vcpu_id;\toffset:8;\tsize:4;\tsigned:0;\n"
-+	"\tfield:unsigned long rip;\toffset:16;\tsize:8;\tsigned:0;\n"
-+	"\n"
-+	"print fmt: \"vcpu %u, rip 0x%lx\", REC->vcpu_id, REC->rip\n";
-+
-+#define GUEST_FUNC_START	0xffffffff81000100ULL
-+
-+static const char *kvm_put_func_arg;
-+static int kvm_get_func_calls;
-+static bool kvm_known_func;
-+
-+/*
-+ * Defined for the KVM plugin, in place of its weak functions: resolves
-+ * guest addresses from GUEST_FUNC_START to 0xffff to "guest_func".
-+ */
-+const char *tep_plugin_kvm_get_func(struct tep_event *event,
-+				    struct tep_record *record,
-+				    unsigned long long *paddr)
-+{
-+	kvm_get_func_calls++;
-+	if (!kvm_known_func || *paddr < GUEST_FUNC_START ||
-+	    *paddr >= GUEST_FUNC_START + 0x10000)
-+		return NULL;
-+	*paddr = GUEST_FUNC_START;
-+	return strdup("guest_func");
-+}
-+
-+void tep_plugin_kvm_put_func(const char *func)
-+{
-+	kvm_put_func_arg = func;
-+	free((char *)func);
-+}
-+
-+static const char *print_kvm_entry(struct tep_handle *tep, struct trace_seq *s,
-+				   unsigned long long rip)
-+{
-+	unsigned char data[24] = { 0xd4, 0x03 };	/* ID 980 */
-+	struct tep_record record;
-+
-+	put_le32(data + 8, 1);		/* vcpu_id */
-+	put_le64(data + 16, rip);
-+	memset(&record, 0, sizeof(record));
-+	record.data = data;
-+	record.size = sizeof(data);
-+	trace_seq_reset(s);
-+	tep_print_event(tep, s, &record, "%s", TEP_PRINT_INFO);
-+	trace_seq_terminate(s);
-+	return s->buffer;
-+}
-+
-+static void test_kvm_plugin(void)
-+{
-+	char *save_home = save_env("HOME");
-+	char *save_dir = save_env("TRACEEVENT_PLUGIN_DIR");
-+	struct tep_plugin_list *list;
-+	char dir[PATH_MAX], path[PATH_MAX + 32];
-+	struct tep_handle *tep;
-+	struct trace_seq s;
-+	struct stat st;
-+
-+	if (built_plugins_dir(dir, sizeof(dir)) < 0 ||
-+	    snprintf(path, sizeof(path), "%s/plugin_kvm.so", dir) < 0 ||
-+	    stat(path, &st) < 0) {
-+		printf("[BUILT PLUGINS NOT FOUND] ...");
-+		goto out_env;
-+	}
-+
-+	trace_seq_init(&s);
-+	tep = tep_alloc();
-+	CU_TEST_FATAL(tep != NULL);
-+	tep_set_file_bigendian(tep, TEP_LITTLE_ENDIAN);
-+	tep_set_long_size(tep, 8);
-+	CU_TEST(tep_parse_event(tep, kvm_entry_format, strlen(kvm_entry_format),
-+				"kvm") == 0);
-+	CU_TEST(strcmp(print_kvm_entry(tep, &s, GUEST_FUNC_START + 0x23),
-+		       "vcpu 1, rip 0xffffffff81000123") == 0);
-+
-+	unsetenv("HOME");
-+	unsetenv("TRACEEVENT_PLUGIN_DIR");
-+	tep_set_flag(tep, TEP_DISABLE_SYS_PLUGINS);
-+	CU_TEST(tep_add_plugin_path(tep, dir, TEP_PLUGIN_FIRST) == 0);
-+	list = tep_load_plugins(tep);
-+	CU_TEST_FATAL(list != NULL);
-+
-+	/* The function and the offset into it */
-+	kvm_known_func = true;
-+	kvm_get_func_calls = 0;
-+	kvm_put_func_arg = NULL;
-+	CU_TEST(strcmp(print_kvm_entry(tep, &s, GUEST_FUNC_START + 0x23),
-+		       " vcpu 1 rip 0xffffffff81000123 guest_func+0x23") == 0);
-+	CU_TEST(kvm_get_func_calls == 1);
-+	CU_TEST(kvm_put_func_arg != NULL);
-+
-+	/* At the start of the function, no offset */
-+	CU_TEST(strcmp(print_kvm_entry(tep, &s, GUEST_FUNC_START),
-+		       " vcpu 1 rip 0xffffffff81000100 guest_func") == 0);
-+
-+	/* An address the application does not know */
-+	kvm_put_func_arg = NULL;
-+	CU_TEST(strcmp(print_kvm_entry(tep, &s, 0x1000),
-+		       " vcpu 1 rip 0x1000") == 0);
-+	CU_TEST(kvm_get_func_calls == 3);
-+	CU_TEST(kvm_put_func_arg == NULL);
-+	kvm_known_func = false;
-+
-+	tep_unload_plugins(list, tep);
-+	tep_free(tep);
-+	trace_seq_destroy(&s);
-+ out_env:
-+	restore_env("HOME", save_home);
-+	restore_env("TRACEEVENT_PLUGIN_DIR", save_dir);
-+}
-+
- void test_traceevent_api(void)
- {
- 	CU_pSuite suite;
-@@ -3440,4 +3563,5 @@ void test_traceevent_api(void)
- 	CU_add_test(suite, "plugin directories", test_plugin_hook);
- 	CU_add_test(suite, "plugin options", test_plugin_options);
- 	CU_add_test(suite, "loading plugins", test_load_plugins);
-+	CU_add_test(suite, "KVM plugin functions", test_kvm_plugin);
- }
+-The *kbuffer_subbuffer_size()* returns the location of the end of the last event
+-on the sub-buffer. It does not return the size of the sub-buffer itself.
++The *kbuffer_subbuffer_size()* returns the location of the end of the last event,
++counted from the start of the event data: that is, the sub-buffer's commit value.
++It does not include the sub-buffer's header (its timestamp and commit fields) that
++precedes the data, nor is it the size of the sub-buffer itself.
+ 
+ The *kbuffer_refresh()* is to be used if more writes were done on the loaded kbuffer
+ where the size of the kbuffer needs to be refreshed to be able to read the new
+@@ -100,8 +102,8 @@ The returned descriptor must be freed with *kbuffer_free()*
+ 
+ *kbuffer_load_subbuffer()* returns 0 on success and -1 on error.
+ 
+-*kbuffer_subbuffer_size()* returns the index on the subbuffer where the end
+-of the last event is located.
++*kbuffer_subbuffer_size()* returns the offset, from the start of the event data
++(after the sub-buffer's header), where the end of the last event is located.
+ 
+ *kbuffer_start_of_data()* returns the offset of where the data begins on the
+ sub-buffer loaded in _kbuf_.
 -- 
 2.53.0
 
