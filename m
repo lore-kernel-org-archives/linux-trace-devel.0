@@ -1,41 +1,41 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798148290;
-	b=YL11oL1SMKe2MyvfJPGfMz2ssA9AMn6mF0oB4vPyh8U77+RF9rW8zpT0nVs3Mil+INCY
-	 4xqO6xgSORNw11SmerjQ7BrtBUtnr4Nl9BAORKnYTjjelB53kKi41TNjM5FQp2XXl/ldT
-	 KXYC5WM2kB/w5uEkrLaUtfOwGDQH2g03bGHiGbZIdZ5qDQ+veouByFo6TdA5J4dhfWJvr
-	 JhujorYrGJ1WVN68qUUMN559sqqDjM06cs/zTHlD/5dhVYOgGw8HXL6+8c7POl8oVXnqd
-	 7k/wpMR8gGJm1wJdfO4MMKRTf+xqiOAERvXlI0/aVAHsZyn8S6YtONVkmcwlHX1K4mg==
+	b=SCWB7Gfh0WGyhK+mLGT3XyCrOlOBNsHkJLjPlSXjxeHpB1/ZWUqwtrlDUzRR2RNSGg5h
+	 TzRQGy8l3fUxU814SBv/dMZPElDAoWFnZM1xJQiG42wdrDb+UfYLgD3uB0fgy4g6KEEaW
+	 PQQbTHl+7LnEScJvqAkQeB9Q1NFG25525R//FchbYjvqQMe2MY6dyd3rtTg7vJRrwaetF
+	 d0HV02ERQxmXutH4Ixkq+4L++DFtgY/Cp2Gs8W7R59eEAywshLjmWyDxKgWzzt95BsPZZ
+	 J+B29LxTTetycVP8DI5LfriWSTkNKue+IFPyUBS2MCp+giSkFpjZqaksNS9zJnpYzRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798148290;
 	h=Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=/CNQxqZIgvAoJbEmJ52xf0VBG68UDoxeuUmaNVz5QPc=;
-	b=DWQNjlr9Rs9dA8TOdT1BY/IKpcHICLCIF2otTGJJn/MLyLNPzbJJufPxrB+ZrlGFOQzN
-	 DrJlwF9p32HdhZ2TrIIND/b7JCk24zgqljhlnhW5EIMdkqhL4eAQuhskjwzpXHTIEvdRf
-	 mQfySHBO7gKjLEj2RDUU46Hc5w0oJDU1bTy3IJobhsHNxxPEfTTr4hX0eStxNm6M0wEVF
-	 SDrhz1KC+Ogv1vXpFOjLPw9pwphu2W2/vpdTQ9rL4N/DTlZ+ZWDm/j65NHDA2nqA3xE4K
-	 A6aM+BNCIv8JJImM+lOCl1XEbrKatRmmA4H7lWWx04PKdp8is+EylQZjBAUmsclNkKA==
+	bh=XpAMedPcVtg/tEajk2apwLUmtv/in5008ZzOYzo9hhE=;
+	b=v7dBuiFJ1gq25rMuZszpXa37KbOE53/C5arXUiIuk26yQSO0cXAPJ7F28si627ZWJAHZ
+	 /nA6aob0Ixd2fobtJd5wjV8F/fnzsIVqliW70HKgP/OZirNjw0aVfDnFIjbH/Rl7MTiVh
+	 iQ53CIgRLILTRGbPecM91Hl4G17mYkApYjoswTQHj7o1wFKxbLRDNieczsEs9nAvgEGU8
+	 aa9P22Fgl7uLd6cCM+UU+hXt4tZaVHXd7IKZ+Hr4FuTX7FgUk46qMQpVr4fFWN7Y+DL80
+	 ay1iOOkrIUBd1T/Rd/yb7UGLdm2XXPhDLryuU5KrY7aFrK/ETnwFb1/PhnZHo/W3KzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C175606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55204606A6B7
 	for <linux-trace-devel@vger.kernel.org>; Thu, 24 Dec 2026 21:38:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E46D1F00AF3;
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47CB81F01541;
 	Thu, 24 Dec 2026 21:38:10 +0000 (UTC)
 Received: from rostedt by gandalf with local (Exim 4.100.3)
 	(envelope-from <rostedt@goodmis.org>)
-	id 1xgqVl-00000009hvD-2Qge;
+	id 1xgqVl-00000009hvH-2X2a;
 	Thu, 24 Dec 2026 16:38:09 -0500
 From: Steven Rostedt <rostedt@goodmis.org>
 To: linux-trace-devel@vger.kernel.org
 Cc: "Steven Rostedt [BOT]" <skippy-the-bot@goodmis.org>
-Subject: [PATCH 69/85] libtraceevent: Fix a double free after a parenthesis in a filter
-Date: Thu, 24 Dec 2026 16:31:01 -0500
-Message-ID: <20261224213805.2312680-70-rostedt@goodmis.org>
+Subject: [PATCH 70/85] libtraceevent: Make an operator right after another one a syntax error
+Date: Thu, 24 Dec 2026 16:31:02 -0500
+Message-ID: <20261224213805.2312680-71-rostedt@goodmis.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261224213805.2312680-1-rostedt@goodmis.org>
 References: <20261224213805.2312680-1-rostedt@goodmis.org>
@@ -52,57 +52,84 @@ Content-Transfer-Encoding: 8bit
 
 From: "Steven Rostedt [BOT]" <skippy-the-bot@goodmis.org>
 
-When process_filter() has parsed a parenthesized expression into arg,
-it adds it to the tree, to the right of current_op or as current_exp,
-but leaves arg pointing to it. If the filter then fails before arg is
-set to something else, the failure path frees the expression twice: in
-the tree, and as arg.
+process_filter() keeps the item read before an operator in left_item
+after the operator's node takes it, so that the value read next goes to
+the node's right side. But a second operator in a row finds left_item
+still set, and makes a new node with the same item on its left. The
+first node is dropped from the tree and leaked, and the filter tests
+something other than what was written:
 
-"(next_pid == 1) == 2" and "(next_pid == 1) (prev_pid == 2)" do that,
-with invalid reads and frees under valgrind.
+  next_pid == - 1          is taken as  next_pid - 1
+  next_pid & & 1           is taken as  next_pid & 1
+  next_pid > -1            is taken as  next_pid - 1
 
-Clear arg once the tree holds the expression.
+Refuse an operator while the expression before it still waits for its
+right side. As there are no negative numbers, the last one is refused
+too: say so in the man page.
 
-Add both filters to the unit test. Under valgrind, the suite had 20
-errors, invalid frees and reads, before this change, and none after it.
+Add such filters to the filter syntax unit test, which fails 6 checks,
+and leaks under valgrind, without this change.
 
+Fixes: 6582b0aea1cc ("tools/events: Add files to create libtraceevent.a")
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Steven Rostedt <skippy-the-bot@goodmis.org>
 ---
- src/parse-filter.c           | 2 ++
- utest/traceevent-api-utest.c | 6 ++++++
- 2 files changed, 8 insertions(+)
+ Documentation/libtraceevent-filter.txt |  5 ++++-
+ src/parse-filter.c                     |  3 +++
+ utest/traceevent-api-utest.c           | 10 ++++++++++
+ 3 files changed, 17 insertions(+), 1 deletion(-)
 
+diff --git a/Documentation/libtraceevent-filter.txt b/Documentation/libtraceevent-filter.txt
+index f3eacf6662bb..edb2a0d1afae 100644
+--- a/Documentation/libtraceevent-filter.txt
++++ b/Documentation/libtraceevent-filter.txt
+@@ -44,7 +44,10 @@ The *tep_filter_reset()* function removes all rules from an event filter and
+ resets it.
+ 
+ The *tep_filter_add_filter_str()* function adds a new rule to the _filter_. The
+-_filter_str_ argument is the filter string, that contains the rule.
++_filter_str_ argument is the filter string, that contains the rule. An operator
++right after another one, as in "next_pid == - 1", is a syntax error. There are
++no negative numbers: "next_pid > -1" is such an operator after another one, and
++a syntax error.
+ 
+ The *tep_event_filtered()* function checks if the event with _event_id_ has
+ _filter_.
 diff --git a/src/parse-filter.c b/src/parse-filter.c
-index 118e8e7965f5..1947e1a75902 100644
+index 1947e1a75902..f39fb1981858 100644
 --- a/src/parse-filter.c
 +++ b/src/parse-filter.c
-@@ -1036,6 +1036,8 @@ process_filter(struct tep_event *event, struct tep_filter_arg **parg,
- 
- 				if (ret < 0)
- 					goto fail;
-+				/* The tree has it now */
-+				arg = NULL;
- 
- 			} else { /* ')' */
- 				if (!current_op && !current_exp)
+@@ -1078,6 +1078,9 @@ process_filter(struct tep_event *event, struct tep_filter_arg **parg,
+ 			case OP_CMP:
+ 				if (!left_item)
+ 					goto fail_syntax;
++				/* Not right after another operator */
++				if (current_exp && !check_op_done(current_exp))
++					goto fail_syntax;
+ 				break;
+ 			case OP_NONE:
+ 				show_error(event->tep, error_str,
 diff --git a/utest/traceevent-api-utest.c b/utest/traceevent-api-utest.c
-index d4401dacc746..6530b40fdfd2 100644
+index 6530b40fdfd2..9db2119a9401 100644
 --- a/utest/traceevent-api-utest.c
 +++ b/utest/traceevent-api-utest.c
-@@ -2460,6 +2460,12 @@ static void test_filter(void)
+@@ -2457,6 +2457,16 @@ static void test_filter(void)
+ 	CU_TEST(tep_filter_add_filter_str(filter, "sched_switch: 1 == 1") < 0);
+ 	CU_TEST(tep_filter_add_filter_str(filter,
+ 			"sched_switch: next_pid == 1 || prev_pid") < 0);
++	/* An operator right after another one (checked for leaks by valgrind) */
++	CU_TEST(tep_filter_add_filter_str(filter, "sched_switch: next_pid == - 1") < 0);
++	CU_TEST(tep_filter_add_filter_str(filter, "sched_switch: next_pid + - 1") < 0);
++	CU_TEST(tep_filter_add_filter_str(filter, "sched_switch: next_pid & & 1") < 0);
++	CU_TEST(tep_filter_add_filter_str(filter, "sched_switch: next_pid == == 1") < 0);
++	CU_TEST(tep_filter_add_filter_str(filter, "sched_switch: next_pid > -1") < 0);
++	CU_TEST(tep_filter_add_filter_str(filter,
++			"sched_switch: prev_pid == 1 && next_pid == - 1") < 0);
++	CU_TEST(tep_filter_add_filter_str(filter, "sched_switch: foo != +") < 0);
++	CU_TEST(tep_filter_add_filter_str(filter, "sched_switch: 62 + +") < 0);
  	CU_TEST(tep_event_filtered(filter, CAP_SCHED_SWITCH_ID) == 0);
  	CU_TEST(tep_filter_strerror(filter, 0, buf, sizeof(buf)) == -1);
  
-+	/* A failure after a parenthesis */
-+	CU_TEST(tep_filter_add_filter_str(filter,
-+			"sched_switch: (next_pid == 1) == 2") < 0);
-+	CU_TEST(tep_filter_add_filter_str(filter,
-+			"sched_switch: (next_pid == 1) (prev_pid == 2)") < 0);
-+
- 	/* A negated parenthesis, and an item after the last expression */
- 	tep_filter_reset(filter);
- 	CU_TEST(tep_filter_add_filter_str(filter,
 -- 
 2.53.0
 
