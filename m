@@ -1,41 +1,41 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798148289;
-	b=ewHby0dHqis3rkGIax9xbaGokd6ISeu5ip4UqN7G8KmXOUPvEvqWaBfCQKlqvTX3rwdT
-	 9yQYpJnPA2NgbpLFlghRzZ7r50xRJtW0J1tgFgQfDEDeHt8iVKBS/Bml8zYStciAUdeA+
-	 AU9Ffe9mFxvXMPNzz6MviuzgGKzuky/yUTp5fKTqqgNN1C6vywV1bKfh10VoV5dpZUnHt
-	 3awIInwDe+DLM65EsNLgGcH+YcZKQWstnfEWJmF7Slx80D/6fsirS1imtYTVRAPj9NKbp
-	 DwMR+910rbhB6dEAiHujE3sK2sp28ubYrsAh5L73BBTLKP2cnYCJbl2m3Eoip0iN4uQ==
+	b=Rhtgf+l1FzCvHswmMc5Fr0cJZVxdwV5JsNKkfJ9ItKxkWSdydxgmb2X8OGaEdSfwiZ5u
+	 K/xwbradhtOQ6jhIxEh9/RCgag/J/2bJihtl5CAW2T5XOO9Rxfzei0DzPAPhMYFlDSkrt
+	 60wf6AI+RegCzQJ8T1tjU8pGbDog8pDZCXQDSf/Ue74BQUnClIr8TFDNuO/D8vY/rF7f+
+	 mrhRG2HCkq5EbBaUPJz2AlqzhRbaE/dOjGyWKx6Pmqx3k7PC8nym49c44pdvQ55qHXDJS
+	 uoYmatxCRol44xKsqpFrGh5I/hpNdc1LIwJZ6+8jAeTnWTrNGigm4ijNY4sx+w2tJCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798148289;
 	h=Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=zd63RNeLuMbLGsSXTgv7L3938QmMbHsYbZ2QYPLd86c=;
-	b=JH5HE5pFStqc46kGVfUwmjI+v+3aZXtchwFPzKyoo0Iank0Rlhv75Nq2QmjJzGR6Rh1G
-	 a74ENTa0AWVQieiIOp43H8P1OZ1/r13RWIk/AWgv9d7DOw8S4ZT00R+sELSYkgKU9Xcna
-	 gp0kOxWGv8jYO0Gm/6HPQybXS55lNIx2kmoYOrirXErFq7ruEC7qt0WEmIqk5dPBjkaZJ
-	 iY0YXg/J8Wr3RaKyX+S7vL8j7nu7AtAFVkpOogCZ4rPx0JaCZqAkmxUAp2L469NE1Fpb8
-	 6UVGYAc8Jng5ZhHOMfb4unYc5BNOZ0A4FfaeMnZC8DVlbPDSwr51cdHffY1rhF//8EA==
+	bh=7YlFvWUbVyBKqgtqM/sOimUEVacsGTDvvllxky/i540=;
+	b=kMKW+pa4ZWvAejzc2xFLXGHhA7QReQO9n2mdaXNOhEelYYdR8zxBgkN0yhvZ8oOKyoxW
+	 ErfW0zRyLuqmGNM0fojBj1T5RMOKm4JlOc0pZfWruDwOaNrzX18Jbw0CkPPEMYKYyJwe8
+	 ry1+DvKDN5BIld4EqoDNZL/e1R3XkpjCMsOnR3n7gYruibzz0FmbLUCjeK5GcxmltWXtb
+	 N5yX2adQcnVIB6+crZ3Xy0DUrFcMGLUOhXBEbyDHjWpyxn7yZdPIM2vmtmCVuxc8XxX4Z
+	 fgviXyfjHByyDXIA7bgPxzDEcFTzAwUVtRvGNYFUAovTe6lJTKP8fss59LJJ4qJO6eQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 799A9606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 887F4606A690
 	for <linux-trace-devel@vger.kernel.org>; Thu, 24 Dec 2026 21:38:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 690091F008B4;
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 722561F000E8;
 	Thu, 24 Dec 2026 21:38:09 +0000 (UTC)
 Received: from rostedt by gandalf with local (Exim 4.100.3)
 	(envelope-from <rostedt@goodmis.org>)
-	id 1xgqVk-00000009hsf-300Y;
+	id 1xgqVk-00000009hsv-3N9A;
 	Thu, 24 Dec 2026 16:38:08 -0500
 From: Steven Rostedt <rostedt@goodmis.org>
 To: linux-trace-devel@vger.kernel.org
 Cc: "Steven Rostedt [BOT]" <skippy-the-bot@goodmis.org>
-Subject: [PATCH 37/85] libtraceevent: Fix double free on filter syntax errors
-Date: Thu, 24 Dec 2026 16:30:29 -0500
-Message-ID: <20261224213805.2312680-38-rostedt@goodmis.org>
+Subject: [PATCH 40/85] libtraceevent utest: Add tests for kbuffer creation and sub-buffers
+Date: Thu, 24 Dec 2026 16:30:32 -0500
+Message-ID: <20261224213805.2312680-41-rostedt@goodmis.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261224213805.2312680-1-rostedt@goodmis.org>
 References: <20261224213805.2312680-1-rostedt@goodmis.org>
@@ -52,39 +52,159 @@ Content-Transfer-Encoding: 8bit
 
 From: "Steven Rostedt [BOT]" <skippy-the-bot@goodmis.org>
 
-When process_filter() fails while it has both a current operation and a
-current expression, the expression is part of the operation's tree
-(the right side of the operation, or below it): it is added there
-before it becomes the current expression. The error path frees both,
-which frees the expression twice.
+Test kbuffer_dup(), kbuffer_refresh(), kbuffer_start_of_data(),
+kbuffer_subbuffer() and kbuffer_subbuffer_size() with the captured
+sub-buffer:
 
-For example, adding the filter "(next_pid == 1 && prev_pid ==)", which
-fails on the ')' as the comparison is not finished, aborts with
-"free(): double free detected in tcache 2".
+- Before a sub-buffer is loaded, kbuffer_subbuffer() returns NULL and
+  kbuffer_refresh() fails; after it, the loaded sub-buffer, the end of
+  its last event and the offset of its first event are returned.
 
-Only free the current operation in that case.
+- A duplicate points to the same sub-buffer and event, and reads the
+  rest of the events without moving the original.
 
-Fixes: 6582b0aea1cc ("tools/events: Add files to create libtraceevent.a")
+- With a copy of the sub-buffer whose commit only covers the first 10
+  events, reading stops after them; once the commit covers all events,
+  kbuffer_refresh() lets the rest be read, whether the reader was past
+  the end or in the middle of the events.
+
+The events read are checked against the offsets and timestamps decoded
+from the raw sub-buffer.
+
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Steven Rostedt <skippy-the-bot@goodmis.org>
 ---
- src/parse-filter.c | 3 +++
- 1 file changed, 3 insertions(+)
+ utest/traceevent-api-utest.c | 112 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 112 insertions(+)
 
-diff --git a/src/parse-filter.c b/src/parse-filter.c
-index 75b84a0cc4ae..75d369da0925 100644
---- a/src/parse-filter.c
-+++ b/src/parse-filter.c
-@@ -1169,6 +1169,9 @@ process_filter(struct tep_event *event, struct tep_filter_arg **parg,
- 	show_error(event->tep, error_str, "Syntax error");
- 	ret = TEP_ERRNO__SYNTAX_ERROR;
-  fail:
-+	/* When both are set, current_exp is part of the current_op tree */
-+	if (current_op)
-+		current_exp = NULL;
- 	free_arg(current_op);
- 	free_arg(current_exp);
- 	free_arg(arg);
+diff --git a/utest/traceevent-api-utest.c b/utest/traceevent-api-utest.c
+index d1cac9f234d9..9ea5e77bed6d 100644
+--- a/utest/traceevent-api-utest.c
++++ b/utest/traceevent-api-utest.c
+@@ -2351,6 +2351,117 @@ static void test_filter(void)
+ 	tep_free(tep);
+ }
+ 
++static void put_le32(unsigned char *p, unsigned int val)
++{
++	int i;
++
++	for (i = 0; i < 4; i++)
++		p[i] = val >> (i * 8);
++}
++
++static void put_le64(unsigned char *p, unsigned long long val)
++{
++	put_le32(p, val);
++	put_le32(p + 4, val >> 32);
++}
++
++/* Read the captured events from @kbuf, starting at event @i */
++static int read_cap_events(struct kbuffer *kbuf, const unsigned char *subbuf,
++			   int i)
++{
++	unsigned long long ts;
++	void *data;
++
++	for (data = kbuffer_read_event(kbuf, &ts); data;
++	     data = kbuffer_next_event(kbuf, &ts), i++) {
++		if (i >= CAP_NR_EVENTS ||
++		    data != subbuf + cap_events[i].offset + 4 ||
++		    ts != cap_events[i].ts)
++			return -1;
++	}
++	return i;
++}
++
++static void test_kbuffer_create(void)
++{
++	static unsigned char subbuf[CAP_SUBBUF_SIZE];
++	struct kbuffer *kbuf, *dup;
++	unsigned long long ts;
++	int commit;
++
++	kbuf = kbuffer_alloc(KBUFFER_LSIZE_8, KBUFFER_ENDIAN_LITTLE);
++	CU_TEST_FATAL(kbuf != NULL);
++
++	/* Nothing loaded yet */
++	CU_TEST(kbuffer_subbuffer(kbuf) == NULL);
++	CU_TEST(kbuffer_refresh(kbuf) == -1);
++	CU_TEST(kbuffer_refresh(NULL) == -1);
++
++	CU_TEST(kbuffer_load_subbuffer(kbuf, (void *)cap_subbuf) == 0);
++	CU_TEST(kbuffer_subbuffer(kbuf) == cap_subbuf);
++	/*
++	 * The end of the last event: the commit of the sub-buffer, which
++	 * counts from the start of the data (after the 8 byte timestamp
++	 * and the 8 byte commit).
++	 */
++	CU_TEST(kbuffer_subbuffer_size(kbuf) == CAP_SUBBUF_COMMIT);
++	CU_TEST(cap_events[CAP_NR_EVENTS - 1].offset + 4 +
++		cap_events[CAP_NR_EVENTS - 1].size == 16 + CAP_SUBBUF_COMMIT);
++	/* The data starts with the first event */
++	CU_TEST(kbuffer_start_of_data(kbuf) == cap_events[0].offset);
++	CU_TEST(read_cap_events(kbuf, cap_subbuf, 0) == CAP_NR_EVENTS);
++
++	/* A duplicate is at the same place, but moves on its own */
++	CU_TEST(kbuffer_load_subbuffer(kbuf, (void *)cap_subbuf) == 0);
++	CU_TEST(kbuffer_next_event(kbuf, NULL) == cap_data(1));
++	CU_TEST(kbuffer_next_event(kbuf, NULL) == cap_data(2));
++	dup = kbuffer_dup(kbuf);
++	CU_TEST_FATAL(dup != NULL);
++	CU_TEST(kbuffer_subbuffer(dup) == cap_subbuf);
++	CU_TEST(kbuffer_subbuffer_size(dup) == CAP_SUBBUF_COMMIT);
++	CU_TEST(kbuffer_start_of_data(dup) == cap_events[0].offset);
++	CU_TEST(kbuffer_read_event(dup, &ts) == cap_data(2));
++	CU_TEST(ts == cap_events[2].ts);
++	CU_TEST(read_cap_events(dup, cap_subbuf, 2) == CAP_NR_EVENTS);
++	CU_TEST(kbuffer_read_event(kbuf, &ts) == cap_data(2));
++	CU_TEST(ts == cap_events[2].ts);
++	kbuffer_free(dup);
++
++	/*
++	 * A copy of the sub-buffer where only the first 10 events were
++	 * committed, as a reader may see it while the writer adds events.
++	 */
++	memcpy(subbuf, cap_subbuf, sizeof(subbuf));
++	commit = cap_events[10].offset - 16;
++	put_le64(subbuf + 8, commit);
++	CU_TEST(kbuffer_load_subbuffer(kbuf, subbuf) == 0);
++	CU_TEST(kbuffer_subbuffer_size(kbuf) == commit);
++	CU_TEST(read_cap_events(kbuf, subbuf, 0) == 10);
++	CU_TEST(kbuffer_read_event(kbuf, NULL) == NULL);
++
++	/* Nothing changed */
++	CU_TEST(kbuffer_refresh(kbuf) == 0);
++	CU_TEST(kbuffer_read_event(kbuf, NULL) == NULL);
++
++	/* The rest gets committed */
++	put_le64(subbuf + 8, CAP_SUBBUF_COMMIT);
++	CU_TEST(kbuffer_refresh(kbuf) == 0);
++	CU_TEST(kbuffer_subbuffer_size(kbuf) == CAP_SUBBUF_COMMIT);
++	CU_TEST(read_cap_events(kbuf, subbuf, 10) == CAP_NR_EVENTS);
++
++	/* Refreshing in the middle of the events */
++	put_le64(subbuf + 8, commit);
++	CU_TEST(kbuffer_load_subbuffer(kbuf, subbuf) == 0);
++	CU_TEST(kbuffer_next_event(kbuf, NULL) == subbuf + cap_events[1].offset + 4);
++	put_le64(subbuf + 8, CAP_SUBBUF_COMMIT);
++	CU_TEST(kbuffer_refresh(kbuf) == 0);
++	CU_TEST(read_cap_events(kbuf, subbuf, 1) == CAP_NR_EVENTS);
++
++	kbuffer_free(kbuf);
++	/* Can take NULL */
++	kbuffer_free(NULL);
++}
++
+ void test_traceevent_api(void)
+ {
+ 	CU_pSuite suite;
+@@ -2399,4 +2510,5 @@ void test_traceevent_api(void)
+ 	CU_add_test(suite, "event handlers", test_event_handler);
+ 	CU_add_test(suite, "print helper functions", test_print_function);
+ 	CU_add_test(suite, "event filters", test_filter);
++	CU_add_test(suite, "kbuffer create", test_kbuffer_create);
+ }
 -- 
 2.53.0
 
